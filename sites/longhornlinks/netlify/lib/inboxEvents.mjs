@@ -108,6 +108,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-25"
  },
  {
+  "id": "inbox-a3f4b9c78f",
+  "program": "general",
+  "title": "Deadline to Request Student Ticket for CFP Games",
+  "date": "2026-12-07",
+  "endDate": null,
+  "dateLabel": "Monday, December 7, 2026",
+  "time": "4:00 PM",
+  "where": "",
+  "desc": "Students can request one ticket for potential College Football Playoff games that the Longhorns may qualify for. This includes Quarterfinals, Semifinals, and National Championship games.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-11-29"
+ },
+ {
   "id": "inbox-2142dce28a",
   "program": "mstc",
   "title": "ACM/IEEE Austin Tech Talks & Community Showcase",
