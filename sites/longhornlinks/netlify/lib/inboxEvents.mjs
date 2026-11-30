@@ -63,6 +63,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-25"
  },
  {
+  "id": "inbox-592af0769e",
+  "program": "general",
+  "title": "Reimagining Professional Development Awards Submission Deadline",
+  "date": "2026-12-03",
+  "endDate": null,
+  "dateLabel": "Thursday, December 3, 2026",
+  "time": "",
+  "where": "",
+  "desc": "The deadline to submit proposals for the Reimagining Professional Development Award has been extended to 5 p.m. Thursday, Dec. 3.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-11-30"
+ },
+ {
   "id": "inbox-2806f35e14",
   "program": "general",
   "title": "UT CONNECT Information Session",
@@ -123,6 +138,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-29"
  },
  {
+  "id": "inbox-2433ed1a69",
+  "program": "general",
+  "title": "How to Decide Between an Academic and Nonacademic Career",
+  "date": "2026-12-07",
+  "endDate": "2026-12-10",
+  "dateLabel": "Monday, December 7, 2026",
+  "time": "11-11:45 a.m.",
+  "where": "Virtual",
+  "desc": "Participate in the Beyond the Professoriate Series to explore career options beyond academia.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-11-30"
+ },
+ {
   "id": "inbox-2142dce28a",
   "program": "mstc",
   "title": "ACM/IEEE Austin Tech Talks & Community Showcase",
@@ -153,6 +183,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-20"
  },
  {
+  "id": "inbox-778bf5ff1f",
+  "program": "general",
+  "title": "Career Exploration Network Information Session",
+  "date": "2026-12-08",
+  "endDate": null,
+  "dateLabel": "Tuesday, December 8, 2026",
+  "time": "noon-1 p.m.",
+  "where": "Virtual",
+  "desc": "Learn about building skills and connections for careers outside traditional academic paths.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-11-30"
+ },
+ {
   "id": "inbox-3373554c51",
   "program": "mstc",
   "title": "Claude for Revenue & Go-to-Market Strategy",
@@ -166,6 +211,21 @@ export const inboxEvents = [
   "kind": "Event",
   "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
   "verifiedAt": "2026-11-25"
+ },
+ {
+  "id": "inbox-231adc5443",
+  "program": "general",
+  "title": "Graduate Job Search Working Group",
+  "date": "2026-12-08",
+  "endDate": null,
+  "dateLabel": "Tuesday, December 8, 2026",
+  "time": "1-2 p.m.",
+  "where": "FAC 2.134 Conference Room",
+  "desc": "Join the Graduate Job Search Working Group to enhance your job search strategies.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-11-30"
  },
  {
   "id": "inbox-74983e1c6c",
