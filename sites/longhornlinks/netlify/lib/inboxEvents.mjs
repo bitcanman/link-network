@@ -153,6 +153,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-30"
  },
  {
+  "id": "inbox-c1bb07433b",
+  "program": "general",
+  "title": "Snow Much Fun! Movie Night",
+  "date": "2026-12-07",
+  "endDate": null,
+  "dateLabel": "Monday, December 7, 2026",
+  "time": "5:30 PM",
+  "where": "Main Mall",
+  "desc": "Celebrate the last day of class with a holiday movie night featuring free snacks, live performances, and Home Alone on the Tower.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-01"
+ },
+ {
   "id": "inbox-2142dce28a",
   "program": "mstc",
   "title": "ACM/IEEE Austin Tech Talks & Community Showcase",
