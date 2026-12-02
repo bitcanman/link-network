@@ -18,21 +18,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-03"
  },
  {
-  "id": "inbox-30e584a631",
-  "program": "mstc",
-  "title": "Tech's Naughty or Nice List: A 2026 Review",
-  "date": "2026-12-01",
-  "endDate": null,
-  "dateLabel": "Tuesday, December 1, 2026",
-  "time": "6:15 PM – 7:45 PM",
-  "where": "ACC Rio Grande Campus, Building 3000, Austin, TX",
-  "desc": "A year-end review of technology in 2026, exploring technological developments and their implications for businesses and society.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-11-25"
- },
- {
   "id": "inbox-3747a33faa",
   "program": "mstc",
   "title": "Austin AI Developers Group Meetup",
