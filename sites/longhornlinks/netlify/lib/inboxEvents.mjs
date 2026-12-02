@@ -48,6 +48,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-25"
  },
  {
+  "id": "inbox-817bd929e5",
+  "program": "general",
+  "title": "Men’s Basketball Open Practice",
+  "date": "2026-12-03",
+  "endDate": null,
+  "dateLabel": "Thursday, December 3, 2026",
+  "time": "3:30 PM",
+  "where": "",
+  "desc": "Attend the Men’s Basketball Open Practice tomorrow.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-02"
+ },
+ {
   "id": "inbox-592af0769e",
   "program": "general",
   "title": "Reimagining Professional Development Awards Submission Deadline",
