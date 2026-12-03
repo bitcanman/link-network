@@ -18,21 +18,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-03"
  },
  {
-  "id": "inbox-3747a33faa",
-  "program": "mstc",
-  "title": "Austin AI Developers Group Meetup",
-  "date": "2026-12-02",
-  "endDate": null,
-  "dateLabel": "Wednesday, December 2, 2026",
-  "time": "5:30 PM",
-  "where": "STATION Austin, 701 Brazos St., Austin, TX",
-  "desc": "Connect with Austin's AI community and explore developments in generative AI, machine learning, and new technologies.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-11-25"
- },
- {
   "id": "inbox-0fe3d59c9e",
   "program": "general",
   "title": "Longhorn Lights",
