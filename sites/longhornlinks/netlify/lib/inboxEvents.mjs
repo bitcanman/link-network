@@ -33,6 +33,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-25"
  },
  {
+  "id": "inbox-0fe3d59c9e",
+  "program": "general",
+  "title": "Longhorn Lights",
+  "date": "2026-12-02",
+  "endDate": "2026-12-31",
+  "dateLabel": "Wednesday, December 2, 2026",
+  "time": "5:00-10:00 PM",
+  "where": "South Mall",
+  "desc": "Celebrate the holiday season on the Forty Acres with festive displays of lights illuminating campus.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-02"
+ },
+ {
   "id": "inbox-2e7281ab14",
   "program": "mstc",
   "title": "F50 Physical AI Summit",
