@@ -3,21 +3,6 @@
 // overwrites this file. Merged into the program pools in events.mjs.
 export const inboxEvents = [
  {
-  "id": "inbox-f265d1b31c",
-  "program": "general",
-  "title": "Food for Fines",
-  "date": "2026-11-03",
-  "endDate": "2026-12-05",
-  "dateLabel": "Tuesday, November 3, 2026",
-  "time": "",
-  "where": "",
-  "desc": "Food for Fines allows students to donate qualifying items to help support those experiencing food insecurity in exchange for having their parking citations paid off. The program runs from Nov. 3 through Dec. 5.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-11-03"
- },
- {
   "id": "inbox-0fe3d59c9e",
   "program": "general",
   "title": "Longhorn Lights",
@@ -31,21 +16,6 @@ export const inboxEvents = [
   "kind": "Event",
   "sourceUrl": "",
   "verifiedAt": "2026-12-02"
- },
- {
-  "id": "inbox-070a2b0e16",
-  "program": "general",
-  "title": "SEC Championship Game Student Ticket Request",
-  "date": "2026-12-05",
-  "endDate": null,
-  "dateLabel": "Saturday, December 5, 2026",
-  "time": "4:00 PM ET / 3:00 PM CT",
-  "where": "Mercedes-Benz Stadium, Atlanta, GA",
-  "desc": "Request your student ticket for the 2026 SEC Championship Game. Limited to 1 ticket per student.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-11-06"
  },
  {
   "id": "inbox-29104c4b30",
