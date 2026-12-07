@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7PRE2VF4KG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7PRE2VF4KG');
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="theme-color" content="#F5F5F7">
+<meta name="description" content="Me - your personal Longhorn Links page. Place tiles on a 4-wide grid, resize them, and search every resource at once.">
+<title>Me · Longhorn Links</title>
+<link rel="canonical" href="https://longhornlinks.com/me/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<style>
+/* ===========================================================================
+   Four columns wide, as many rows as you build. Every tile is 1x1 up to 3x3
+   and sits at an explicit cell, so placement is yours rather than
+   whatever order the tiles happen to flow in.
+   ========================================================================= */
+:root{
+  --bg:#F5F5F7; --card:#FFFFFF; --card-2:#F2F2F7;
+  --ink:#1D1D1F; --ink-2:#424245; --ink-3:#86868B;
+  --line:#E5E5EA; --line-2:#C7C7CC;
+  --accent:#007AFF; --accent-ink:#FFFFFF; --accent-soft:#E5F1FF;
+  --red:#FF3B30; --green:#34C759; --brand:#A24D12; --fill:rgba(118,118,128,.12); --bar:rgba(255,255,255,.72); --grid:rgba(0,0,0,.035);
+  --r:20px; --r-sm:9px; --row:128px; --gap:14px;
+  --sh:0 0 0 .5px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
+  --sh-2:0 0 0 .5px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.05), 0 14px 36px rgba(0,0,0,.10);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --card:#1C1C1E; --card-2:#2C2C2E;
+  --ink:#F5F5F7; --ink-2:#C7C7CC; --ink-3:#8E8E93;
+  --line:#2C2C2E; --line-2:#48484A;
+  --accent:#0A84FF; --accent-ink:#FFFFFF; --accent-soft:#0B2A4A;
+  --red:#FF453A; --green:#30D158; --fill:rgba(118,118,128,.24); --bar:rgba(22,22,24,.72); --grid:rgba(255,255,255,.04);
+  --sh:0 0 0 .5px rgba(255,255,255,.08); --sh-2:0 0 0 .5px rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background-color:var(--bg);background-repeat:repeat;background-attachment:fixed;
+  font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body.busy{user-select:none}
+body.busy.dragging{cursor:grabbing}
+body.busy.sizing{cursor:nwse-resize}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.shell{max-width:1340px;margin:0 auto;padding:0 clamp(16px,3.2vw,34px)}
+.mono{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+.noscroll{scrollbar-width:none;-ms-overflow-style:none}
+.noscroll::-webkit-scrollbar{width:0;height:0;display:none}
+
+/* ---------- bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:11px;height:66px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.mark i{display:grid;place-items:center;width:30px;height:30px;background:var(--ink);color:var(--bg);border-radius:8px;flex:none}
+.mark i svg{width:17px;height:17px}
+.mark b{font-size:15px;font-weight:680;letter-spacing:-.02em;line-height:1}
+.mark em{display:block;font-style:normal;color:var(--ink-3);margin-top:3px}
+.find{position:relative;flex:1;max-width:400px;min-width:110px}
+.find input{width:100%;height:40px;padding:0 36px;border:1px solid var(--line);border-radius:999px;background:var(--card);outline:none;font-size:14.5px;transition:border-color .16s,box-shadow .16s}
+.find input::placeholder{color:var(--ink-3)}
+.find input:focus{border-color:var(--ink-3);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 7%,transparent)}
+.find>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--ink-3);pointer-events:none}
+.find kbd{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;pointer-events:none}
+.find input:focus~kbd{opacity:0}
+.grow{flex:1}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .16s,background .16s,opacity .16s}
+.b:hover{border-color:var(--line-2);background:var(--card-2)}
+.b svg{width:16px;height:16px;flex:none}
+.b-ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.b-ink:hover{background:var(--ink);border-color:var(--ink);color:var(--bg);opacity:.86}
+.b-sq{width:38px;padding:0}
+
+/* ---------- masthead ---------- */
+.mast{padding:36px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.mast h1{margin:0;font-size:clamp(32px,5.2vw,48px);line-height:1;letter-spacing:-.04em;font-weight:660}
+.mast h1 em{font-style:normal;color:var(--ink-3)}
+.mast-meta{display:flex;gap:26px;flex-wrap:wrap;padding-bottom:5px}
+.mast-meta div span{display:block;color:var(--ink-3);margin-bottom:5px}
+.mast-meta div b{font-size:16px;font-weight:640;letter-spacing:-.015em}
+
+/* ---------- hint ---------- */
+.hint{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 17px;margin-bottom:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);font-size:13.5px;color:var(--ink-2)}
+.hint[hidden]{display:none}
+.hint b{color:var(--ink);font-weight:640}
+.hint span{display:inline-flex;align-items:center;gap:8px}
+.hint svg{width:16px;height:16px;color:var(--ink-3);flex:none}
+.hint .x{margin-left:auto;border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:13.5px;font-weight:600;padding:5px 8px;border-radius:7px}
+.hint .x:hover{background:var(--card-2);color:var(--ink)}
+
+/* ---------- board ---------- */
+.board{position:relative}
+.bento{position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));
+  grid-auto-rows:var(--row);gap:var(--gap);align-items:stretch;min-height:var(--row)}
+.t{position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);cursor:grab;
+  transition:box-shadow .18s,border-color .18s}
+.t:hover{box-shadow:var(--sh-2)}
+.t a,.t button{cursor:pointer}
+.t.lifted{opacity:.25}
+.t.accent{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.t.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.t.ink .t-sub,.t.ink .t-foot{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.t.ink .r:hover,.t.ink .ev:hover{background:color-mix(in srgb,var(--bg) 13%,transparent)}
+.t.ink .ev-d{border-color:color-mix(in srgb,var(--bg) 22%,transparent)}
+.t.ink .tool{color:color-mix(in srgb,var(--bg) 64%,transparent)}
+.t.ink .tool:hover{background:color-mix(in srgb,var(--bg) 15%,transparent);color:var(--bg)}
+.t.ink .r em{color:color-mix(in srgb,var(--bg) 58%,transparent)}
+.t.ink .nib i{border-color:color-mix(in srgb,var(--bg) 46%,transparent)}
+
+/* the clone under the cursor - transform only, never layout */
+.ghost{position:fixed;left:0;top:0;z-index:70;pointer-events:none;margin:0;cursor:grabbing;
+  box-shadow:0 20px 44px rgba(26,23,21,.22);opacity:.95;will-change:transform}
+
+/* every open cell is outlined while something is in hand, so the eligible
+   landing spots are visible rather than guessed at */
+.cells{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .16s}
+body.dragging .cells,body.sizing .cells{opacity:1}
+.cell{position:absolute;border:1px dashed var(--line-2);border-radius:10px}
+.drop{position:absolute;z-index:2;border:2px solid var(--accent);border-radius:var(--r);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);pointer-events:none;opacity:0;
+  will-change:transform,width,height;transition:opacity .14s}
+body.dragging .drop,body.sizing .drop{opacity:1}
+
+.t-h{padding:15px 16px 0;display:flex;align-items:flex-start;gap:8px}
+.t-h-c{flex:1;min-width:0}
+.t-h h3{margin:0;font-size:17px;line-height:1.2;letter-spacing:-.025em;font-weight:650}
+.t-sub{color:var(--ink-3);font-size:12.5px;margin-top:5px;line-height:1.35}
+button.t-open{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:transparent;padding:0;color:inherit}
+button.t-open h3{flex:1;min-width:0}
+button.t-open .cv{flex:none;color:var(--ink-3);font-size:15px;transition:transform .16s,color .16s}
+button.t-open:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+button.t-open:hover .cv{transform:translateX(3px);color:var(--accent)}
+.tools{display:flex;gap:2px;flex:none;opacity:0;transition:opacity .16s}
+.t:hover .tools,.t:focus-within .tools{opacity:1}
+@media(hover:none){.tools{opacity:.6}}
+.tool{display:grid;place-items:center;width:27px;height:27px;border:0;border-radius:7px;background:transparent;color:var(--ink-3);transition:background .14s,color .14s}
+.tool:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.tool svg{width:15px;height:15px}
+.t-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px;display:grid;gap:2px 6px;align-content:start}
+.t-foot{padding:0 16px 14px;color:var(--ink-3);font-size:12px}
+
+.nib{position:absolute;right:2px;bottom:2px;width:24px;height:24px;cursor:nwse-resize;z-index:3;display:grid;place-items:center;opacity:0;transition:opacity .16s}
+.t:hover .nib{opacity:.85}
+.nib:hover{opacity:1}
+.nib i{display:block;width:10px;height:10px;border-right:2px solid var(--line-2);border-bottom:2px solid var(--line-2);border-bottom-right-radius:3px;transition:border-color .14s}
+.nib:hover i{border-color:var(--accent)}
+@media(hover:none){.nib{opacity:.6}}
+
+.r{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:var(--r-sm);text-decoration:none;color:inherit;transition:background .13s;min-width:0}
+.r:hover{background:var(--card-2)}
+.r:hover span{text-decoration:underline;text-underline-offset:2px}
+.r span{flex:1;min-width:0;font-size:13.5px;line-height:1.3;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r em{font-style:normal;color:var(--ink-3);font-size:11.5px;flex:none;transition:transform .14s,color .14s}
+.r:hover em{transform:translate(1px,-1px);color:var(--accent)}
+.r.pin{gap:4px;padding-right:4px}
+.pin-a{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.r.pin:hover .pin-a span{text-decoration:underline;text-underline-offset:2px}
+.unpin{flex:none;width:23px;height:23px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;opacity:0;transition:opacity .14s,background .14s,color .14s}
+.r.pin:hover .unpin{opacity:1}
+.unpin:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+@media(hover:none){.unpin{opacity:.6}}
+
+.ev{display:flex;gap:10px;padding:8px 9px;border-radius:var(--r-sm);text-decoration:none;color:inherit;transition:background .13s;min-width:0}
+.ev:hover{background:var(--card-2)}
+.ev-d{flex:none;width:35px;text-align:center;border-right:1px solid var(--line);padding-right:9px;display:flex;flex-direction:column;justify-content:center}
+.ev-d small{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--accent);font-weight:700}
+.ev-d b{font-size:16px;letter-spacing:-.035em;margin-top:2px}
+.ev-c{min-width:0;flex:1}
+.ev-c b{display:block;font-size:13.5px;line-height:1.28;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev-c small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-flex;align-self:flex-start;margin:0 16px;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-size:10px;letter-spacing:.11em;font-weight:700}
+
+.none{grid-column:1/-1;display:grid;place-items:center;text-align:center;padding:60px 20px;border:1px dashed var(--line-2);border-radius:var(--r);background:var(--card)}
+.none h3{margin:0 0 7px;font-size:22px;letter-spacing:-.03em;font-weight:650}
+.none p{margin:0 0 18px;color:var(--ink-3);font-size:14.5px}
+
+.dz{display:grid;place-items:center;min-height:120px;margin:14px 0 48px;border:1.5px dashed transparent;border-radius:18px;pointer-events:none;
+  opacity:0;transition:opacity .45s ease,border-color .22s,background .22s}
+.dz.show{opacity:1}
+body.dragging .dz{opacity:1;border-color:var(--line-2);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.dz-t{font-size:clamp(21px,3.4vw,34px);font-weight:660;letter-spacing:-.03em;color:var(--ink-3);text-align:center}
+.dz-t i{font-style:normal;display:inline-block;opacity:0;will-change:transform,opacity}
+.dz.in .dz-t i{animation:dzIn .5s cubic-bezier(.2,.7,.3,1) forwards}
+.dz.out .dz-t i{animation:dzOut .45s ease forwards}
+@keyframes dzIn{from{opacity:0;transform:translateY(12px)}to{opacity:.6;transform:none}}
+@keyframes dzOut{from{opacity:.6;transform:none}to{opacity:0;transform:translateY(-9px)}}
+body.dragging .dz-t i{opacity:.8!important;transform:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.dz-t i{opacity:.6}.dz.in .dz-t i,.dz.out .dz-t i{animation:none}}
+
+/* ---------- drawer / sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(26,23,21,.34);backdrop-filter:blur(2px);z-index:40;opacity:0;transition:opacity .22s}
+.scrim[hidden]{display:none}.scrim.in{opacity:1}
+.dw{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:50;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.22,.7,.3,1)}
+.dw[hidden]{display:none}.dw.in{transform:none}
+.dw-h{padding:22px 22px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px}
+.dw-h h2{margin:6px 0 0;font-size:23px;letter-spacing:-.03em;font-weight:660}
+.dw-h p{margin:6px 0 0;font-size:13.5px;color:var(--ink-3);line-height:1.5}
+.dw-s{padding:14px 22px;border-bottom:1px solid var(--line)}
+.dw-b{flex:1;overflow-y:auto;padding:16px 22px 32px}
+.g{margin-bottom:9px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;box-shadow:var(--sh)}
+.g>summary{list-style:none;cursor:pointer;padding:14px 15px;display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:640}
+.g>summary::-webkit-details-marker{display:none}
+.g>summary:hover{background:var(--card-2)}
+.g>summary .c{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.g>summary .a{color:var(--ink-3);font-size:11px;transition:transform .18s}
+.g[open]>summary .a{transform:rotate(90deg)}
+.addsec{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12px;font-weight:650;cursor:pointer;transition:background .14s,border-color .14s,color .14s}
+.addsec:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.addsec[disabled]{opacity:.4;pointer-events:none}
+.g-i{padding:4px 9px 10px;display:flex;flex-direction:column;gap:2px}
+.li{display:flex;align-items:center;gap:11px;padding:11px;border-radius:9px;font-size:14px;line-height:1.35;min-height:48px;cursor:grab;transition:background .13s}
+.li:hover{background:var(--card-2)}
+.li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li button{flex:none;width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:18px;line-height:1;transition:background .14s,border-color .14s,color .14s}
+.li button:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.li.on{opacity:.42}.li.on button{pointer-events:none}
+.dw-none{padding:28px 4px;color:var(--ink-3);font-size:14px;text-align:center}
+
+.sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:min(640px,calc(100vw - 32px));max-height:min(78vh,720px);z-index:50;background:var(--bg);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;opacity:0;transition:opacity .2s,transform .2s;box-shadow:0 28px 64px rgba(26,23,21,.26)}
+.sheet[hidden]{display:none}
+.sheet.in{opacity:1;transform:translate(-50%,-50%)}
+.sheet-h{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px}
+.sheet-h h2{margin:6px 0 0;font-size:23px;letter-spacing:-.03em;font-weight:660}
+.sheet-h p{margin:6px 0 0;font-size:13.5px;color:var(--ink-3);line-height:1.5}
+.sheet-b{flex:1;overflow-y:auto;padding:12px 14px 22px}
+.sheet-b .r{padding:11px}
+.sheet-b .r span{font-size:14.5px;white-space:normal}
+
+.pop{position:absolute;top:calc(100% + 9px);right:0;width:300px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:14px;z-index:36}
+.pop[hidden]{display:none}
+.pop h4{margin:0 0 3px;font-size:14.5px;font-weight:640;letter-spacing:-.02em}
+.pop p{margin:0 0 11px;font-size:12px;color:var(--ink-3);line-height:1.45}
+.bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bgs button{border:1px solid var(--line);border-radius:9px;padding:0;height:56px;cursor:pointer;position:relative;overflow:hidden;background-color:var(--bg);background-repeat:repeat;transition:border-color .14s,transform .14s}
+.bgs button:hover{transform:translateY(-1px);border-color:var(--line-2)}
+.bgs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.bgs button i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:10px;font-weight:650;padding:3px 0;background:color-mix(in srgb,var(--card) 86%,transparent);color:var(--ink-2)}
+
+.res{position:absolute;top:calc(100% + 9px);left:0;width:min(620px,calc(100vw - 30px));max-height:min(60vh,500px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:7px;z-index:35;box-shadow:var(--sh-2)}
+.res[hidden]{display:none}
+.res-k{color:var(--ink-3);padding:10px 10px 5px}
+.ri{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;text-decoration:none;color:inherit}
+.ri:hover{background:var(--card-2)}
+.ri-c{flex:1;min-width:0;text-decoration:none;color:inherit}
+.ri-c b{display:block;font-size:13.5px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri-c small{display:block;font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri-a{flex:none;width:29px;height:29px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:17px;line-height:1}
+.ri-a:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.res-0{padding:26px 12px;text-align:center;color:var(--ink-3);font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:60;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.in{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--ink-3);font-size:12px;line-height:1.65}
+/* ---------- density, motion and the how-it-works demo ---------- */
+/* the compact look of the demo: a tighter bar, the board straight under it, smaller tiles and type */
+.shell{max-width:1120px}
+.bar-in{height:56px;gap:9px}
+.mark{gap:9px}
+.mark i{width:26px;height:26px;border-radius:7px}
+.mark i svg{width:15px;height:15px}
+.mark b{font-size:13.5px}
+.mark em{font-size:10px}
+.find{max-width:300px}
+.find input{height:34px;font-size:13px;padding:0 34px}
+.find>svg{width:14px;height:14px;left:12px}
+.b{height:34px;padding:0 14px;font-size:13px}
+.b-sq{width:34px;padding:0}
+.b svg{width:15px;height:15px}
+.mast{padding:20px 0 12px;align-items:baseline}
+.mast h1{font-size:21px;letter-spacing:-.03em;line-height:1.2}
+.mast h1 br{display:none}
+.mast h1 em{margin-left:.3em}
+.mast-meta{gap:20px;padding-bottom:0}
+.mast-meta div{display:flex;align-items:baseline;gap:7px}
+.mast-meta div span{margin:0;font-size:10px}
+.mast-meta div b{font-size:13.5px}
+.hint{padding:8px 8px 8px 14px;margin-bottom:12px;font-size:12.5px;gap:14px;border-radius:999px;box-shadow:none}
+.hint svg{width:14px;height:14px}
+.hint .how{height:28px;font-size:12.5px}
+.hint .x{font-size:12.5px}
+.t-h{padding:13px 14px 0}
+.t-h h3{font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-sub{font-size:11.5px;margin-top:4px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.t-open{min-width:0}
+button.t-open h3{flex:0 1 auto}
+button.t-open .cv{font-size:13px}
+.tools{position:absolute;top:9px;right:9px;background:inherit;border-radius:8px}
+.t-body{padding:5px 8px 8px;gap:2px 10px}
+.r{padding:5px 6px;gap:6px}
+.r span{font-size:12.5px}
+.r em{font-size:11px;opacity:0;transition:opacity .14s,transform .14s,color .14s}
+.r:hover em{opacity:1}
+.ev{padding:6px 6px;gap:10px;align-items:center}
+.ev-d{width:36px;padding-right:9px}
+.ev-d small{font-size:10px}
+.ev-d b{font-size:15px}
+.ev-c b{font-size:12.5px}
+.ev-c small{font-size:11px;line-height:1.3}
+.pill{margin:6px 14px 0;font-size:9.5px}
+.t-foot{padding:0 14px 12px}
+/* ---------- system look: cool neutrals, one blue for every control, white widgets, a colour per section ---------- */
+.mono{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px;border-radius:8px}
+.bar{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line-2)}
+.bar-in{height:52px;gap:10px}
+.mark i{width:28px;height:28px;border-radius:7.5px;background:linear-gradient(180deg,#C97B3F,var(--brand));color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 .5px 1.5px rgba(0,0,0,.2)}
+.mark b{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.mark em{font-size:10.5px;letter-spacing:.04em;margin-top:2px}
+.find input{height:32px;border:0;border-radius:9px;background:var(--fill);font-size:13.5px;padding:0 30px}
+.find input:focus{border:0;box-shadow:0 0 0 3.5px color-mix(in srgb,var(--accent) 35%,transparent)}
+.find>svg{left:9px}
+.find kbd{border:0;background:transparent;font-family:var(--sans);font-size:12px;right:9px}
+.b{height:32px;border:0;border-radius:999px;background:var(--fill);font-size:13.5px;font-weight:500;padding:0 13px}
+.b:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.b:active{transform:scale(.97)}
+.b-sq{width:32px;padding:0}
+.b-ink,.b-ink:hover{background:var(--accent);border:0;color:#fff;font-weight:600}
+.b-ink:hover{opacity:1;background:color-mix(in srgb,var(--accent),#000 9%)}
+.mast{padding:26px 0 14px;align-items:flex-end}
+.mast h1{font-size:28px;font-weight:700;letter-spacing:-.022em;line-height:1.14}
+.mast h1 br{display:block}
+.mast h1 em{margin-left:0;display:block;font-size:15px;font-weight:400;letter-spacing:-.01em;color:var(--ink-3);margin-top:3px}
+.mast-meta{gap:22px;padding-bottom:2px}
+.mast-meta div{display:block}
+.mast-meta div span{display:block;margin-bottom:3px;font-size:11px}
+.mast-meta div b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.hint{padding:7px 7px 7px 14px;margin-bottom:14px;border:0;border-radius:12px;background:var(--fill);box-shadow:none;font-size:13px;color:var(--ink-2)}
+.hint b{font-weight:600}
+.hint .how{height:28px;border:0;background:var(--card);box-shadow:var(--sh);font-size:13px;font-weight:500;color:var(--accent)}
+.hint .how:hover{background:var(--card)}
+.hint .x{color:var(--accent);font-weight:500;font-size:13px}
+.hint .x:hover{background:transparent;color:var(--accent);opacity:.7}
+/* widgets */
+.t{border:0;border-radius:var(--r);box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+.t.accent{background:var(--accent-soft);border:0}
+.t.ink{background:#1C1C1E;color:#F5F5F7}
+:root[data-theme="dark"] .t.ink{background:#F2F2F7;color:#1D1D1F}
+.t.ink .t-sub,.t.ink .ev-c small{color:rgba(235,235,245,.6)}
+:root[data-theme="dark"] .t.ink .t-sub,:root[data-theme="dark"] .t.ink .ev-c small{color:rgba(60,60,67,.6)}
+.t-h{padding:14px 14px 0;align-items:center;gap:10px}
+.t-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.3)}
+.t-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-h h3{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.t-sub{font-size:12px;margin-top:2px}
+button.t-open{gap:2px}
+button.t-open .cv{display:grid;color:var(--ink-3)}
+button.t-open .cv svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+button.t-open:hover h3{text-decoration:none}
+button.t-open:hover .cv{color:var(--accent)}
+.tools{top:13px;right:11px;gap:4px;background:transparent}
+.t-h-c{transition:padding .16s}
+@media(hover:hover){.t:hover .t-h-c,.t:focus-within .t-h-c{padding-right:60px}}
+@media(hover:none){.t-h-c{padding-right:60px}}
+.tool{width:26px;height:26px;border-radius:50%;background:var(--card-2);color:var(--ink-2)}
+.t.accent .tool,.t.ink .tool{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
+.t-body{padding:8px 8px 8px;gap:0 14px}
+.r{height:28px;padding:0 6px;border-radius:7px;box-shadow:none;transition:background .12s}
+.r span{font-size:13px;font-weight:400;letter-spacing:-.005em}
+.r:hover{background:var(--fill)}
+.r:hover span{text-decoration:none}
+.r em{color:var(--ink-3)}
+.r:hover em{color:var(--accent)}
+.ev{height:46px;padding:0 6px;border-radius:9px;box-shadow:none}
+.ev:hover{background:var(--fill)}
+.t-body>.ev:only-child{grid-column:1/-1}
+.ev-d{width:38px;border-right:0;padding-right:0;align-items:center}
+.ev-d small{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--red)}
+.ev-d b{font-size:19px;font-weight:400;letter-spacing:-.02em;margin-top:0;line-height:1.1}
+.ev-c b{font-size:13.5px;font-weight:500;letter-spacing:-.005em}
+.ev-c small{font-size:12px;margin-top:1px}
+.pill{position:absolute;top:19px;right:14px;margin:0;padding:3px 8px 3px 7px;background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green);font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
+.t:hover .pill{opacity:0}
+.nib i{border-color:var(--line-2)}
+.cell{border:0;border-radius:var(--r);background:color-mix(in srgb,var(--ink) 4.5%,transparent)}
+.drop{border:0;border-radius:var(--r);background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 38%,transparent)}
+body.dragging .dz{border-color:transparent;background:transparent}
+.ghost{box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 24px 48px rgba(0,0,0,.22)}
+.none{border-radius:var(--r)}
+.dz-t{font-size:17px;font-weight:500;letter-spacing:-.01em}
+/* drawer, sheet, popovers */
+.scrim{background:rgba(0,0,0,.28);backdrop-filter:none}
+.dw{border-left:.5px solid var(--line-2);box-shadow:-20px 0 60px rgba(0,0,0,.12)}
+.dw-h,.sheet-h{border-bottom:.5px solid var(--line-2)}
+.dw-s{border-bottom:0;padding-bottom:4px}
+.dw-h h2,.sheet-h h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.g{border:0;border-radius:14px;box-shadow:var(--sh)}
+.g>summary{font-size:14.5px;font-weight:600}
+.g>summary .c{font-family:var(--sans);font-size:12px}
+.addsec{border:0;background:var(--fill);color:var(--accent);font-weight:600}
+.addsec:hover{background:var(--accent);color:#fff}
+.li{min-height:42px;padding:8px 10px;font-size:14px}
+.li button{width:26px;height:26px;border:0;border-radius:50%;background:var(--fill);color:var(--accent);font-weight:600}
+.li button:hover{background:var(--accent);color:#fff}
+.sheet{border:0;border-radius:18px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 30px 80px rgba(0,0,0,.3)}
+.sheet-b .r{height:auto;min-height:40px;padding:8px 10px}
+.sheet-b .r span{font-size:14.5px}
+.pop,.res{border:0;border-radius:14px;background:var(--card);box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 12px 40px rgba(0,0,0,.18)}
+.bgs button{border-radius:10px}
+.bgs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--accent) 30%,transparent)}
+.ri{border-radius:9px}
+.ri-a{width:26px;height:26px;border:0;border-radius:50%;background:var(--fill);color:var(--accent);font-weight:600}
+.ri-a:hover{background:var(--accent);color:#fff}
+.toast{background:color-mix(in srgb,#1C1C1E 88%,transparent);color:#fff;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-weight:500;padding:10px 18px}
+footer{border-top:.5px solid var(--line-2)}
+@media(max-width:620px){.hint{border-radius:14px;padding:12px 14px}.mast{padding-top:18px}.bar-in{padding:8px 0}}
+.mast{padding-bottom:18px}
+.mast-meta{align-items:flex-end}
+.mast-meta .how{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 11px;margin-left:4px;border:0;border-radius:999px;background:var(--fill);color:var(--accent);font:500 13.5px var(--sans);cursor:pointer;transition:background .14s}
+.mast-meta .how:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.mast-meta .how:active{transform:scale(.97)}
+.mast-meta .how svg{width:12px;height:12px}
+/* search sits in the middle of the bar: logo left, actions right */
+.mark{flex:1 1 0;min-width:0}
+.acts{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.find{flex:0 1 380px;max-width:380px}
+@media(max-width:620px){.mark,.acts{flex:0 1 auto}.acts{margin-left:auto}.find{flex:1 1 100%;max-width:none}}
+@media(max-width:900px){.shell.bar-in{padding-left:clamp(16px,3.2vw,34px);padding-right:clamp(16px,3.2vw,34px)}}
+.r.pin{height:28px;padding:0 2px 0 6px}
+.r.pin:hover .pin-a span{text-decoration:none}
+.unpin{width:22px;height:22px;border-radius:50%;font-size:15px}
+.unpin:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.sheet-b .r.pin{height:auto;min-height:40px;padding:6px 6px 6px 10px}
+.sheet-b .r.pin .pin-a span{font-size:14.5px;white-space:normal}
+.sheet-b .unpin{opacity:.55}
+.r.gone{height:auto;min-height:40px;padding:6px 6px 6px 10px}
+.r.gone span{color:var(--ink-3);font-size:14.5px;white-space:normal}
+.r.gone:hover{background:transparent}
+.back{flex:none;height:26px;padding:0 11px;border:0;border-radius:999px;background:var(--fill);color:var(--accent);font:600 12.5px var(--sans);cursor:pointer}
+.back:hover{background:var(--accent);color:#fff}
+/* backgrounds: what sits directly on the canvas follows the background, not the theme */
+body{background-attachment:fixed}
+:root[data-bgtone="dark"] .mast,:root[data-bgtone="dark"] footer,:root[data-bgtone="dark"] .dz,:root[data-bgtone="dark"] .board>.cells{--ink:#FFFFFF;--ink-2:rgba(255,255,255,.86);--ink-3:rgba(255,255,255,.72);--fill:rgba(255,255,255,.18);--accent:#FFFFFF;--line-2:rgba(255,255,255,.26)}
+:root[data-bgtone="light"] .mast,:root[data-bgtone="light"] footer,:root[data-bgtone="light"] .dz,:root[data-bgtone="light"] .board>.cells{--ink:#1D1D1F;--ink-2:#424245;--ink-3:#86868B;--fill:rgba(118,118,128,.12);--accent:#007AFF;--line-2:#C7C7CC}
+:root[data-bgtone] .mast,:root[data-bgtone] .dz{color:var(--ink)}
+:root[data-bgtone="dark"] .cell{background:rgba(255,255,255,.14)}
+:root[data-bgtone="light"] .cell{background:rgba(0,0,0,.045)}
+:root[data-bgtone] .bar{background:color-mix(in srgb,var(--card) 88%,transparent)}
+:root[data-bgtone="light"]:not([data-theme="dark"]) .t,:root[data-bgtone="light"]:not([data-theme="dark"]) .t.accent{box-shadow:0 0 0 .5px rgba(0,0,0,.09),0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07)}
+.bgs button{height:52px;border:0;box-shadow:inset 0 0 0 .5px rgba(128,128,128,.45)}
+.bgs button[aria-pressed="true"]{box-shadow:inset 0 0 0 .5px rgba(128,128,128,.45),0 0 0 2.5px var(--accent)}
+.bgs button i{background:transparent;color:var(--ink-2);font-size:10.5px;font-weight:600;padding:4px 0}
+.bgs button[data-bg="black"] i,.bgs button[data-bg="texas"] i{color:#fff}
+.bgs button[data-bg="white"] i{color:#424245}
+@media(max-width:480px){#openLib{width:32px;padding:0;font-size:0;gap:0}}
+.t{will-change:transform}
+.ghost{transition:box-shadow .2s ease}
+.hint .how{margin-left:auto;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;transition:background .14s,border-color .14s}
+.hint .how:hover{background:var(--card-2);border-color:var(--line-2)}
+.hint .how svg{width:13px;height:13px;color:var(--accent)}
+.hint .how+.x{margin-left:0}
+.sheet.demo{width:min(820px,calc(100vw - 32px));max-height:none}
+.demo-b{background:var(--bg);overflow:hidden;min-height:200px;padding-top:6px}
+.flink{border:0;background:transparent;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+@media(max-width:620px){.bar-in{height:auto;padding:10px 0;flex-wrap:wrap}.find{order:3;flex-basis:100%;max-width:none}.res,.pop{width:calc(100vw - 30px)}.pop{right:auto;left:0}.mast{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* ---------- Me page additions: page switcher, name, the Ask tile ---------- */
+.seg{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:var(--fill)}
+.seg a,.seg button{display:inline-flex;align-items:center;height:28px;padding:0 14px;border:0;border-radius:7px;background:transparent;font:500 13px var(--sans);color:var(--ink-2);text-decoration:none;cursor:pointer}
+.seg .on{background:#fff;color:#1D1D1F;font-weight:600;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.12)}
+.mast{row-gap:14px}
+.name-in{display:block;width:118px;padding:0;border:0;background:transparent;outline:none;font:600 15px var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.name-in::placeholder{color:var(--ink-3);font-weight:500}
+.name-in:focus{box-shadow:0 1.5px 0 var(--accent)}
+.t-body.ask-b{display:flex;flex-direction:column;gap:7px;padding:10px 12px 12px}
+.ask{display:flex;gap:6px;flex:none}
+.ask input{flex:1;min-width:0;height:34px;padding:0 12px;border:0;border-radius:10px;background:var(--fill);font-size:13.5px;outline:none;cursor:text}
+.ask input::placeholder{color:var(--ink-3)}
+.ask input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.ask button{flex:none;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:var(--accent);color:#fff}
+.ask button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.t.ink .ask input{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ask-chips button{height:26px;padding:0 11px;border:0;border-radius:999px;background:var(--fill);font-size:12px;color:var(--ink-2)}
+.ask-chips button:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.t.ink .ask-chips button{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
+.ask-say{margin:1px 2px 0;font-size:12px;line-height:1.4;color:var(--ink-3)}
+.ask-list{display:grid;gap:0 14px}
+@media(min-width:621px) and (max-width:900px){.mark,.acts{flex:0 0 auto}.find{flex:1 1 0;max-width:none}}
+.ask-list .unpin,.sheet-b .unpin.add{font-size:15px}
+.t.pic{background:#1C1C1E}
+.pic-i{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 32%;pointer-events:none}
+.t.pic .tools{z-index:2}
+.t.pic .tool{background:rgba(0,0,0,.5);color:#fff}
+.t.pic .nib i{border-color:rgba(255,255,255,.9)}
+.slot{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;border-radius:var(--r);background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent);font-size:13px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .14s}
+.slot.on{opacity:1}
+body.busy .slot{opacity:0}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;padding:8px}
+.pics button{position:relative;aspect-ratio:4/3;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--fill);box-shadow:var(--sh);transition:transform .14s}
+.pics button:hover{transform:translateY(-2px)}
+.pics button i{position:absolute;left:0;right:0;bottom:0;padding:16px 9px 7px;font-style:normal;font-size:11.5px;font-weight:600;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.pics .own{display:grid;place-items:center;color:var(--accent);font:600 13px var(--sans)}
+/* ---------- month calendar tile ---------- */
+.cal-h{display:flex;align-items:center;gap:5px;min-width:0}
+.cal-h h3{flex:0 1 auto;margin-right:3px}
+.cal-nav{flex:none;display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;background:var(--fill);color:var(--ink-2);padding:0}
+.cal-nav:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.cal-nav svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cal-nav.txt{width:auto;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--accent)}
+.t.ink .cal-nav{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
+.cal-b{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);padding:6px 12px 12px}
+.cal-w{padding:0 0 4px 6px;font-size:10.5px;font-weight:600;color:var(--ink-3)}
+.cal-d{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;min-height:0;overflow:hidden;padding:4px 5px;border:0;border-left:1px solid var(--line);border-top:1px solid var(--line);border-radius:0;background:transparent;font:inherit;color:inherit;text-align:left}
+.cal-d:nth-child(7n){border-right:1px solid var(--line)}
+.cal-d.last{border-bottom:1px solid var(--line)}
+.cal-d.out{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
+.cal-n{flex:none;padding:0 2px;font-size:12.5px;line-height:1.2}
+.cal-d.now{background:color-mix(in srgb,var(--brand) 11%,transparent);box-shadow:inset 0 0 0 2px var(--brand)}
+.cal-d.now .cal-n{font-weight:700}
+.cal-dot{flex:none;width:5px;height:5px;margin-left:3px;border-radius:50%;background:var(--brand)}
+.t.ink .cal-dot{background:currentColor}
+.cal-e{flex:none;align-self:stretch;padding:3px 6px;border-radius:6px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:color-mix(in srgb,var(--brand) 62%,var(--ink));font-size:11px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-e.wrap{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.t.ink .cal-e{background:color-mix(in srgb,currentColor 16%,transparent);color:inherit}
+.t.ink .cal-d,.t.accent .cal-d{border-color:color-mix(in srgb,currentColor 16%,transparent)}
+.cal-m{padding:0 3px;font-size:10px;color:var(--ink-3)}
+.cal.roomy .cal-d{padding:6px 6px;gap:4px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="shell bar-in">
+    <a class="mark" href="/" aria-label="Longhorn Links home">
+      <i><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 4 61 36 95 36 67 56 78 89 50 69 22 89 33 56 5 36 39 36Z"/></svg></i>
+      <span><b>Longhorn Links</b><em class="mono">Me</em></span>
+    </a>
+    <div class="find">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search every Longhorn Links page" aria-label="Search every Longhorn Links page" autocomplete="off">
+      <kbd>/</kbd>
+      <div class="res noscroll" id="res" hidden></div>
+    </div>
+    <div class="acts">
+    <button class="b b-ink" id="openLib">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+      Add tiles
+    </button>
+    <div style="position:relative">
+      <button class="b b-sq" id="bgBtn" aria-label="Choose a backdrop" aria-expanded="false" title="Backdrop">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="m3 15 5-4 4 3 3-2 6 4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="pop" id="bgPop" hidden>
+        <h4>Backdrop</h4>
+        <p>Pick a background for your board.</p>
+        <div class="bgs" id="bgs"></div>
+      </div>
+    </div>
+    <button class="b b-sq" id="themeBtn" aria-label="Switch theme" title="Light / dark">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="b b-sq" id="resetBtn" aria-label="Reset layout" title="Reset to the starter layout">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
+
+<main class="shell" id="top">
+  <div class="mast">
+        <h1 id="hello">Me<br><em>your Longhorn Links</em></h1>
+    <div class="mast-meta">
+      <div><span class="mono">Name</span><input class="name-in" id="nameIn" type="text" maxlength="24" placeholder="Add yours" aria-label="Your first name" autocomplete="off"></div>
+      <div><span class="mono">Today</span><b id="mToday">&mdash;</b></div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="bento" id="bento"></div>
+    <div class="cells" id="cells" aria-hidden="true"></div>
+    <div class="drop" id="drop" aria-hidden="true"></div>
+    <div class="slot" id="slot" aria-hidden="true">+ Picture</div>
+  </div>
+  <div class="dz" id="dz" aria-hidden="true"><span class="dz-t" id="dzText"></span></div>
+</main>
+
+<footer class="shell">
+  Unofficial &amp; not affiliated with, endorsed by, or operated by The University of Texas at Austin or the McCombs School of Business.
+  Links point to official or public sources owned by their respective organizations. Verify deadlines and requirements on the official page &mdash; this hub is a shortcut, not the source of record.
+  Your Me board is saved in this browser only. <a href="/ask/" style="color:inherit">Ask the assistant</a> &middot; <a href="/calendar.html" style="color:inherit">Event calendar</a>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="dw" id="dw" hidden aria-label="Tile library">
+  <div class="dw-h">
+    <div style="flex:1"><span class="mono" style="color:var(--ink-3)">Library</span><h2>Add tiles</h2>
+      <p>Links from every Longhorn Links page. Press <b>+</b> to drop one on the board, or drag it straight to a cell.</p></div>
+    <button class="b b-sq" id="closeLib" aria-label="Close library">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="dw-s">
+    <div class="find" style="max-width:none">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="libq" type="search" placeholder="Filter the library" aria-label="Filter the library" autocomplete="off">
+    </div>
+    <div class="seg" id="libPages" role="tablist" aria-label="Which Longhorn Links page" style="margin-top:10px"></div>
+  </div>
+  <div class="dw-b noscroll" id="libBody"></div>
+</aside>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-h">
+    <div style="flex:1"><span class="mono" id="sheetKind" style="color:var(--ink-3)">Section</span>
+      <h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
+    <button class="b b-sq" id="closeSheet" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="sheet-b noscroll" id="sheetBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"sections": [{"title": "Academics & Classes", "subtitle": "", "page": "General", "items": [{"label": "Course Schedule (Registrar)", "url": "https://registrar.utexas.edu/schedules"}, {"label": "Course Catalog & Degree Plans", "url": "https://catalog.utexas.edu/"}, {"label": "Academic Calendar", "url": "https://registrar.utexas.edu/calendars"}, {"label": "My Grades", "url": "https://utdirect.utexas.edu/apps/student/gradereport/student/"}, {"label": "Canvas (LMS)", "url": "https://utexas.instructure.com/"}, {"label": "UT Libraries", "url": "https://www.lib.utexas.edu/"}, {"label": "Sanger Learning Center", "url": "https://ugs.utexas.edu/slc/"}, {"label": "Room Reservations", "url": "https://reservations.utexas.edu/"}, {"label": "Union Meeting Room Reservations (SSB)", "url": "https://universityunions.utexas.edu/visit/SSB/reservations"}, {"label": "Ask a Librarian", "url": "https://www.lib.utexas.edu/research-help/ask-us"}, {"label": "Find Research Databases (A-Z)", "url": "https://guides.lib.utexas.edu/az/databases"}, {"label": "Off-Campus Access to Library Resources", "url": "https://guides.lib.utexas.edu/c.php?g=990194&p=7163277"}, {"label": "Credit by Examination & Course Placement", "url": "https://testingservices.utexas.edu/credit"}]}, {"title": "Registration & Records", "subtitle": "", "page": "General", "items": [{"label": "Register for Classes", "url": "https://utdirect.utexas.edu/registration/"}, {"label": "How to Register (One Stop)", "url": "https://onestop.utexas.edu/registration-and-degree-planning/registering-for-classes/"}, {"label": "MyUT Student Portal", "url": "https://my.utexas.edu/"}, {"label": "Texas One Stop", "url": "https://onestop.utexas.edu/"}, {"label": "New Student Orientation", "url": "https://orientation.utexas.edu/"}, {"label": "Registration Plus (Chrome Extension)", "url": "https://chromewebstore.google.com/detail/ut-registration-plus/hboadpjkoaieogjimneceaahlppnipaa"}]}, {"title": "Tuition & Financial Aid", "subtitle": "", "page": "General", "items": [{"label": "Tuition & “What I Owe”", "url": "https://utdirect.utexas.edu/acct/rec/wio/wio_home.WBX"}, {"label": "My Tuition Bill", "url": "https://utdirect.utexas.edu/apps/studentfinancials/mytuitionbill/"}, {"label": "Direct Deposit (Refunds)", "url": "https://utdirect.utexas.edu/acct/rec/weft/webEFT_info.WBX"}, {"label": "Student Tax Forms (1098-T)", "url": "https://afm.utexas.edu/student-accounts-receivable/resources/student-tax-form-information"}, {"label": "Paying Your Tuition", "url": "https://onestop.utexas.edu/managing-costs/paying-your-tuition/"}, {"label": "Financial Aid", "url": "https://onestop.utexas.edu/managing-costs/financial-aid/"}, {"label": "Scholarships", "url": "https://onestop.utexas.edu/managing-costs/scholarships/"}, {"label": "Cost of Attendance Appeal", "url": "https://onestop.utexas.edu/forms/"}]}, {"title": "Clubs, Greek & Campus Life", "subtitle": "", "page": "General", "items": [{"label": "Student Jobs (Workday)", "url": "https://utaustin.wd1.myworkdayjobs.com/UTstudent"}, {"label": "HornsLink - All 1,000+ Orgs", "url": "https://utexas.campuslabs.com/engage/"}, {"label": "Find a Student Org (Dean of Students)", "url": "https://deanofstudents.utexas.edu/so/find-a-student-organization.php"}, {"label": "Sorority & Fraternity Life", "url": "https://deanofstudents.utexas.edu/sfl/"}, {"label": "RecSports", "url": "https://www.utrecsports.org/"}, {"label": "Campus Events + Entertainment", "url": "https://universityunions.utexas.edu/get-involved/events-entertainment"}, {"label": "UT Events Calendar", "url": "https://calendar.utexas.edu/"}, {"label": "The Daily Texan", "url": "https://thedailytexan.com/"}, {"label": "Texas Student Media", "url": "https://texasstudentmedia.com/"}]}, {"title": "Entrepreneurship", "subtitle": "", "page": "General", "items": [{"label": "Genesis Funding", "url": "https://www.genesisut.com/"}, {"label": "Kendra Scott Women's Entrepreneurial Leadership Institute", "url": "https://kswelinstitute.utexas.edu/"}, {"label": "The Navigator", "url": "https://navigator.discoveries.utexas.edu/"}, {"label": "Texas Innovation Center", "url": "https://texasinnovationcenter.utexas.edu/about/"}]}, {"title": "Longhorn Sports", "subtitle": "", "page": "General", "items": [{"label": "The Big Ticket", "url": "https://texaslonghorns.com/sports/2026/4/6/the-big-ticket-the-ticket-option-for-ut-students"}, {"label": "Football Schedule", "url": "https://texaslonghorns.com/sports/football/schedule"}, {"label": "All Longhorn Sports", "url": "https://texaslonghorns.com/"}, {"label": "Intramural Sports (IM)", "url": "https://www.utrecsports.org/intramurals"}]}, {"title": "Housing & Dining", "subtitle": "", "page": "General", "items": [{"label": "University Housing & Dining", "url": "https://housing.utexas.edu/"}, {"label": "Dining Halls & Menus", "url": "https://housing.utexas.edu/dining"}, {"label": "Dining Balance", "url": "https://utdirect.utexas.edu/utapps/uhd/services/dining/"}, {"label": "Off-Campus Living", "url": "https://housing.offcampus.utexas.edu/"}, {"label": "Off-Campus Housing (Facebook)", "url": "https://www.facebook.com/groups/1522076437888048/"}, {"label": "Off-Campus Housing (Facebook, 2)", "url": "https://www.facebook.com/groups/1900774386723564/"}, {"label": "Housing Application", "url": "https://housing.utexas.edu/"}]}, {"title": "Transportation & Campus", "subtitle": "", "page": "General", "items": [{"label": "Campus Map", "url": "https://maps.utexas.edu/"}, {"label": "UT Shuttle & Bus Routes", "url": "https://parking.utexas.edu/transportation/shuttles"}, {"label": "Parking & Transportation", "url": "https://parking.utexas.edu/"}, {"label": "UT Night Rides", "url": "https://parking.utexas.edu/transportation/ut-night-rides"}, {"label": "Appeal a Ticket", "url": "https://parking.utexas.edu/appeal/appeal-citation"}, {"label": "Pay Citations", "url": "https://parking.utexas.edu/appeal/pay-citation"}, {"label": "Purchase or Renew a Permit", "url": "https://utdirect.utexas.edu/apps/pts/parking/"}, {"label": "Football Game Day Parking", "url": "https://parking.utexas.edu/parking/events/football2026"}]}, {"title": "Health & Safety", "subtitle": "", "page": "General", "items": [{"label": "Immunization Requirements", "url": "https://www.healthyhorns.utexas.edu/uhs/immunization-medical-clearance-requirements.html"}, {"label": "University Health Services", "url": "https://www.healthyhorns.utexas.edu/"}, {"label": "Counseling & Mental Health (CMHC)", "url": "https://cmhc.utexas.edu/"}, {"label": "Free Legal Help (LSS)", "url": "https://deanofstudents.utexas.edu/lss/"}, {"label": "Legal Resources & Expunction", "url": "https://deanofstudents.utexas.edu/lss/resources.php"}, {"label": "Disability & Access (D&A)", "url": "https://disability.utexas.edu/"}, {"label": "Title IX", "url": "https://titleix.utexas.edu/"}, {"label": "Student Emergency Services (SOS)", "url": "https://deanofstudents.utexas.edu/sos/"}, {"label": "UT Police & Campus Safety", "url": "https://police.utexas.edu/"}, {"label": "TimelyCare", "url": "https://www.healthyhorns.utexas.edu/cmhc/timelycare.html"}]}, {"title": "UT Essentials", "subtitle": "", "page": "General", "items": [{"label": "Contact UT (All Departments)", "url": "https://www.utexas.edu/contact-us"}, {"label": "UT EID Self-Service", "url": "https://www.utexas.edu/eid"}, {"label": "DUO / Multi-Factor Setup", "url": "https://mfa.login.utexas.edu/"}, {"label": "UT AI Tools", "url": "https://tech.utexas.edu/services-tools/ai"}, {"label": "UT Email (Office 365)", "url": "https://office365.austin.utexas.edu/"}, {"label": "UT Zoom", "url": "https://utexas.zoom.us/"}, {"label": "UT Print (My Print Center)", "url": "https://print.lib.utexas.edu/myprintcenter/"}, {"label": "University Co-op (Bookstore)", "url": "https://www.universitycoop.com/"}, {"label": "UT Austin - Main Site", "url": "https://www.utexas.edu/"}, {"label": "myIO (International Portal)", "url": "https://global.utexas.edu/isss/advising-services/myio"}, {"label": "International Students (Texas Global)", "url": "https://global.utexas.edu/isss"}, {"label": "UT ID Center", "url": "https://www.utexas.edu/idcenter"}, {"label": "Career Success", "url": "https://careersuccess.utexas.edu/"}]}, {"title": "MBA Academics & Classes", "subtitle": "", "page": "MBA", "items": [{"label": "Full-Time MBA - Home", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/"}, {"label": "Curriculum & Concentrations", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/academics/curriculum/"}, {"label": "Experiential Learning & McCombs+", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/academics/experiential-learning/"}, {"label": "Course Schedule (Registrar)", "url": "https://registrar.utexas.edu/schedules"}, {"label": "Course Catalog & Descriptions", "url": "https://catalog.utexas.edu/"}, {"label": "MBA Course Descriptions", "url": "https://utexas.app.box.com/s/b6iyc008v2332km9jd6vb4r78y4ik2ms"}, {"label": "Academic Calendar", "url": "https://registrar.utexas.edu/calendars"}, {"label": "My Grades", "url": "https://utdirect.utexas.edu/apps/student/gradereport/student/"}, {"label": "Canvas (LMS)", "url": "https://utexas.instructure.com/"}, {"label": "Room Reservations", "url": "https://reservations.utexas.edu/"}, {"label": "Union Meeting Room Reservations (SSB)", "url": "https://universityunions.utexas.edu/visit/SSB/reservations"}]}, {"title": "MBA Registration & Records", "subtitle": "", "page": "MBA", "items": [{"label": "Register for Classes", "url": "https://utdirect.utexas.edu/registration/"}, {"label": "How to Register (One Stop)", "url": "https://onestop.utexas.edu/registration-and-degree-planning/registering-for-classes/"}, {"label": "MyUT Student Portal", "url": "https://my.utexas.edu/"}, {"label": "Texas One Stop", "url": "https://onestop.utexas.edu/"}]}, {"title": "MBA Tuition & Aid", "subtitle": "", "page": "MBA", "items": [{"label": "Tuition & “What I Owe”", "url": "https://utdirect.utexas.edu/acct/rec/wio/wio_home.WBX"}, {"label": "Business Office Payment Portal", "url": "https://utdirect.utexas.edu/business/payment/portal/"}, {"label": "My Tuition Bill", "url": "https://utdirect.utexas.edu/apps/studentfinancials/mytuitionbill/"}, {"label": "Direct Deposit (Refunds)", "url": "https://utdirect.utexas.edu/acct/rec/weft/webEFT_info.WBX"}, {"label": "Student Tax Forms (1098-T)", "url": "https://afm.utexas.edu/student-accounts-receivable/resources/student-tax-form-information"}, {"label": "Paying Your Tuition", "url": "https://onestop.utexas.edu/managing-costs/paying-your-tuition/"}, {"label": "Financial Aid", "url": "https://onestop.utexas.edu/managing-costs/financial-aid/"}, {"label": "MBA Cost & Scholarships", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/admissions/"}, {"label": "Cost of Attendance Appeal", "url": "https://onestop.utexas.edu/forms/"}]}, {"title": "MBA Clubs & Community", "subtitle": "", "page": "MBA", "items": [{"label": "All Student Orgs (40+)", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/student-experience/student-organizations/"}, {"label": "HornsLink - All UT Orgs", "url": "https://utexas.campuslabs.com/engage/"}, {"label": "MBA Insider - Advice from Students", "url": "https://blogs.mccombs.utexas.edu/mba-insider/"}, {"label": "Student Life Overview", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/student-experience/"}, {"label": "2026 McCombs Events", "url": "https://airtable.com/appNjW33RJ0huCWPO/shrz9X43avJxrGdXF/tblxdPC8vyJL69lL3"}, {"label": "Rowling Hall Events Calendar", "url": "https://calendar.utexas.edu/robert_b_rowling_hall_0108"}]}, {"title": "MBA Global & Study Abroad", "subtitle": "", "page": "MBA", "items": [{"label": "Global Studies - Overview", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/academics/global-studies/"}, {"label": "McCombs Global Connections", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/academics/global-studies/"}, {"label": "Short-Term Exchange (STEP)", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/academics/global-studies/"}, {"label": "Semester Exchange & Double Degree", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/academics/global-studies/"}]}, {"title": "MBA Entrepreneurship", "subtitle": "", "page": "MBA", "items": [{"label": "Brumley Institute (Texas Venture Labs)", "url": "https://www.mccombs.utexas.edu/centers-initiatives/jon-brumley-texas-venture-labs/"}, {"label": "TVL Investment Competition (TVLIC)", "url": "https://blogs.mccombs.utexas.edu/texasventurelabs/"}, {"label": "Brumley Startup Fellows", "url": "https://www.mccombs.utexas.edu/centers-initiatives/jon-brumley-texas-venture-labs/"}, {"label": "Brumley Institute Office Hours", "url": "https://sites.utexas.edu/bigeofficehours/"}, {"label": "SEAL Accelerator", "url": "https://sites.utexas.edu/seal-program/"}, {"label": "Global Sustainability Leadership Institute", "url": "https://www.mccombs.utexas.edu/centers-initiatives/global-sustainability-leadership-institute/"}, {"label": "Kendra Scott Women's Entrepreneurial Leadership Institute", "url": "https://kswelinstitute.utexas.edu/"}, {"label": "Kelleher Center for Entrepreneurship", "url": "https://linktr.ee/UT_Kelleher_Ent"}, {"label": "Genesis Funding", "url": "https://www.genesisut.com/"}]}, {"title": "MBA Careers", "subtitle": "", "page": "MBA", "items": [{"label": "MBA Career Management", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/"}, {"label": "Recruit McCombs (12twenty)", "url": "https://mccombs-utexas.12twenty.com/login?ReturnUrl=%2Fdashboard%2F"}]}, {"title": "MBA Transportation & Campus", "subtitle": "", "page": "MBA", "items": [{"label": "Campus Map", "url": "https://maps.utexas.edu/"}, {"label": "UT Shuttle & Bus Routes", "url": "https://parking.utexas.edu/transportation/shuttles"}, {"label": "Parking & Transportation", "url": "https://parking.utexas.edu/"}, {"label": "UT Night Rides", "url": "https://parking.utexas.edu/transportation/ut-night-rides"}]}, {"title": "MBA UT Essentials", "subtitle": "", "page": "MBA", "items": [{"label": "Contact UT (All Departments)", "url": "https://www.utexas.edu/contact-us"}, {"label": "UT AI Tools", "url": "https://tech.utexas.edu/services-tools/ai"}, {"label": "UT EID Self-Service", "url": "https://www.utexas.edu/eid"}, {"label": "DUO / Multi-Factor Setup", "url": "https://mfa.login.utexas.edu/"}, {"label": "Title IX", "url": "https://titleix.utexas.edu/"}, {"label": "Student Emergency Services (SOS)", "url": "https://deanofstudents.utexas.edu/sos/"}, {"label": "UT Email (Office 365)", "url": "https://office365.austin.utexas.edu/"}, {"label": "UT Zoom", "url": "https://utexas.zoom.us/"}, {"label": "UT Print (My Print Center)", "url": "https://print.lib.utexas.edu/myprintcenter/"}, {"label": "Free Legal Help (LSS)", "url": "https://deanofstudents.utexas.edu/lss/"}, {"label": "Off-Campus Living", "url": "https://deanofstudents.utexas.edu/offcampus/"}, {"label": "UT Austin - Main Site", "url": "https://www.utexas.edu/"}, {"label": "Graduate Application Portal", "url": "https://force.mccombs.utexas.edu/MBA/s/login/?ec=302&startURL=%2FMBA%2Fs%2Fft-mba-admit-community%2Fstudent-resources%2Fdeposited-student-information"}]}, {"title": "MBA UT News & Sports", "subtitle": "", "page": "MBA", "items": [{"label": "The Daily Texan", "url": "https://thedailytexan.com/"}, {"label": "The Big Ticket", "url": "https://texaslonghorns.com/sports/2026/4/6/the-big-ticket-the-ticket-option-for-ut-students"}, {"label": "Football Schedule", "url": "https://texaslonghorns.com/sports/football/schedule"}, {"label": "All Longhorn Sports", "url": "https://texaslonghorns.com/"}, {"label": "Intramural Sports (IM)", "url": "https://www.utrecsports.org/intramurals"}]}, {"title": "MBA For Prospectives", "subtitle": "", "page": "MBA", "items": [{"label": "Compare MBA Programs", "url": "https://www.mccombs.utexas.edu/graduate/mba/explore-mba-programs/"}, {"label": "How to Apply", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/admissions/application-process/"}, {"label": "Class Profile & Stats", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/admissions/class-profile/"}, {"label": "Connect with Admissions", "url": "https://www.mccombs.utexas.edu/graduate/mba/full-time-mba/admissions/connect-with-us/"}, {"label": "Rankings (U.S. News)", "url": "https://www.usnews.com/best-graduate-schools/top-business-schools/university-of-texas-austin-01255"}]}, {"title": "MechE Academic Resources", "subtitle": "Advising, course planning, registration and help with your classes.", "page": "MechE", "items": [{"label": "Mechanical Engineering advising", "url": "https://me.utexas.edu/academics/undergraduate/undergraduate-advising/"}, {"label": "UT course schedules", "url": "https://registrar.utexas.edu/schedules"}, {"label": "ME undergraduate program", "url": "https://me.utexas.edu/academics/undergraduate/"}, {"label": "Canvas", "url": "https://utexas.instructure.com/"}, {"label": "Tutoring & academic support", "url": "https://me.utexas.edu/academics/undergraduate/undergraduate-advising/"}, {"label": "Contact the ME undergraduate office", "url": "https://me.utexas.edu/connect/contact-us/"}, {"label": "Incoming transfer admission (Cockrell)", "url": "https://cockrell.utexas.edu/admissions/undergraduate/external-transfer/"}, {"label": "Internal transfer into Cockrell/ME", "url": "https://cockrell.utexas.edu/admissions/undergraduate/internal-transfer/"}]}, {"title": "MechE Careers & experience", "subtitle": "Internships, recruiting, research and your next step.", "page": "MechE", "items": [{"label": "Engineering Career Assistance Center", "url": "https://cockrell.utexas.edu/student-life/career-services/"}, {"label": "Co-ops & internships", "url": "https://cockrell.utexas.edu/student-life/career-services/co-ops-and-internships/"}, {"label": "ME research labs & groups", "url": "https://me.utexas.edu/research/research-labs-and-groups/"}, {"label": "Integrated BSME / MSE program", "url": "https://me.utexas.edu/academics/integrated-bsme-and-msme-program/"}]}, {"title": "MechE Design & Build Teams", "subtitle": "Build, prototype, program or compete with something - vehicles, rockets, drones, robots and more.", "page": "MechE", "items": [{"label": "Longhorn Racing", "url": "https://www.longhornracing.org/"}, {"label": "Longhorn Baja Racing", "url": "https://longhornbajaracing.com/"}, {"label": "Texas Guadaloop", "url": "https://www.guadaloop.com/"}, {"label": "Texas Rocket Engineering Lab (TREL)", "url": "https://texasrocketlab.ae.utexas.edu/"}, {"label": "Longhorn Rocketry Association (LRA)", "url": "https://sites.utexas.edu/longhornrocketry/"}, {"label": "Texas Flight", "url": "https://www.texasflight.org/"}, {"label": "Texas Aerial Robotics (TAR)", "url": "https://texasaerialrobotics.wixsite.com/website"}, {"label": "IEEE Robotics and Automation Society (RAS)", "url": "https://ras.ece.utexas.edu/"}, {"label": "ECLAIR Robotics", "url": "https://eclairrobotics.web.app"}, {"label": "Texas Humanoids", "url": "https://longhornhumanoids.com/"}, {"label": "Longhorn Neurotech", "url": "https://lhneurotech.net/"}]}, {"title": "MechE Professional Societies & Communities", "subtitle": "Professional development, mentorship, networking, representation and academic community.", "page": "MechE", "items": [{"label": "UT ASME", "url": "https://www.utasme.org/"}, {"label": "Women in Mechanical Engineering", "url": "https://texaswme.weebly.com/"}, {"label": "Pi Tau Sigma", "url": "https://cockrell.utexas.edu/student-life/student-organizations/"}, {"label": "ME Undergraduate Advisory Board", "url": "https://me.utexas.edu/connect/student-community/"}, {"label": "Texas Engineers in Business", "url": "https://texaseib.org/"}, {"label": "Business & Engineering · NOBE", "url": "https://www.nobetexas.org/"}, {"label": "All engineering organizations", "url": "https://cockrell.utexas.edu/student-life/student-organizations/"}]}, {"title": "MechE Texas Inventionworks", "subtitle": "UT’s maker space in EER. Start here to enroll and complete the introductory training.", "page": "MechE", "items": [{"label": "Culture & Community module", "url": "https://utexas.instructure.com/courses/1377490/modules#module_1710750"}, {"label": "Enroll in the TIW Canvas course", "url": "https://utexas.instructure.com/enroll/MT8GYT"}, {"label": "Equipment training on Canvas", "url": "https://utexas.instructure.com/courses/1377490"}]}, {"title": "MechE Equipment training", "subtitle": "Choose your tool, check its requirements and complete the equipment-specific training.", "page": "MechE", "items": [{"label": "Laser cutting training", "url": "https://inventionworks.engr.utexas.edu/about/resources/areas"}, {"label": "Machine shop training", "url": "https://inventionworks.engr.utexas.edu/about/resources/areas"}, {"label": "3D printing equipment", "url": "https://inventionworks.engr.utexas.edu/about/resources/equipment"}, {"label": "Soldering & electronics equipment", "url": "https://inventionworks.engr.utexas.edu/about/resources/equipment"}]}, {"title": "Program calendars and schedules", "items": [{"label": "MSTC Class of 2027 Program Calendar.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15905189"}, {"label": "MSTC Class of 2027 Fall Intensive Schedule.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16147328"}, {"label": "Fa26 MSTC Class Weekend Schedule.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16147325"}, {"label": "MSTC Class of 2027 Launch Week Schedule.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15988629"}, {"label": "Su26 MSTC Class Weekend Schedule.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15988630"}], "subtitle": "Program calendars and schedules", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Advising & appointments", "items": [{"label": "MSTC Program Office Advising", "url": "https://calendly.com/ian-bidot/office-hours"}, {"label": "Career Management Advising", "url": "https://utexas.instructure.com/courses/1365560"}, {"label": "Disability & Access Advising", "url": "https://community.utexas.edu/disability/drop-in/"}, {"label": "Financial Aid Advising", "url": "https://outlook.office365.com/owa/calendar/McCombsMBAProgramOffice@utexas.onmicrosoft.com/bookings/s/zA7wdnxO_kWc2LiBs_SmNQ2"}, {"label": "International Student and Scholar Services Advising", "url": "https://global.utexas.edu/isss/advising-services"}, {"label": "Veteran and Military Affiliated Services Advising", "url": "https://deanofstudents.utexas.edu/veterans/"}], "subtitle": "Program office · student support", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Team dynamics & collaboration", "items": [{"label": "The Team That Wasn't (HBR Case Study)", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16006594"}, {"label": "Case: HBP - The Team That Wasn’t", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16006620"}, {"label": "Too Hot to Handle? How to ManageRelationship Conflict", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16006622"}, {"label": "Summer 2026_ Building Trust and Alignment in Teams_Canvas.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16032467"}, {"label": "Team Development and Project Launch Worksheet.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16032466"}], "subtitle": "Workshop · course materials", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Student request forms", "items": [{"label": "MSTC Program Office - Online Attendance Request", "url": "https://forms.gle/xeaAFBLaZcyMqnVcA"}, {"label": "MSTC Program Office - Excused Absence Request", "url": "https://forms.gle/13kPZxgqPzTtYqd4A"}, {"label": "McCombs Study Room Reservation Request", "url": "https://reservations.utexas.edu/#McCombs%20School%20of%20Business"}], "subtitle": "Attendance · absences · rooms", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Library & research", "items": [{"label": "MSTC Business Library & Research Guide", "url": "http://guides.lib.utexas.edu/MSTC"}, {"label": "Business Research Center", "url": "https://guides.lib.utexas.edu/BRC"}, {"label": "Business Research Center Consultation Bookings", "url": "https://libcal.lib.utexas.edu/appointments/UTBusinessLibrarian"}, {"label": "LinkedIn Learning for Students", "url": "https://hr.utexas.edu/learning-development/online-learning/linkedin-learning#students"}], "subtitle": "Research guides · consultations", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Student essentials", "items": [{"label": "Onboarding and Launch Week Prep", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904211"}, {"label": "Registration and Billing", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904212"}, {"label": "Getting Your Student ID Card", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904213"}, {"label": "McCombs Payment Portal and Financial Aid", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904214"}, {"label": "Business Office Payment Portal", "url": "https://utdirect.utexas.edu/business/payment/portal/"}, {"label": "MyUT (includes What I Owe, Class Listings, Official Grades, RIS, and more)", "url": "https://my.utexas.edu/"}, {"label": "Texas One Stop", "url": "https://onestop.utexas.edu/"}, {"label": "LinkedIn Learning for Students", "url": "https://hr.utexas.edu/learning-development/online-learning/linkedin-learning#students"}, {"label": "McCombs Online Store", "url": "https://utlinestore.utexas.edu/collections/mccombs"}, {"label": "Duo MFA Enrollment", "url": "https://ut.service-now.com/sp?id=kb_article&number=KB0018240"}, {"label": "UT ServiceNow - IT Helpdesk", "url": "https://ut.service-now.com/sp?id=ut_bs_service_detail&sys_id=f8a2f29b0ff3960003d2e498b1050ed8"}, {"label": "IT@UT Help Center for Students", "url": "https://it.utexas.edu/students"}, {"label": "Using Your UT Official Student Email", "url": "https://ut.service-now.com/sp?id=kb_article&number=KB0019729"}, {"label": "Setting Up Your UT Gmail (optional)", "url": "https://get.utmail.utexas.edu/"}, {"label": "Claiming an MSTC-specific UTmail alias", "url": "https://cloud.wikis.utexas.edu/wiki/spaces/MSBTech/pages/69808173/McCombs+Student+Email+Addresses+in+UTmail+Aliases"}, {"label": "Connect to UT VPN", "url": "https://ut.service-now.com/sp?id=kb_article&number=KB0018586"}, {"label": "Free Office 365 For Students", "url": "https://microsoft365.utexas.edu/students-and-microsoft-365"}, {"label": "Rowling Hall Media Services Info", "url": "https://www.mccombs.utexas.edu/about/tech/media-services/rowling-hall/rrh-information/"}, {"label": "Rowling Hall Equipment Checkout Policy for Students", "url": "https://www.mccombs.utexas.edu/about/tech/media-services/rowling-hall/rrh-information/rrh-department-information/#:~:text=Rowling%20Hall%20Equipment%20Checkout%20Policy%20for%20Students"}], "subtitle": "Registration · billing · IT", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Harvard Business Publishing", "items": [{"label": "HBS Press Chapter: Forming the Team: The Crew and Its Charter", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904232"}, {"label": "How to Ask for an Email Introduction", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904233"}, {"label": "The Art of Asking Smarter Questions", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904234"}, {"label": "Authenticity, Identity, and Being Yourself at Work (HBR Work Smart Series)", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904235"}, {"label": "Experience, Opportunity, and Developing Your Career (HBR Work Smart Series)", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904236"}, {"label": "Boundaries, Priorities, and Finding Work-Life Balance (HBR Work Smart Series)", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904237"}, {"label": "Bosses, Coworkers, and Building Great Work Relationships (HBR Work Smart Series)", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904238"}], "subtitle": "Cases · HBR work smart", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Harvard ManageMentor", "items": [{"label": "Harvard ManageMentor: Time Management", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904240"}], "subtitle": "Leadership · professional skills", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Innovation ecosystem", "items": [{"label": "The Navigator | Create. Innovate. Launch.", "url": "https://navigator.discoveries.utexas.edu/"}, {"label": "Discovery to Impact (Office of Tech Commercialization)", "url": "https://discoveries.utexas.edu/"}, {"label": "Texas Innovation Center", "url": "https://texasinnovationcenter.utexas.edu/"}, {"label": "UT Startup Resource Guide", "url": "https://utexas.app.box.com/v/UT-Startup-Resource-Guide"}, {"label": "Texas Inventionworks", "url": "https://inventionworks.engr.utexas.edu/"}, {"label": "Texas Entrepreneurship", "url": "https://www.utexas.edu/entrepreneurship"}, {"label": "Brumley Institute For Graduate Entrepreneurship (BIG-E)", "url": "https://www.mccombs.utexas.edu/centers-initiatives/brumley-institute/"}, {"label": "Kendra Scott Women's Entrepreneurship Leadership Institute (KSWELI)", "url": "https://kswelinstitute.utexas.edu/"}, {"label": "Harkey Institute for Entrepreneurial Studies", "url": "https://www.mccombs.utexas.edu/centers-and-initiatives/harkey-institute-for-entrepreneurial-studies/"}, {"label": "Herb Kelleher Entrepreneurship Center (HKEC)", "url": "https://herbkellehercenter.mccombs.utexas.edu/"}, {"label": "HKEC's UT Startup Ecosystem Resources", "url": "https://herbkellehercenter.mccombs.utexas.edu/ecosystem/"}, {"label": "IC2 Institute", "url": "https://ic2.utexas.edu/"}, {"label": "Austin Technology Incubator", "url": "https://ati.utexas.edu/"}, {"label": "Global Sustainability Leadership Institute", "url": "https://www.mccombs.utexas.edu/centers-initiatives/global-sustainability-leadership-institute/"}, {"label": "Energy Institute", "url": "https://energy.utexas.edu/"}, {"label": "NSF I-Corps Southwest Hub (UT Austin)", "url": "https://swicorps.org/"}, {"label": "Texas Advanced Computing Center (TACC)", "url": "https://tacc.utexas.edu/"}], "subtitle": "Centers · accelerators · research", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Military student resources", "items": [{"label": "UT - GI Bill Benefits Page", "url": "https://onestop.utexas.edu/managing-costs/veteran-education-benefits/gi-bill-benefits/"}, {"label": "UT - Veteran Education Benfits Page", "url": "https://onestop.utexas.edu/managing-costs/veteran-education-benefits/"}, {"label": "MSTC VA Benefits Reference Sheet 2026-2027.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15905211"}], "subtitle": "GI Bill · veteran services", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Handbook & degree plan", "items": [{"label": "Technology Commercialization_MSTC 2026-2027.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15905202"}, {"label": "MSTC Degree Plan 2026-2027.pdf", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15905207"}], "subtitle": "Program requirements · degree plan", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Onboarding & campus logistics", "items": [{"label": "Onboarding and Launch Week Prep", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904274"}, {"label": "AC to ATT- Tejas- Walking Directions and Map.pptx", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15990052"}, {"label": "Directions to Tejas Dining from Parking Garages.pptx", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15990053"}, {"label": "MSTC Team Charters - Due Sunday, June 14", "url": "https://utexas.instructure.com/courses/1447036/modules/items/15904275"}], "subtitle": "Orientation · schedules · campus", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Health, access & student support", "items": [{"label": "The Graduate School at UT Austin (including OGA)", "url": "https://gradschool.utexas.edu/"}, {"label": "McCombs Student Online Instruction Wiki Page", "url": "https://wikis.utexas.edu/display/MSBTech/Student+Online+Instruction+Wiki"}, {"label": "University Class Absence Notification Request (critical situations and/or medical or family emergencies)", "url": "https://deanofstudents.utexas.edu/sos/absencenotificationrequest.php"}, {"label": "Student Emergency Fund Donation Site", "url": "https://hornraiser.utexas.edu/project/20497"}, {"label": "Student Emergency Fund Request Form", "url": "https://deanofstudents.utexas.edu/secure/emergency/fundrequestform.php"}, {"label": "Community resources available via the social care network", "url": "https://findhelp.org/"}, {"label": "UT Austin Disability and Access", "url": "https://diversity.utexas.edu/disability/"}], "subtitle": "Health · accessibility · support", "description": "Open a link below to continue to the official Canvas or UT resource.", "page": "MSTC"}, {"title": "Career development & resources", "subtitle": "Career advising · job search", "description": "Graduate career services include resume and CV reviews, mock interviews, career and internship coaching, and job-search guidance. Students can also explore job opportunities through 12Twenty@Texas.", "items": [{"label": "Graduate Career Advising & Job Opportunities", "url": "https://gradcareer.utexas.edu/"}], "page": "MSTC"}], "events": [{"day": "15", "month": "OCT", "date": "Thursday, October 15, 2026", "title": "Launch Pad: Startup Pitches & Networking", "kind": "Event", "time": "5:00–7:00 PM", "where": "STATION Austin · 701 Brazos St.", "cost": "Free", "desc": "An evening of startup pitches and networking with founders, builders, investors, and innovation leaders.", "url": "https://stationaustin.org/event/%F0%9F%9A%80-launch-pad/", "cta": "Event details & registration", "short": "Launch Pad"}, {"day": "16", "month": "OCT", "date": "Friday, October 16, 2026", "title": "Forty Acres Founders Program", "kind": "Application deadline", "time": "Deadline: October 16", "where": "Herb Kelleher Entrepreneurship Center", "cost": "", "desc": "Mentorship, seminars, and venture-building support for UT student entrepreneurs. Explore customer discovery, product-market fit, MVP testing, and startup strategy.", "url": "https://herbkellehercenter.mccombs.utexas.edu/faf/", "cta": "Learn more & apply", "short": "Forty Acres Founders"}, {"day": "20", "month": "OCT", "date": "Tuesday, October 20, 2026", "title": "FIESTA Austin Startup Pitch & Networking Night", "kind": "Event", "time": "5:30–8:30 PM", "where": "STATION Austin · 701 Brazos St.", "cost": "", "desc": "Meet founders, investors, entrepreneurs, and startup professionals. Discover early-stage ventures and hear founder pitches.", "url": "https://stationaustin.org/event/fiesta-community-meetup/", "cta": "Event details & registration", "short": "FIESTA Austin"}, {"day": "26–30", "month": "OCT", "date": "Monday–Friday, October 26–30, 2026", "title": "Austin Tech Week", "kind": "Save the date", "time": "Five days of programming", "where": "Various locations throughout Austin", "cost": "", "desc": "Workshops, founder discussions, investor networking, startup showcases, and emerging technology programming across Austin.", "url": "https://www.austintech.com/", "cta": "Explore Austin Tech Week", "short": "Austin Tech Week"}, {"day": "27", "month": "OCT", "date": "Tuesday, October 27, 2026", "title": "Impact Chat: From Semiconductors to Sustainability", "kind": "Event", "time": "5:30–7:15 PM", "where": "RRH Crum Auditorium · UT Austin", "cost": "", "desc": "Dr. Alyson Freeman of Dell Technologies and GSLI Managing Director RoseAnne Franco discuss AI, sustainable innovation, and environmental challenges.", "url": "https://www.eventbrite.com/e/impact-chat-from-semiconductors-to-sustainability-with-alyson-freeman-tickets-1992606998171", "cta": "Learn more & register", "short": "Impact Chat"}, {"day": "27", "month": "OCT", "date": "Tuesday, October 27, 2026", "title": "AITX Community Monthly Meetup", "kind": "Event", "time": "5:30–7:30 PM", "where": "Antler VC · 800 Brazos St., Suite 340", "cost": "", "desc": "Part of Austin Tech Week: meet AI entrepreneurs and engineers, see real-world AI demonstrations, and explore emerging products.", "url": "https://www.austintech.com/agenda", "cta": "Explore the agenda", "short": "AITX Meetup"}, {"day": "29", "month": "OCT", "date": "Thursday, October 29, 2026", "title": "UT Austin Quant Night", "kind": "Event", "time": "5:00–7:00 PM", "where": "Etter-Harbin Alumni Center · UT Austin", "cost": "", "desc": "Connect with alumni and recruiters from AMD, Aurora Energy Research, Expedia, ExxonMobil, Microsoft, Ramp, Sandia National Laboratories, Texas 2036, and others. A networking prep session runs 4:00–5:00 PM at the same location.", "url": "https://gradcareer.utexas.edu", "cta": "Learn more", "short": "Quant Night"}, {"day": "30", "month": "OCT", "date": "Friday, October 30, 2026", "title": "Activate Fellowship · Cohort 2027", "kind": "Application deadline", "time": "Deadline: October 30", "where": "Deep tech, energy, materials, robotics, computing & life sciences", "cost": "", "desc": "A two-year fellowship supporting scientists and engineers who want to turn breakthrough research into companies. Review eligibility and program details.", "url": "https://activate.org/the-fellowship/", "cta": "Learn more & apply", "short": "Activate Fellowship"}, {"day": "1", "month": "NOV", "date": "Sunday, November 1, 2026", "title": "Nucleate Activator", "kind": "Application deadline", "time": "Deadline: November 1", "where": "Biotech, life sciences & healthcare innovation", "cost": "", "desc": "An equity-free accelerator for early-stage biotech founders, with team formation, venture-building workshops, mentorship, and pitch showcases.", "url": "https://www.nucleate.org/", "cta": "Learn more & apply", "short": "Nucleate Activator"}, {"day": "1", "month": "NOV", "date": "Sunday, November 1, 2026", "title": "Brumley Startup Consulting Practicum (Spring 2027)", "kind": "Application deadline", "time": "Deadline: November 1", "where": "Brumley Institute for Graduate Entrepreneurship", "cost": "", "desc": "Semester-long consulting projects with Austin startups from the Brumley Accelerator Program - market validation, competitive analysis, financial analysis, business model assessment, and growth planning. Apply and get approval before registering, and confirm how it fits your degree plan.", "url": "https://mccombs.qualtrics.com/jfe/form/SV_e9hjvAtwZbO4Uom", "cta": "Apply", "short": "Brumley Practicum"}, {"day": "2", "month": "NOV", "date": "Monday, November 2, 2026", "title": "Austin Startup Meetup", "kind": "Event", "time": "6:00–10:00 PM", "where": "STATION Austin · 701 Brazos St.", "cost": "", "desc": "A monthly meetup with entrepreneurs, founders, investors, and industry professionals - share startup ideas, discuss challenges, and exchange feedback.", "url": "https://stationaustin.org/event/austin-startup-meetup/", "cta": "Event details & registration", "short": "Austin Startup Meetup"}, {"day": "3", "month": "NOV", "date": "Tuesday, November 3, 2026", "title": "Founder-Led Sales Meetup", "kind": "Event", "time": "6:30 PM", "where": "STATION Austin · 701 Brazos St.", "cost": "", "desc": "A practical session on sales pitches, lead generation, and winning early customers - relevant to customer discovery, go-to-market strategy, and commercialization.", "url": "https://stationaustin.org/event/founder-led-sales-meetup/", "cta": "Learn more", "short": "Founder-Led Sales"}, {"day": "4", "month": "NOV", "date": "Wednesday, November 4, 2026", "title": "AI Automation & Marketing Meetup", "kind": "Event", "time": "6:30 PM", "where": "STATION Austin · 701 Brazos St.", "cost": "", "desc": "Live demonstrations and practical AI strategies for marketing, workflow automation, and growth, with founders, developers, and marketers.", "url": "https://stationaustin.org/event/ai-automation-and-marketing-meetup/", "cta": "Event details & registration", "short": "AI Automation & Marketing"}, {"day": "5", "month": "NOV", "date": "Thursday, November 5, 2026", "title": "Industry Night - Guest Speaker and/or Panel Discussion", "kind": "Event", "time": "5:00–9:00 PM", "where": "RRH 3.310 · Robert B. Rowling Hall", "cost": "", "desc": "Weekend 5 opens with an MSTC guest speaker or industry panel, part of the Fall 2026 class weekend schedule.", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16147325", "cta": "View full class schedule (Canvas)", "short": "Industry Night"}, {"day": "5", "month": "NOV", "date": "Thursday, November 5, 2026", "title": "Freed Family Pitch Competition Finals 2026", "kind": "Event", "time": "3:00–7:00 PM", "where": "Crum Auditorium · Robert B. Rowling Hall", "cost": "", "desc": "Student teams pitch their startups for a chance to win $65,000 in cash and prizes, with insights from seasoned entrepreneurs and the Texas startup ecosystem.", "url": "https://www.eventbrite.com/e/freed-family-pitch-competition-finals-2026-tickets-2003142846176", "cta": "Event details & registration", "short": "Freed Family Pitch Finals"}, {"day": "8", "month": "NOV", "date": "Sunday, November 8, 2026", "title": "Texas Venture Labs Investment Competition - application deadline", "kind": "Application deadline", "time": "Deadline: 11:59 PM", "where": "Brumley Institute for Graduate Entrepreneurship", "cost": "", "desc": "Apply to pitch your venture to experienced entrepreneurs and investors for feedback and cash prizes. The competition itself is December 11.", "url": "https://www.mccombs.utexas.edu/centers-initiatives/brumley-institute/tvl-investment-competition/", "cta": "Learn more & apply", "short": "TVLIC deadline"}, {"day": "10", "month": "NOV", "date": "Tuesday, November 10, 2026", "title": "Longhorns in Sustainability: A Career Panel", "kind": "Event", "time": "5:30–7:30 PM", "where": "Crum Auditorium · Robert B. Rowling Hall", "cost": "Free", "desc": "GSLI and the Texas Exes Sustainability Alumni Network host a career panel with UT alumni working in sustainability, followed by networking and pizza.", "url": "https://calendar.utexas.edu/event/longhorns-in-sustainability-a-career-panel-5580", "cta": "Learn more & RSVP", "short": "Sustainability Career Panel"}, {"day": "10", "month": "NOV", "date": "Tuesday, November 10, 2026", "title": "SEED: What's Next Entrepreneurship Ecosystem Panel", "kind": "Event", "time": "5:30–7:00 PM", "where": "RRH 4.402 · Robert B. Rowling Hall", "cost": "", "desc": "Dinner, networking, and a discussion of the resources, connections, and next steps available to aspiring founders across UT's entrepreneurial community.", "url": "https://calendar.utexas.edu/event/seed-what-comes-next-entrepreneurship-ecoystem-panel", "cta": "Learn more & RSVP", "short": "SEED: What’s Next"}, {"day": "11", "month": "NOV", "date": "Wednesday, November 11, 2026", "title": "November Startup Coffee Connect", "kind": "Event", "time": "10:00–11:30 AM", "where": "Texas Innovation Center, corridor connecting ECJ and EER, across from O's Cafe", "cost": "Free", "desc": "Meet Longhorn founders and others exploring entrepreneurship over coffee and breakfast tacos.", "url": "https://herbkellehercenter.mccombs.utexas.edu/events/", "cta": "Learn more & RSVP", "short": "Startup Coffee Connect"}, {"day": "11", "month": "NOV", "date": "Wednesday, November 11, 2026", "title": "Bioscience & Biotech Career Fair", "kind": "Event", "time": "12:00–5:00 PM", "where": "Virtual", "cost": "", "desc": "Connect with employers across bioscience and biotechnology - relevant for MSTC students interested in healthcare technology, biotech commercialization, or innovation management.", "url": "https://gradcareer.utexas.edu/", "cta": "Learn more", "short": "Bioscience & Biotech Career Fair"}, {"day": "17", "month": "NOV", "date": "Tuesday, November 17, 2026", "title": "FIESTA Austin Startup Pitch & Networking Night", "kind": "Event", "time": "5:30 PM", "where": "STATION Austin · 701 Brazos St.", "cost": "", "desc": "Founders pitch their ventures and connect with Austin's startup community - investors, entrepreneurs, and startup professionals.", "url": "https://stationaustin.org/event/fiesta-community-meetup/", "cta": "Event details & registration", "short": "FIESTA Austin"}, {"day": "19", "month": "NOV", "date": "Thursday, November 19, 2026", "title": "Student Safety & Security Briefing with Texas Global", "kind": "Event", "time": "5:00–7:00 PM", "where": "Online · optional in-person viewing in RRH 3.310", "cost": "", "desc": "A virtual Texas Global briefing on travel safety, security, and resources for the upcoming MSTC Global Trip. The last hour is Q&A. The RRH 3.310 classroom is open with the presentation streamed on screen for anyone who prefers to attend in person.", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16147325", "cta": "View full class schedule (Canvas)", "short": "Safety & Security Briefing"}, {"day": "20", "month": "NOV", "date": "Friday, November 20, 2026", "title": "STC 384 - New Venture Strategies", "kind": "Class session", "time": "4:00–8:00 PM", "where": "RRH 3.310 · Robert B. Rowling Hall", "cost": "", "desc": "Weekend 6 class session with Prof. Ram Ranganathan. Food and beverages are available before the session near the classroom.", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16147325", "cta": "View full class schedule (Canvas)", "short": "STC 384"}, {"day": "21", "month": "NOV", "date": "Saturday, November 21, 2026", "title": "STC 294 - Managing Product Development & Production", "kind": "Class session", "time": "8:00 AM–12:00 PM", "where": "RRH 3.310 · Robert B. Rowling Hall", "cost": "", "desc": "Weekend 6 class session with Prof. David Hendrawirawan. Food and beverages are available before the session near the classroom.", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16147325", "cta": "View full class schedule (Canvas)", "short": "STC 294"}, {"day": "21", "month": "NOV", "date": "Saturday, November 21, 2026", "title": "STC 288 - New Venture Finance", "kind": "Class session", "time": "1:00–5:00 PM", "where": "RRH 3.310 · Robert B. Rowling Hall", "cost": "", "desc": "Weekend 6 class session with Prof. Ken Wiles. Food and beverages are available before the session near the classroom.", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16147325", "cta": "View full class schedule (Canvas)", "short": "STC 288"}, {"day": "23–29", "month": "NOV", "date": "Monday–Sunday, November 23–29, 2026", "title": "Fall Break & Thanksgiving", "kind": "Save the date", "time": "No class sessions", "where": "MSTC program-wide", "cost": "", "desc": "No MSTC class weekend this week - break before Weekend 7 and the December session.", "url": "https://utexas.instructure.com/courses/1447036/modules/items/16147325", "cta": "View full class schedule (Canvas)", "short": "Fall Break & Thanksgiving"}, {"day": "30", "month": "NOV", "date": "Monday, November 30, 2026", "title": "UT CONNECT: Graduate Student Project Opportunities (Spring 2027)", "kind": "Save the date", "time": "", "where": "", "cost": "", "desc": "UT offices and departments submit Spring 2027 projects for CONNECT by this date; graduate students and postdocs can then apply to work on data analysis, research, program evaluation, or organizational improvement projects.", "url": "https://gradcareer.utexas.edu/internships/ut/connect", "cta": "Learn more", "short": "UT CONNECT Projects"}, {"day": "11", "month": "DEC", "date": "Friday, December 11, 2026", "title": "Texas Venture Labs Investment Competition (TVLIC)", "kind": "Event", "time": "", "where": "Robert B. Rowling Hall · UT Austin", "cost": "", "desc": "UT graduate students pitch their ventures to experienced entrepreneurs and investors for feedback and cash prizes - the Brumley Institute's venture capital fundraising simulation. Applications closed November 8.", "url": "https://www.mccombs.utexas.edu/centers-initiatives/brumley-institute/tvl-investment-competition/", "cta": "Learn more", "short": "TVLIC"}], "extra": [{"label": "Graduate Career Advising & Job Opportunities", "url": "https://gradcareer.utexas.edu/", "description": "Resume and CV reviews, mock interviews, career and internship coaching, and job-search guidance. Includes access to 12Twenty@Texas job opportunities."}]};
+</script>
+<script>
+/* ============================================================================
+   Layout model: every tile owns an explicit cell {col,row} and a size {w,h},
+   each capped at 3. The board is COLS wide and as deep as you build it.
+
+     type 'section' ref = section title     -> that section's links
+     type 'link'    ref = "section||label"  -> (folded into 'pins')
+     type 'pins'    refs = [...]            -> everything pinned individually
+     type 'events'  ref = null              -> what is coming up
+     type 'today'   ref = null              -> what is on right now
+   ========================================================================== */
+const KEY='lhl-me-grid-v2', THEME_KEY='lhl-me-theme', BG_KEY='lhl-me-bg',
+      HINT_KEY='lhl-me-hint', DZ_KEY='lhl-me-dz', NAME_KEY='lhl-me-name';
+const PAGES=['General','MBA','MechE','MSTC'];
+const M={JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
+const TONES=['plain','accent','ink'];
+const ROW=128, GAP=14, MAXSPAN=3, MAXROWS=60;
+// the calendar is the one tile that starts at 2x2 and may grow to 4x4
+const maxSpan=t=>t&&t.type==='cal'?4:MAXSPAN, minSpan=t=>t&&t.type==='cal'?2:1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const store={
+  get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+};
+// four across everywhere but a phone, so the board keeps its shape in a narrow panel
+function columns(){return window.innerWidth<520?2:4;}
+
+/* ---------- dates ---------- */
+const today=new Date();
+const mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+function evStart(e){const m=M[e.month];return m==null?null:new Date(2026,m,parseInt(e.day,10));}
+function evEnd(e){const m=M[e.month];return m==null?null:new Date(2026,m,Number(String(e.day).split('–')[1]||parseInt(e.day,10)));}
+function isPast(e){const x=evEnd(e);return x?x<mid(today):false;}
+function isNow(e){const s=evStart(e),x=evEnd(e),t=mid(today);return !!s&&s<=t&&x>=t;}
+const upcoming=()=>DATA.events.filter(e=>!isPast(e));
+
+/* ---------- index ---------- */
+const BY_TITLE={};DATA.sections.forEach(s=>BY_TITLE[s.title]=s);
+const INDEX=[];
+DATA.sections.forEach(sec=>(sec.items||[]).forEach(i=>INDEX.push({section:sec.title,page:sec.page,label:i.label,url:i.url,ref:sec.title+'||'+i.label})));
+function linkByRef(ref){
+  const p=String(ref).split('||'),sec=BY_TITLE[p[0]];
+  if(!sec)return null;
+  const it=(sec.items||[]).filter(i=>i.label===p[1])[0];
+  return it?{section:p[0],label:it.label,url:it.url}:null;
+}
+
+/* ---------- backdrops ----------
+   Inline SVG, so nothing loads from outside. Generic longhorn and Texas
+   motifs, deliberately not a likeness of Bevo - the mascot is a UT trademark
+   and this site keeps its distance from UT branding. */
+// tone says what sits on the canvas itself (greeting, footer): 'dark' = light text, 'light' = dark text, none = follow the theme
+const BACKDROPS=[
+  {id:'white', label:'White',  color:'#FFFFFF', img:'none', size:'auto', tone:'light'},
+  {id:'black', label:'Black',  color:'#000000', img:'none', size:'auto', tone:'dark'},
+  {id:'blue',  label:'Blue',   color:'', img:"linear-gradient(176deg,color-mix(in srgb,var(--accent) 16%,var(--bg)) 0%,var(--bg) 46%)", size:'cover'},
+  {id:'orange',label:'Orange', color:'', img:"linear-gradient(176deg,color-mix(in srgb,#A24D12 26%,var(--bg)) 0%,var(--bg) 46%)", size:'cover'},
+  {id:'purple',label:'Purple', color:'', img:"linear-gradient(176deg,color-mix(in srgb,#8E44D6 22%,var(--bg)) 0%,var(--bg) 46%)", size:'cover'},
+  {id:'texas', label:'Burnt orange', color:'#A24D12', img:'none', size:'auto', tone:'dark'}
+];
+const BG_OLD={sun:'blue'};
+function applyBackdrop(id){
+  const b=BACKDROPS.filter(x=>x.id===(BG_OLD[id]||id))[0]||BACKDROPS[0];
+  document.body.style.backgroundImage=b.img;
+  document.body.style.backgroundSize=b.size;
+  document.body.style.backgroundColor=b.color||'';
+  if(b.tone)document.documentElement.setAttribute('data-bgtone',b.tone);else document.documentElement.removeAttribute('data-bgtone');
+  store.set(BG_KEY,b.id);
+  const host=$('bgs');
+  if(host)[].slice.call(host.children).forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.bg===b.id)));
+}
+function renderBackdrops(){
+  const host=$('bgs');if(!host)return;
+  const raw=store.get(BG_KEY)||'white',cur=BG_OLD[raw]||raw;
+  host.innerHTML=BACKDROPS.map(b=>
+    '<button type="button" data-bg="'+b.id+'" aria-pressed="'+(b.id===cur)+'" title="'+esc(b.label)+'" '+
+    'style="'+(b.color?'background-color:'+b.color+';':'')+'background-image:'+b.img.replace(/"/g,'&quot;')+';background-size:'+b.size+'">'+
+    '<i>'+esc(b.label)+'</i></button>').join('');
+}
+
+/* ---------- pictures ----------
+   Built-in pictures are inline so nothing loads from outside; real photos get
+   added to this list. A student can also add a photo of their own, which
+   stays in their browser. */
+const PICS=[{"id": "bluebonnets", "label": "Bluebonnets", "s": "<rect width='400' height='300' fill='#BFE3F5'/><path d='M0 150 Q200 110 400 150 V300 H0Z' fill='#7DB75F'/><path d='M0 200 Q200 170 400 205 V300 H0Z' fill='#5E9E48'/><path d='M19 300 Q23 219 19 179' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='19' cy='179' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='170' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='19' cy='161' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='152' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='19' cy='143' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='134' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='19' cy='125' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M48 300 Q42 213 48 166' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='48' cy='166' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='157' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='48' cy='148' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='139' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='48' cy='130' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='121' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='48' cy='112' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M70 300 Q73 216 70 172' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='70' cy='172' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='163' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='70' cy='154' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='145' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='70' cy='136' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='127' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='70' cy='118' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M95 300 Q103 213 95 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='95' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='95' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='95' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='95' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M113 300 Q107 212 113 164' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='113' cy='164' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='155' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='113' cy='146' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='137' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='113' cy='128' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='119' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='113' cy='110' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M140 300 Q134 236 140 213' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='140' cy='213' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='204' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='140' cy='195' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='186' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='140' cy='177' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='168' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='140' cy='159' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M161 300 Q166 215 161 171' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='161' cy='171' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='162' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='161' cy='153' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='144' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='161' cy='135' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='126' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='161' cy='117' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M182 300 Q181 217 182 175' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='182' cy='175' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='166' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='182' cy='157' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='148' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='182' cy='139' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='130' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='182' cy='121' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M216 300 Q220 213 216 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='216' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='216' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='216' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='216' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M230 300 Q223 224 230 188' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='230' cy='188' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='179' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='230' cy='170' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='161' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='230' cy='152' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='143' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='230' cy='134' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M262 300 Q263 218 262 177' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='262' cy='177' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='168' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='262' cy='159' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='150' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='262' cy='141' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='132' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='262' cy='123' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M284 300 Q279 219 284 178' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='284' cy='178' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='169' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='284' cy='160' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='151' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='284' cy='142' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='133' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='284' cy='124' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M311 300 Q308 229 311 199' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='311' cy='199' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='190' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='311' cy='181' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='172' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='311' cy='163' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='154' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='311' cy='145' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M327 300 Q330 222 327 184' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='327' cy='184' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='175' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='327' cy='166' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='157' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='327' cy='148' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='139' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='327' cy='130' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M351 300 Q345 245 351 230' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='351' cy='230' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='221' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='351' cy='212' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='203' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='351' cy='194' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='185' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='351' cy='176' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M383 300 Q381 213 383 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='383' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='383' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='383' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='383' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/>"}];
+const PIC_BY={};PICS.forEach(p=>PIC_BY[p.id]=p);
+const picSVG=p=>p.src?'<img class="pic-i" src="'+p.src+'" alt="" draggable="false">':'<svg class="pic-i" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+p.s+'</svg>';
+
+/* ---------- state ---------- */
+const STARTER=[
+  {uid:'a',type:'today', ref:null,col:0,row:0,w:2,h:1,tone:'ink'},
+  {uid:'b',type:'events',ref:null,col:2,row:0,w:1,h:2,tone:'plain'},
+  {uid:'c',type:'pins',  refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & “What I Owe”','UT Essentials||UT Email (Office 365)'],col:3,row:0,w:1,h:2,tone:'accent'},
+  {uid:'k',type:'ask',   ref:null,col:0,row:1,w:2,h:1,tone:'plain'},
+  {uid:'d',type:'section',ref:'Academics & Classes',col:0,row:2,w:2,h:2,tone:'plain'},
+  {uid:'e',type:'section',ref:'Registration & Records',col:2,row:2,w:2,h:2,tone:'plain'},
+  {uid:'f',type:'section',ref:'Tuition & Financial Aid',col:0,row:4,w:2,h:2,tone:'plain'},
+  {uid:'g',type:'section',ref:'UT Essentials',col:2,row:4,w:2,h:2,tone:'plain'},
+  {uid:'h',type:'section',ref:'Housing & Dining',col:0,row:6,w:2,h:2,tone:'plain'},
+  {uid:'i',type:'section',ref:'Health & Safety',col:2,row:6,w:2,h:2,tone:'plain'},
+  {uid:'m',type:'cal',ref:null,col:0,row:8,w:2,h:2,tone:'plain'}
+];
+let tiles=load(),seq=Date.now();
+if(store.get('lhl-me-cal')!=='1'){
+  store.set('lhl-me-cal','1');
+  if(!tiles.some(t=>t.type==='cal'))tiles.push({uid:'cal0',type:'cal',ref:null,col:0,row:tiles.reduce((n,t)=>Math.max(n,t.row+t.h),0),w:2,h:2,tone:'plain'});
+}
+const uid=()=>'t'+(++seq).toString(36);
+const WIDGET=t=>t==='events'||t==='today';
+const pinsTile=()=>tiles.filter(t=>t.type==='pins')[0];
+const has=(t,r)=>t==='link'
+  ? !!(pinsTile()&&pinsTile().refs.indexOf(r)>=0)
+  : tiles.some(x=>x.type===t&&x.ref===r);
+
+function ok(t){
+  if(!t||typeof t!=='object')return false;
+  if(WIDGET(t.type)||t.type==='ask'||t.type==='cal')return true;
+  if(t.type==='pic')return !!(PIC_BY[t.ref]||(typeof t.src==='string'&&t.src.indexOf('data:image/')===0));
+  if(t.type==='section')return !!BY_TITLE[t.ref];
+  // Self-healing: drop refs that no longer resolve, retire the tile when empty.
+  if(t.type==='pins'){t.refs=(t.refs||[]).filter(r=>linkByRef(r));return t.refs.length>0;}
+  return false;
+}
+function normalize(t){
+  t.w=clamp(t.w|0||1,minSpan(t),maxSpan(t));
+  t.h=clamp(t.h|0||1,minSpan(t),maxSpan(t));
+  t.col=clamp(t.col|0,0,10);
+  t.row=clamp(t.row|0,0,MAXROWS);
+  if(!TONES.includes(t.tone))t.tone='plain';
+  if(t.type==='section')t.hidden=Array.isArray(t.hidden)?t.hidden.filter(x=>typeof x==='string'):[];
+  return t;
+}
+function load(){
+  try{
+    const raw=store.get(KEY);
+    if(!raw)return STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));
+    const p=JSON.parse(raw);
+    const clean=Array.isArray(p)?p.filter(ok).map(normalize):[];
+    return clean.length?clean:STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));
+  }catch(e){return STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));}
+}
+function save(){try{store.set(KEY,JSON.stringify(tiles));}catch(e){}}
+
+/* ---------- occupancy ----------
+   Placement is kept where the student put it; a tile only moves when
+   something else genuinely overlaps it, and then only downward. Holes are
+   left alone on purpose - the cell outlines show they are open. */
+const hits=(a,b)=>a.col<b.col+b.w&&b.col<a.col+a.w&&a.row<b.row+b.h&&b.row<a.row+a.h;
+function settle(priority){
+  const cols=columns();
+  const order=tiles.slice().sort((a,b)=>(a.row-b.row)||(a.col-b.col));
+  if(priority){
+    const i=order.indexOf(priority);
+    if(i>0){order.splice(i,1);order.unshift(priority);}
+  }
+  const placed=[];
+  order.forEach(t=>{
+    t.w=clamp(t.w,Math.min(minSpan(t),cols),Math.min(maxSpan(t),cols));
+    t.h=clamp(t.h,minSpan(t),maxSpan(t));
+    t.col=clamp(t.col,0,cols-t.w);
+    let r=clamp(t.row,0,MAXROWS);
+    let guard=0;
+    while(placed.some(p=>hits({col:t.col,row:r,w:t.w,h:t.h},p))&&guard++<MAXROWS)r++;
+    t.row=r;
+    placed.push({col:t.col,row:r,w:t.w,h:t.h});
+  });
+}
+function rowsUsed(){return tiles.reduce((n,t)=>Math.max(n,t.row+t.h),0);}
+
+const ICON_AS={'Academics & Classes':'Academics','MBA Academics':'Academics','Registration & Records':'Student request forms','Tuition & Financial Aid':'Admin','MBA Tuition & Aid':'Admin',
+  'Clubs, Greek & Campus Life':'Team dynamics & collaboration','MBA Clubs & Community':'Team dynamics & collaboration','Longhorn Sports':'@sports','Housing & Dining':'@home',
+  'Health & Safety':'Health, access & student support','UT Essentials':'Student essentials','Fall Admits':'Onboarding & campus logistics','MBA Fall Admits':'Onboarding & campus logistics',
+  'MBA Global & Study Abroad':'@globe','MBA Entrepreneurship':'Innovation ecosystem','MBA Careers':'Career development & resources','MBA Prospectives':'Handbook & degree plan'};
+Object.assign(ICON_AS,{"Academics & Classes": "Academics", "Registration & Records": "Student request forms", "Tuition & Financial Aid": "Admin", "Clubs, Greek & Campus Life": "Team dynamics & collaboration", "Entrepreneurship": "Innovation ecosystem", "Longhorn Sports": "@sports", "Housing & Dining": "@home", "Transportation & Campus": "Onboarding & campus logistics", "Health & Safety": "Health, access & student support", "UT Essentials": "Student essentials", "MBA Academics & Classes": "Academics", "MBA Registration & Records": "Student request forms", "MBA Tuition & Aid": "Admin", "MBA Clubs & Community": "Team dynamics & collaboration", "MBA Global & Study Abroad": "@globe", "MBA Entrepreneurship": "Innovation ecosystem", "MBA Careers": "Career development & resources", "MBA Transportation & Campus": "Onboarding & campus logistics", "MBA UT Essentials": "Student essentials", "MBA UT News & Sports": "@sports", "MBA For Prospectives": "Handbook & degree plan", "MechE Academic Resources": "Student request forms", "MechE Careers & experience": "Career development & resources", "MechE Design & Build Teams": "Harvard ManageMentor", "MechE Professional Societies & Communities": "Team dynamics & collaboration", "MechE Texas Inventionworks": "Innovation ecosystem", "MechE Equipment training": "Library & research"});
+const ICONS={"@cal":{"c":"#FF3B30","p":"<path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/><path d='M8 14h.01'/><path d='M12 14h.01'/><path d='M16 14h.01'/><path d='M8 18h.01'/><path d='M12 18h.01'/><path d='M16 18h.01'/>"},"@pic":{"c":"#A24D12","p":"<rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/>"},"@ask":{"c":"#A24D12","p":"<path d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/>"},"@sports":{"c":"#A24D12","p":"<path d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/><path d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/><path d='M4 22h16'/><path d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/><path d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/><path d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/>"},"@home":{"c":"#32ADE6","p":"<path d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/><path d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>"},"@globe":{"c":"#30B0C7","p":"<circle cx='12' cy='12' r='10'/><path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/><path d='M2 12h20'/>"},"Academics": {"c": "#5856D6", "p": "<path d='m16 6 4 14'/><path d='M12 6v14'/><path d='M8 8v12'/><path d='M4 4v16'/>"}, "Campus life": {"c": "#34C759", "p": "<path d='M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z'/><path d='M7 16v6'/><path d='M13 19v3'/><path d='M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5'/>"}, "Admin": {"c": "#8E8E93", "p": "<line x1='3' x2='21' y1='22' y2='22'/><line x1='6' x2='6' y1='18' y2='11'/><line x1='10' x2='10' y1='18' y2='11'/><line x1='14' x2='14' y1='18' y2='11'/><line x1='18' x2='18' y1='18' y2='11'/><polygon points='12 2 20 7 4 7'/>"},"Program calendars and schedules":{"c":"#FF3B30","p":"<path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/><path d='M8 14h.01'/><path d='M12 14h.01'/><path d='M16 14h.01'/><path d='M8 18h.01'/><path d='M12 18h.01'/><path d='M16 18h.01'/>"},"Advising & appointments":{"c":"#007AFF","p":"<path d='M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z'/><path d='M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'/>"},"Team dynamics & collaboration":{"c":"#5856D6","p":"<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/>"},"Student request forms":{"c":"#FF9500","p":"<rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/>"},"Library & research":{"c":"#A2845E","p":"<path d='M12 7v14'/><path d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/>"},"Student essentials":{"c":"#34C759","p":"<path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/>"},"Harvard Business Publishing":{"c":"#AF52DE","p":"<path d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2'/><path d='M18 14h-8'/><path d='M15 18h-5'/><path d='M10 6h8v4h-8V6Z'/>"},"Harvard ManageMentor":{"c":"#30B0C7","p":"<line x1='10' x2='14' y1='2' y2='2'/><line x1='12' x2='15' y1='14' y2='11'/><circle cx='12' cy='14' r='8'/>"},"Innovation ecosystem":{"c":"#FFB800","p":"<path d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/><path d='M9 18h6'/><path d='M10 22h4'/>"},"Military student resources":{"c":"#5E7D4B","p":"<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/>"},"Handbook & degree plan":{"c":"#FF2D55","p":"<path d='M10 2v8l3-3 3 3V2'/><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20'/>"},"Onboarding & campus logistics":{"c":"#32ADE6","p":"<path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/><circle cx='12' cy='10' r='3'/>"},"Health, access & student support":{"c":"#FF375F","p":"<path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/><path d='M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27'/>"},"Career development & resources":{"c":"#8E8E93","p":"<path d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/><rect width='20' height='14' x='2' y='6' rx='2'/>"},"@events":{"c":"#FF3B30","p":"<path d='M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5'/><path d='M16 2v4'/><path d='M8 2v4'/><path d='M3 10h5'/><path d='M17.5 17.5 16 16.3V14'/><circle cx='16' cy='16' r='6'/>"},"@today":{"c":"#FF9500","p":"<circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/>"},"@pins":{"c":"#FFB800","p":"<path d='M12 17v5'/><path d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/>"},"@chev":{"c":"","p":"<path d='m9 18 6-6-6-6'/>"}};
+function iconFor(t){
+  const k=t.type==='section'?(ICON_AS[t.ref]||t.ref):'@'+t.type,ic=ICONS[k]||ICONS['@pins'];
+  return '<span class="t-ic" style="background:'+ic.c+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+ic.p+'</svg></span>';
+}
+const I={
+  tone:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- how many rows of content fit a given size ---------- */
+// link columns inside a tile: one per cell on a wide screen, fewer in a narrow panel so labels stay readable
+function lcols(t){return window.innerWidth<900?Math.ceil(t.w/2):t.w;}
+function capFor(t){
+  const inner=t.h*ROW+(t.h-1)*GAP;
+  if(WIDGET(t.type))return Math.max(1,Math.floor((inner-60)/46))*t.w;
+  return Math.max(1,Math.floor((inner-62)/30))*lcols(t);
+}
+
+/* ---------- rendering ---------- */
+function meta(t){
+  if(t.type==='events')return{h:'Upcoming',s:upcoming().length+' ahead'};
+  if(t.type==='today') return{h:'Right now',s:''};
+  if(t.type==='ask')   return{h:'Ask',s:'Answers from every Longhorn Links page'};
+  if(t.type==='pins')  return{h:'Favorites',s:t.refs.length+' saved on this device'};
+  const k=linksOf(t).length,hid=hiddenOf(t).length;
+  return{h:t.ref,s:k+(k===1?' link':' links')+(hid?' · '+hid+' removed':'')};
+}
+const hiddenOf=t=>Array.isArray(t.hidden)?t.hidden:[];
+const linksOf=t=>(BY_TITLE[t.ref].items||[]).filter(i=>hiddenOf(t).indexOf(i.label)<0);
+function secRowHTML(i){
+  return '<div class="r pin"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
+    '<span>'+esc(i.label)+'</span><em>&#8599;</em></a>'+
+    '<button class="unpin" data-a="hide" data-label="'+esc(i.label)+'" aria-label="Remove '+esc(i.label)+' from this tile" title="Remove from this tile">&times;</button></div>';
+}
+function rowHTML(label,url){
+  return '<a class="r" href="'+esc(url)+'" target="_blank" rel="noopener"><span>'+esc(label)+'</span><em>&#8599;</em></a>';
+}
+function pinRowHTML(ref){
+  const l=linkByRef(ref);
+  if(!l)return '';
+  return '<div class="r pin"><a class="pin-a" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+
+    '<span>'+esc(l.label)+'</span><em>&#8599;</em></a>'+
+    '<button class="unpin" data-a="unpin" data-ref="'+esc(ref)+'" aria-label="Unpin '+esc(l.label)+'" title="Unpin">&times;</button></div>';
+}
+function evHTML(e){
+  const chip='<span class="ev-d"><small>'+(isNow(e)?'NOW':esc(e.month))+'</small><b>'+esc(e.day)+'</b></span>';
+  const body='<span class="ev-c"><b>'+esc(e.title)+'</b><small>'+esc([e.time,e.where].filter(Boolean).join(' · ')||e.kind)+'</small></span>';
+  return e.url?'<a class="ev" href="'+esc(e.url)+'" target="_blank" rel="noopener">'+chip+body+'</a>'
+              :'<div class="ev">'+chip+body+'</div>';
+}
+function bodyHTML(t,n){
+  if(t.type==='section'){
+    const l=linksOf(t);
+    return l.length?l.slice(0,n).map(secRowHTML).join(''):'<div class="t-foot">Every link is removed. Open the title to add them back.</div>';
+  }
+  if(t.type==='pins')return t.refs.slice(0,n).map(pinRowHTML).join('');
+  if(t.type==='events'){
+    const l=upcoming().slice(0,n);
+    return l.length?l.map(evHTML).join(''):'<div class="t-foot">Nothing upcoming.</div>';
+  }
+  const now=DATA.events.filter(isNow);
+  return (now.length?now:upcoming()).slice(0,n).map(evHTML).join('');
+}
+/* ---------- month calendar ----------
+   A month at a glance. Small (2x2) it marks the days that have something on;
+   pulled out to 3x3 or 4x4 the day cells are big enough to name the events. */
+let calOff=0;
+const calMonth=()=>new Date(today.getFullYear(),today.getMonth()+calOff,1);
+const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function eventsOn(d){return DATA.events.filter(e=>{const s=evStart(e),x=evEnd(e);return !!s&&s<=d&&x>=d;});}
+function calHTML(t){
+  const m=calMonth(),y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1-m.getDay());
+  const weeks=Math.ceil((m.getDay()+new Date(y,mo+1,0).getDate())/7);
+  const inner=t.h*ROW+(t.h-1)*GAP,cellH=(inner-78)/weeks,roomy=t.w>=3&&cellH>=44;
+  const chips=roomy?Math.max(1,Math.floor((cellH-26)/26)):0,tk=dayKey(mid(today));
+  let cells='SMTWTFS'.split('').map(c=>'<div class="cal-w">'+c+'</div>').join('');
+  for(let i=0;i<weeks*7;i++){
+    const d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+i),ev=eventsOn(d);
+    const out=d.getMonth()!==mo,cls='cal-d'+(out?' out':'')+(dayKey(d)===tk?' now':'')+(i>=(weeks-1)*7?' last':'');
+    if(out){cells+='<div class="'+cls+'"></div>';continue;}
+    let inside='<span class="cal-n">'+d.getDate()+'</span>';
+    if(ev.length&&roomy){
+      const show=ev.length>chips?Math.max(1,chips-1):ev.length;
+      inside+=ev.slice(0,show).map(e=>'<span class="cal-e'+(ev.length===1&&cellH>=74?' wrap':'')+'">'+esc(e.short||e.title)+'</span>').join('')+
+        (ev.length>show?'<span class="cal-m">+'+(ev.length-show)+' more</span>':'');
+    }else if(ev.length)inside+='<span class="cal-dot"></span>';
+    cells+=ev.length
+      ? '<button type="button" class="'+cls+'" data-a="calday" data-d="'+d.getTime()+'" aria-label="'+esc(d.toLocaleDateString('en-US',{month:'long',day:'numeric'}))+', '+ev.length+(ev.length===1?' event':' events')+'">'+inside+'</button>'
+      : '<div class="'+cls+'">'+inside+'</div>';
+  }
+  const arrow=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'m15 18-6-6 6-6':'m9 18 6-6-6-6')+'"/></svg>';
+  return '<article class="t cal '+t.tone+(roomy?' roomy':'')+'" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+t.w+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
+    '<div class="t-h">'+iconFor(t)+'<div class="t-h-c"><div class="cal-h"><h3>'+esc(m.toLocaleDateString('en-US',{month:'long',year:'numeric'}))+'</h3>'+
+    '<button class="cal-nav" data-a="calprev" aria-label="Previous month">'+arrow(-1)+'</button>'+
+    '<button class="cal-nav" data-a="calnext" aria-label="Next month">'+arrow(1)+'</button>'+
+    (calOff?'<button class="cal-nav txt" data-a="caltoday">Today</button>':'')+'</div></div>'+
+    '<span class="tools"><button class="tool" data-a="tone" aria-label="Change tile colour" title="Change colour">'+I.tone+'</button>'+
+    '<button class="tool" data-a="del" aria-label="Remove tile" title="Remove tile">'+I.x+'</button></span></div>'+
+    '<div class="cal-b">'+cells+'</div><div class="nib" data-size title="Drag to resize"><i></i></div></article>';
+}
+function openDaySheet(ms){
+  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
+  const d=new Date(Number(ms)),ev=eventsOn(d);
+  sheetUid=null;
+  if($('sheetKind'))$('sheetKind').textContent='Calendar';
+  $('sheetTitle').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  $('sheetSub').textContent=ev.length+(ev.length===1?' thing on':' things on');
+  $('sheetBody').innerHTML=ev.map(evHTML).join('');
+  s.hidden=false;sc.hidden=false;
+  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
+}
+
+/* ---------- Ask: the old Ask page, now a tile ----------
+   The tile hands the question to the full assistant at /ask/?q=, which
+   answers through /api/lhl-chat. */
+let askQ='',askA=[];
+const ASK_TRY=['Where do I pay tuition?','Register for classes','Book a study room','Football tickets'];
+const ASK_STOP={the:1,a:1,an:1,for:1,to:1,me:1,my:1,i:1,of:1,in:1,on:1,do:1,how:1,where:1,what:1,is:1,can:1,ut:1,find:1,get:1,and:1,or:1,at:1,with:1,need:1,want:1,there:1,are:1,it:1,when:1,who:1,does:1};
+const ASK_SYN={pay:['tuition','owe','payment'],bill:['tuition','owe','billing'],money:['tuition','aid'],loan:['financial aid'],fafsa:['financial aid'],dorm:['housing','residence'],food:['dining'],eat:['dining'],
+  class:['course','register'],classes:['course','register'],enroll:['register'],grades:['grade','canvas'],homework:['canvas'],gym:['recsports'],shots:['immunization'],vaccine:['immunization'],doctor:['health'],
+  therapy:['counseling'],club:['org'],clubs:['org'],job:['jobs','career'],jobs:['career'],internship:['career'],login:['eid','duo'],password:['eid'],wifi:['vpn','it@ut'],bus:['shuttle'],car:['parking'],
+  lawyer:['legal'],room:['reservation','libraries'],veteran:['gi bill','military'],startup:['entrepreneur','venture'],abroad:['global','exchange'],advisor:['advising'],tickets:['ticket'],game:['football','sports']};
+function askFind(q){
+  const ws=String(q).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>1&&!ASK_STOP[w]);
+  if(!ws.length)return [];
+  const seen={},out=[];
+  INDEX.forEach(i=>{
+    const lab=i.label.toLowerCase(),sec=i.section.toLowerCase();let s=0;
+    ws.forEach(w=>{
+      const st=w.length>4?w.replace(/(ing|es|s)$/,''):w;
+      [st].concat(ASK_SYN[w]||[]).forEach((a,k)=>{if(lab.indexOf(a)>=0)s+=k?2:3;else if(sec.indexOf(a)>=0)s+=1;});
+    });
+    if(s>0&&!seen[i.url]){seen[i.url]=1;out.push({s:s,i:i});}
+  });
+  return out.sort((a,b)=>b.s-a.s).slice(0,12).map(x=>x.i);
+}
+function askRowHTML(i){
+  return '<div class="r pin"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
+    '<span>'+esc(i.label)+'</span><em>&#8599;</em></a>'+
+    '<button class="unpin add" data-a="pinask" data-ref="'+esc(i.ref)+'" aria-label="Pin '+esc(i.label)+' to Favorites" title="Pin to Favorites">+</button></div>';
+}
+function askHTML(t){
+  let out='<form class="ask" data-ask><input type="text" name="q" placeholder="Ask anything about UT" aria-label="Ask a question" autocomplete="off" value="'+esc(askQ)+'">'+
+    '<button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button></form>';
+  if(t.h<2)return out;
+  if(!askQ)return out+'<div class="ask-chips">'+ASK_TRY.map(q=>'<button type="button" data-a="try" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>'+
+    '<p class="ask-say">Opens the Longhorn Links assistant with your question.</p>';
+  if(!askA.length)return out+'<p class="ask-say">Nothing in Longhorn Links matches that yet. Try fewer words.</p>';
+  const n=Math.max(1,Math.floor((t.h*ROW+(t.h-1)*GAP-58-56-26)/28))*t.w;
+  return out+'<p class="ask-say">Best matches'+(askA.length>n?' &middot; '+(askA.length-n)+' more when this tile is bigger':'')+'</p>'+
+    '<div class="ask-list" style="grid-template-columns:repeat('+t.w+',minmax(0,1fr))">'+askA.slice(0,n).map(askRowHTML).join('')+'</div>';
+}
+function askGo(q,t){
+  const s=String(q).trim();
+  if(s)location.href='/ask/?q='+encodeURIComponent(s.slice(0,300));
+}
+function openAskSheet(){
+  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
+  sheetUid=null;
+  if($('sheetKind'))$('sheetKind').textContent='Ask';
+  $('sheetTitle').textContent=askQ;
+  $('sheetSub').textContent=askA.length?'Best matches from every Longhorn Links page. Press + to pin one to Favorites.':'Nothing in Longhorn Links matches that yet. Try fewer words.';
+  $('sheetBody').innerHTML=askA.map(askRowHTML).join('');
+  s.hidden=false;sc.hidden=false;
+  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
+}
+function tileHTML(t){
+  if(t.type==='cal')return calHTML(t);
+  if(t.type==='pic'){
+    const p=PIC_BY[t.ref];
+    return '<article class="t pic" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+t.w+';grid-row:'+(t.row+1)+'/span '+t.h+'"'+(p?' aria-label="'+esc(p.label)+' picture"':'')+'>'+
+      (p?picSVG(p):'<img class="pic-i" src="'+esc(t.src)+'" alt="Your photo" draggable="false">')+
+      '<span class="tools"><button class="tool" data-a="del" aria-label="Remove picture" title="Remove picture">'+I.x+'</button></span>'+
+      '<div class="nib" data-size title="Drag to resize"><i></i></div></article>';
+  }
+  const m=meta(t), n=capFor(t);
+  const total=t.type==='section'?linksOf(t).length:t.type==='pins'?t.refs.length:0;
+  const hid=Math.max(0,total-n);
+  const tools='<span class="tools">'+
+    '<button class="tool" data-a="tone" aria-label="Change tile colour" title="Change colour">'+I.tone+'</button>'+
+    '<button class="tool" data-a="del" aria-label="Remove tile" title="Remove tile">'+I.x+'</button></span>';
+  const title=t.type==='section'
+    ? '<button class="t-open" data-a="open" aria-label="See all links in '+esc(m.h)+'"><h3>'+esc(m.h)+'</h3><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICONS['@chev'].p+'</svg></span></button>'
+    : '<h3>'+esc(m.h)+'</h3>';
+  const sub=(m.s||hid)?'<div class="t-sub">'+esc(m.s)+(hid?' &middot; '+hid+' more':'')+'</div>':'';
+  const pill=t.type==='today'&&DATA.events.some(isNow)?'<span class="pill">Live today</span>':'';
+  return '<article class="t '+t.tone+'" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+t.w+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
+    '<div class="t-h">'+iconFor(t)+'<div class="t-h-c">'+title+sub+'</div>'+tools+'</div>'+pill+
+    (t.type==='ask'?'<div class="t-body ask-b noscroll">'+askHTML(t)+'</div>':'<div class="t-body noscroll" style="grid-template-columns:repeat('+(WIDGET(t.type)?t.w:lcols(t))+',minmax(0,1fr))">'+bodyHTML(t,n)+'</div>')+
+    '<div class="nib" data-size title="Drag to resize"><i></i></div></article>';
+}
+const MOTION=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const EASE='cubic-bezier(.22,1,.36,1)';
+let flipFrom={},quiet=false,firstPaint=true;
+function snapTiles(){
+  const m={},b=$('bento');if(!b||typeof getComputedStyle!=='function')return m;
+  [].forEach.call(b.querySelectorAll('.t'),el=>{
+    const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+    m[el.dataset.uid]={x:r.left,y:r.top,w:r.width,h:r.height,bg:cs.backgroundColor,fg:cs.color,bd:cs.borderTopColor,n:el.querySelectorAll('.t-body>*').length};
+  });
+  return m;
+}
+function playTiles(prev,first){
+  const b=$('bento');if(!b||typeof getComputedStyle!=='function')return;
+  [].forEach.call(b.querySelectorAll('.t'),(el,i)=>{
+    const id=el.dataset.uid,held=flipFrom[id],p=held||prev[id],r=el.getBoundingClientRect();
+    if(!p){
+      // a new tile arrives whole, from just above
+      el.animate([{opacity:0,transform:'translateY(-8px) scale(.97)'},{opacity:1,transform:'none'}],{duration:440,easing:EASE,delay:first?i*55:0,fill:'backwards'});
+      return;
+    }
+    const cs=getComputedStyle(el),dx=p.x-r.left,dy=p.y-r.top;
+    if(Math.abs(dx)>.5||Math.abs(dy)>.5){
+      const from=held?{transform:'translate('+dx+'px,'+dy+'px) rotate(-1.1deg) scale(1.03)',boxShadow:'0 20px 44px rgba(26,23,21,.22)'}:{transform:'translate('+dx+'px,'+dy+'px)'};
+      if(held)el.style.zIndex=5;
+      const an=el.animate([from,{transform:'none'}],{duration:held?420:500,easing:EASE});
+      if(held)an.onfinish=an.oncancel=()=>{el.style.zIndex='';};
+    }
+    if(!held&&(Math.abs(p.w-r.width)>.5||Math.abs(p.h-r.height)>.5))
+      el.animate([{width:p.w+'px',height:p.h+'px'},{width:r.width+'px',height:r.height+'px'}],{duration:500,easing:EASE});
+    if(prev[id]&&prev[id].bg!==cs.backgroundColor)
+      el.animate([{backgroundColor:prev[id].bg,color:prev[id].fg,borderColor:prev[id].bd},{backgroundColor:cs.backgroundColor,color:cs.color,borderColor:cs.borderTopColor}],{duration:220,easing:'ease'});
+    // links a bigger tile uncovers come in after the edge has passed
+    const kids=el.querySelectorAll('.t-body>*'),n0=prev[id]?prev[id].n:kids.length;
+    for(let k=n0;k<kids.length;k++)
+      kids[k].animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:420,easing:EASE,delay:300+(k-n0)*60,fill:'backwards'});
+  });
+  flipFrom={};
+}
+function render(){
+  const b=$('bento');if(!b)return;
+  const prev=(MOTION&&!quiet)?snapTiles():null;
+  const cols=columns();
+  settle();
+  // one open row is always left under the tiles, so there is somewhere to click for a picture
+  b.setAttribute('style','--cols:'+cols+(tiles.length?';min-height:'+((rowsUsed()+1)*ROW+rowsUsed()*GAP)+'px':''));
+  b.innerHTML=tiles.length?tiles.map(tileHTML).join('')
+    :'<div class="none"><h3>An empty board</h3><p>Add the resources you actually use, then arrange them however you like.</p><button class="b b-ink" data-open>Open the library</button></div>';
+  if($('mTiles'))$('mTiles').textContent=tiles.length;
+  if($('mToday'))$('mToday').textContent=today.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const nx=upcoming()[0];
+  if($('mNext'))$('mNext').textContent=nx?nx.month+' '+nx.day+' · '+nx.short:'Nothing ahead';
+  save();
+  if(prev)playTiles(prev,firstPaint);else flipFrom={};
+  firstPaint=false;
+}
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{quiet=true;render();quiet=false;},160);});
+
+let tt;
+function toast(msg){const el=$('toast');if(!el)return;el.textContent=msg;el.classList.add('in');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('in'),1800);}
+
+/* first free cell, scanning left-to-right then down */
+function freeCell(w,h){
+  const cols=columns();
+  for(let r=0;r<MAXROWS;r++)for(let c=0;c<=cols-w;c++){
+    const box={col:c,row:r,w:w,h:h};
+    if(!tiles.some(t=>hits(box,t)))return {col:c,row:r};
+  }
+  return {col:0,row:rowsUsed()};
+}
+function add(type,ref,cell,from){
+  if(type==='ask'&&tiles.some(x=>x.type==='ask')){toast('Ask is already on your board');return;}
+  if(type==='cal'&&tiles.some(x=>x.type==='cal')){toast('The calendar is already on your board');return;}
+  if(type==='link'){
+    const p=pinsTile();
+    if(p){
+      if(p.refs.indexOf(ref)>=0){toast('Already pinned');return;}
+      p.refs.push(ref);render();renderLib();toast('Pinned');return;
+    }
+    const at=cell||freeCell(1,1),id=uid();
+    if(from)flipFrom[id]=from;
+    tiles.push({uid:id,type:'pins',refs:[ref],col:at.col,row:at.row,w:1,h:1,tone:'plain'});
+    render();renderLib();toast('Pinned');return;
+  }
+  if(type!=='pic'&&has(type,ref)){toast('Already on your board');return;}
+  const sz=type==='cal'?2:1,at=cell||freeCell(sz,sz),id=uid();
+  if(from)flipFrom[id]=from;
+  tiles.push({uid:id,type:type,ref:ref||null,col:at.col,row:at.row,w:sz,h:sz,tone:'plain'});
+  render();renderLib();toast('Added');
+}
+
+/* ============================================================================
+   Drag and resize.
+
+   The board does not move at all while something is in hand. Earlier builds
+   reordered the grid on every pointer move, so each frame forced a full
+   layout, read every tile's box back, and animated the difference - that is
+   what made it lag. Now the grid's geometry is measured once when the drag
+   starts, each move is pure arithmetic against those numbers, and the only
+   thing that changes is a single outline moved by transform. The board
+   re-lays-out once, on release.
+   ========================================================================== */
+let act=null;
+function geom(){
+  const b=$('bento');
+  const r=b.getBoundingClientRect();
+  const cols=columns();
+  return {cols:cols, cw:(r.width-(cols-1)*GAP)/cols, left:r.left+window.scrollX, top:r.top+window.scrollY};
+}
+function paintCells(g,held){
+  const host=$('cells');if(!host)return;
+  const rows=Math.min(MAXROWS,rowsUsed()+1);
+  let html='';
+  for(let r=0;r<rows;r++)for(let c=0;c<g.cols;c++){
+    // only the open cells are shown, as soft slots; taken ones stay clean
+    if(tiles.some(t=>t!==held&&hits({col:c,row:r,w:1,h:1},t)))continue;
+    html+='<div class="cell" style="left:'+(c*(g.cw+GAP))+'px;top:'+(r*(ROW+GAP))+'px;width:'+g.cw+'px;height:'+ROW+'px"></div>';
+  }
+  host.innerHTML=html;
+}
+function showDrop(g,col,row,w,h){
+  const d=$('drop');if(!d)return;
+  d.style.width=(w*g.cw+(w-1)*GAP)+'px';
+  d.style.height=(h*ROW+(h-1)*GAP)+'px';
+  d.style.transform='translate3d('+(col*(g.cw+GAP))+'px,'+(row*(ROW+GAP))+'px,0)';
+}
+function cellFromPoint(g,pageX,pageY,w){
+  return {
+    col:clamp(Math.round((pageX-g.left)/(g.cw+GAP)),0,g.cols-w),
+    row:clamp(Math.round((pageY-g.top)/(ROW+GAP)),0,MAXROWS-1)
+  };
+}
+let autoScroll=null;
+function edgeScroll(clientY){
+  const margin=90,speed=13;
+  const dir=clientY<margin?-1:clientY>window.innerHeight-margin?1:0;
+  if(!dir){if(autoScroll){cancelAnimationFrame(autoScroll);autoScroll=null;}return;}
+  if(autoScroll)return;
+  const step=()=>{if(!act){autoScroll=null;return;}window.scrollBy(0,dir*speed);autoScroll=requestAnimationFrame(step);};
+  autoScroll=requestAnimationFrame(step);
+}
+function stopScroll(){if(autoScroll){cancelAnimationFrame(autoScroll);autoScroll=null;}}
+
+function startDrag(ev,spec){
+  const b=$('bento');if(!b)return;
+  const g=geom();
+  const src=spec.uid?b.querySelector('.t[data-uid="'+spec.uid+'"]'):null;
+  const t=spec.uid?tiles.filter(x=>x.uid===spec.uid)[0]:null;
+  const w=t?t.w:1,h=t?t.h:1;
+  let ghost,dx,dy;
+  if(src){
+    const r=src.getBoundingClientRect();
+    ghost=src.cloneNode(true);
+    ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';
+    dx=ev.clientX-r.left;dy=ev.clientY-r.top;
+    src.classList.add('lifted');
+  }else{
+    ghost=document.createElement('article');
+    ghost.className='t plain';
+    ghost.innerHTML='<div class="t-h">'+iconFor({type:spec.type==='link'?'pins':spec.type,ref:spec.ref})+'<div class="t-h-c"><h3>'+esc(spec.label||'Tile')+'</h3></div></div>';
+    ghost.style.width=g.cw+'px';ghost.style.height=ROW+'px';
+    dx=g.cw/2;dy=30;
+  }
+  ghost.classList.add('ghost');
+  document.body.appendChild(ghost);
+  document.body.classList.add('busy','dragging');
+  paintCells(g,t);
+  act={kind:'drag',g:g,ghost:ghost,src:src,tile:t,dx:dx,dy:dy,w:w,h:h,spec:spec,col:t?t.col:0,row:t?t.row:0};
+  moveDrag(ev.clientX,ev.clientY);
+}
+function moveDrag(cx,cy){
+  if(!act)return;
+  act.gx=Math.round(cx-act.dx);act.gy=Math.round(cy-act.dy);
+  act.ghost.style.transform='translate3d('+act.gx+'px,'+act.gy+'px,0) rotate(-1.1deg) scale(1.03)';
+  const cell=cellFromPoint(act.g,cx-act.dx+window.scrollX,cy-act.dy+window.scrollY,act.w);
+  if(cell.col!==act.col||cell.row!==act.row){act.col=cell.col;act.row=cell.row;}
+  showDrop(act.g,act.col,act.row,act.w,act.h);
+}
+function startResize(ev,card,t){
+  const g=geom();
+  const r=card.getBoundingClientRect();
+  document.body.classList.add('busy','sizing');
+  paintCells(g);
+  act={kind:'size',g:g,tile:t,card:card,originX:r.left+window.scrollX,originY:r.top+window.scrollY,w:t.w,h:t.h};
+  showDrop(g,t.col,t.row,t.w,t.h);
+}
+function moveResize(cx,cy){
+  if(!act)return;
+  const g=act.g;
+  const w=clamp(Math.round((cx+window.scrollX-act.originX)/(g.cw+GAP)+.4),Math.min(minSpan(act.tile),g.cols-act.tile.col),Math.min(maxSpan(act.tile),g.cols-act.tile.col));
+  const h=clamp(Math.round((cy+window.scrollY-act.originY)/(ROW+GAP)+.4),minSpan(act.tile),maxSpan(act.tile));
+  if(w!==act.w||h!==act.h){act.w=w;act.h=h;showDrop(g,act.tile.col,act.tile.row,w,h);}
+}
+function finish(commit){
+  if(!act)return;
+  const a=act;act=null;
+  stopScroll();
+  if(a.ghost)a.ghost.remove();
+  if(a.src)a.src.classList.remove('lifted');
+  document.body.classList.remove('busy','dragging','sizing');
+  const cells=$('cells');if(cells)cells.innerHTML='';
+  if(!commit){render();return;}
+  if(a.kind==='size'){
+    a.tile.w=a.w;a.tile.h=a.h;
+    settle(a.tile);render();return;
+  }
+  const from=a.ghost&&a.gx!=null?{x:a.gx,y:a.gy,w:parseFloat(a.ghost.style.width),h:parseFloat(a.ghost.style.height)}:null;
+  if(a.tile){
+    a.tile.col=clamp(a.col,0,a.g.cols-a.tile.w);
+    a.tile.row=a.row;
+    if(from)flipFrom[a.tile.uid]=from;
+    settle(a.tile);render();
+  }else{
+    add(a.spec.type,a.spec.ref,{col:clamp(a.col,0,a.g.cols-1),row:a.row},from);
+  }
+}
+/* A press becomes a drag only after ~5px, so clicks are never swallowed. */
+function arm(ev,spec){
+  const sx=ev.clientX,sy=ev.clientY;
+  let live=false;
+  function move(e){
+    if(!live){
+      if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<5)return;
+      live=true;startDrag({clientX:sx,clientY:sy},spec);
+    }
+    e.preventDefault();
+    moveDrag(e.clientX,e.clientY);
+    edgeScroll(e.clientY);
+  }
+  function off(){window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel);}
+  function up(){off();if(live)finish(true);}
+  function cancel(){off();if(live)finish(false);}
+  window.addEventListener('pointermove',move,{passive:false});
+  window.addEventListener('pointerup',up);
+  window.addEventListener('pointercancel',cancel);
+}
+
+const bento=$('bento');
+if(bento){
+  bento.addEventListener('pointerdown',ev=>{
+    if(ev.button!==0&&ev.pointerType==='mouse')return;
+    const card=ev.target.closest('.t');if(!card)return;
+    const t=tiles.filter(x=>x.uid===card.dataset.uid)[0];if(!t)return;
+    if(ev.target.closest('[data-size]')){
+      ev.preventDefault();
+      startResize(ev,card,t);
+      const move=e=>{e.preventDefault();moveResize(e.clientX,e.clientY);edgeScroll(e.clientY);};
+      const off=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cxl);};
+      const up=()=>{off();finish(true);};
+      const cxl=()=>{off();finish(false);};
+      window.addEventListener('pointermove',move,{passive:false});
+      window.addEventListener('pointerup',up);
+      window.addEventListener('pointercancel',cxl);
+      return;
+    }
+    if(ev.target.closest('a,button,input'))return;
+    arm(ev,{uid:card.dataset.uid});
+  });
+  bento.addEventListener('click',ev=>{
+    if(ev.target.closest('[data-open]')){openLib();return;}
+    const btn=ev.target.closest('button[data-a]');if(!btn)return;
+    const card=btn.closest('.t'),i=tiles.findIndex(x=>x.uid===card.dataset.uid);
+    if(i<0)return;
+    const a=btn.dataset.a;
+    if(a==='calprev'||a==='calnext'||a==='caltoday'){calOff=a==='caltoday'?0:calOff+(a==='calprev'?-1:1);quiet=true;render();quiet=false;return;}
+    if(a==='calday'){openDaySheet(btn.dataset.d);return;}
+    if(a==='try'){askGo(btn.dataset.q,tiles[i]);return;}
+    if(a==='pinask'){add('link',btn.dataset.ref);return;}
+    if(a==='unpin'){
+      const t=tiles[i];
+      t.refs=t.refs.filter(r=>r!==btn.dataset.ref);
+      if(!t.refs.length)tiles.splice(i,1);
+      render();renderLib();toast('Unpinned');
+    }
+    else if(a==='del'){
+      const id=card.dataset.uid;
+      const go=()=>{const j=tiles.findIndex(x=>x.uid===id);if(j>=0)tiles.splice(j,1);render();renderLib();toast('Removed');};
+      if(MOTION)card.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.96)'}],{duration:170,easing:'ease',fill:'forwards'}).onfinish=go;else go();
+    }
+    else if(a==='tone'){tiles[i].tone=TONES[(TONES.indexOf(tiles[i].tone)+1)%TONES.length];render();}
+    else if(a==='open'){openSheet(tiles[i].ref,tiles[i].uid);}
+    else if(a==='hide'){
+      const t=tiles[i];t.hidden=hiddenOf(t).concat([btn.dataset.label]);
+      render();toast('Removed from this tile');
+    }
+  });
+
+  bento.addEventListener('submit',ev=>{
+    const f=ev.target.closest('form[data-ask]');if(!f)return;
+    ev.preventDefault();
+    const card=f.closest('.t'),t=tiles.filter(x=>x.uid===card.dataset.uid)[0];
+    askGo(f.elements.q.value,t);
+  });
+}
+
+/* ---------- section sheet ---------- */
+let sheetUid=null;
+function sheetRows(sec){
+  const t=tiles.filter(x=>x.uid===sheetUid)[0],hid=t?hiddenOf(t):[];
+  const keep=(sec.items||[]).filter(i=>hid.indexOf(i.label)<0),gone=(sec.items||[]).filter(i=>hid.indexOf(i.label)>=0);
+  return keep.map(i=>t?secRowHTML(i):rowHTML(i.label,i.url)).join('')+
+    (gone.length?'<div class="res-k mono">Removed from this tile</div>'+gone.map(i=>
+      '<div class="r gone"><span>'+esc(i.label)+'</span><button class="back" data-a="show" data-label="'+esc(i.label)+'">Add back</button></div>').join(''):'');
+}
+function openSheet(title,uid){
+  const sec=BY_TITLE[title];if(!sec)return;
+  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
+  sheetUid=uid||null;
+  if($('sheetKind'))$('sheetKind').textContent=sec.page?sec.page+' section':'Section';
+  if($('sheetTitle'))$('sheetTitle').textContent=sec.title;
+  if($('sheetSub'))$('sheetSub').textContent=sec.subtitle||((sec.items||[]).length+' links in this section');
+  if($('sheetBody'))$('sheetBody').innerHTML=sheetRows(sec);
+  s.hidden=false;sc.hidden=false;
+  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
+}
+function closeSheet(){
+  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
+  s.classList.remove('in');
+  const libOpen=$('dw')&&!$('dw').hidden;
+  if(!libOpen)sc.classList.remove('in');
+  setTimeout(()=>{s.hidden=true;if(!libOpen)sc.hidden=true;},220);
+}
+$('closeSheet')&&$('closeSheet').addEventListener('click',closeSheet);
+$('sheetBody')&&$('sheetBody').addEventListener('click',ev=>{
+  const btn=ev.target.closest('button[data-a]');if(!btn)return;
+  if(btn.dataset.a==='pinask'){add('link',btn.dataset.ref);return;}
+  const t=tiles.filter(x=>x.uid===sheetUid)[0];if(!t)return;
+  if(btn.dataset.a==='hide')t.hidden=hiddenOf(t).concat([btn.dataset.label]);
+  else if(btn.dataset.a==='show')t.hidden=hiddenOf(t).filter(l=>l!==btn.dataset.label);
+  render();
+  $('sheetBody').innerHTML=sheetRows(BY_TITLE[t.ref]);
+});
+
+/* ---------- pictures: click an open cell to fill it ---------- */
+let picCell=null;
+const freeAt=(c,r)=>!tiles.some(t=>hits({col:c,row:r,w:1,h:1},t));
+function openCellAt(ev){
+  if(!tiles.length)return null;
+  const g=geom(),x=ev.pageX-g.left,y=ev.pageY-g.top;
+  const col=Math.floor(x/(g.cw+GAP)),row=Math.floor(y/(ROW+GAP));
+  if(col<0||col>=g.cols||row<0||row>=MAXROWS)return null;
+  if(x-col*(g.cw+GAP)>g.cw||y-row*(ROW+GAP)>ROW)return null;
+  return freeAt(col,row)?{col:col,row:row,g:g}:null;
+}
+function hideSlot(){const s=$('slot');if(s)s.classList.remove('on');if(bento)bento.style.cursor='';}
+if(bento){
+  bento.addEventListener('pointermove',ev=>{
+    const s=$('slot');if(!s)return;
+    const c=(!act&&ev.target===bento&&ev.pointerType!=='touch')?openCellAt(ev):null;
+    if(!c){hideSlot();return;}
+    s.style.width=c.g.cw+'px';s.style.height=ROW+'px';
+    s.style.transform='translate3d('+(c.col*(c.g.cw+GAP))+'px,'+(c.row*(ROW+GAP))+'px,0)';
+    s.classList.add('on');bento.style.cursor='pointer';
+  });
+  bento.addEventListener('pointerleave',hideSlot);
+  bento.addEventListener('click',ev=>{
+    if(ev.target!==bento)return;
+    const c=openCellAt(ev);if(c){hideSlot();openPics(c);}
+  });
+}
+function openPics(cell){
+  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
+  picCell=cell;sheetUid=null;
+  if($('sheetKind'))$('sheetKind').textContent='Pictures';
+  $('sheetTitle').textContent='Add a picture';
+  $('sheetSub').textContent='Pick one for this space, or use a photo of your own. Drag its corner to make it bigger.';
+  $('sheetBody').innerHTML='<div class="pics">'+PICS.map(p=>'<button type="button" data-pic="'+p.id+'" aria-label="'+esc(p.label)+'">'+picSVG(p)+'<i>'+esc(p.label)+'</i></button>').join('')+
+    '<button type="button" class="own" data-own>+ Your own photo</button></div><input type="file" id="picFile" accept="image/*" hidden>';
+  s.hidden=false;sc.hidden=false;
+  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
+}
+function addPic(o){
+  const at=(picCell&&freeAt(picCell.col,picCell.row))?picCell:freeCell(1,1);
+  const t={uid:uid(),type:'pic',ref:o.ref||null,col:at.col,row:at.row,w:1,h:1,tone:'plain'};
+  if(o.src)t.src=o.src;
+  tiles.push(t);picCell=null;
+  render();renderLib();closeSheet();toast('Picture added');
+}
+$('sheetBody')&&$('sheetBody').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-pic]');
+  if(b){addPic({ref:b.dataset.pic});return;}
+  if(ev.target.closest('[data-own]')&&$('picFile'))$('picFile').click();
+});
+$('sheetBody')&&$('sheetBody').addEventListener('change',ev=>{
+  if(ev.target.id!=='picFile')return;
+  const f=ev.target.files&&ev.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{
+    // shrunk before it is kept, so a phone photo does not fill the browser's storage
+    const k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    try{addPic({src:c.toDataURL('image/jpeg',.82)});}catch(e){toast('That photo could not be added');}
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);toast('That photo could not be added');};
+  im.src=url;
+});
+
+/* ---------- library ---------- */
+let libPage='General';
+function groups(filter){
+  const f=String(filter||'').trim().toLowerCase(),hit=s=>!f||String(s).toLowerCase().indexOf(f)>=0;
+  const out=[];
+  const w=[{t:'cal',r:'',l:'Month calendar'},{t:'ask',r:'',l:'Ask'},{t:'today',r:'',l:'Right now'},{t:'events',r:'',l:'Upcoming events'}].filter(i=>hit(i.l));
+  if(w.length)out.push({name:'Widgets',items:w});
+  const pc=PICS.filter(p=>hit(p.label)||hit('pictures')).map(p=>({t:'pic',r:p.id,l:p.label}));
+  if(pc.length)out.push({name:'Pictures',items:pc});
+  DATA.sections.forEach(sec=>{
+    if(!f&&sec.page!==libPage)return;
+    const links=(sec.items||[]).filter(i=>hit(i.label)||hit(sec.title)).map(i=>({t:'link',r:sec.title+'||'+i.label,l:i.label}));
+    if(hit(sec.title)||links.length)out.push({name:sec.title,section:sec.title,items:links});
+  });
+  return out;
+}
+function renderLib(){
+  const body=$('libBody');if(!body)return;
+  const f=$('libq')?$('libq').value:'';
+  if($('libPages'))$('libPages').innerHTML=PAGES.map(p=>'<button type="button" role="tab" data-page="'+p+'" aria-selected="'+(p===libPage&&!f.trim())+'"'+(p===libPage&&!f.trim()?' class="on"':'')+'>'+p+'</button>').join('');
+  const gs=groups(f);
+  if(!gs.length){body.innerHTML='<p class="dw-none">Nothing matches that.</p>';return;}
+  body.innerHTML=gs.map((g,gi)=>{
+    const open=(f||gi<2)?' open':'';
+    const items=g.items.map(it=>{
+      const on=!WIDGET(it.t)&&it.t!=='pic'&&has(it.t,it.r);
+      return '<div class="li'+(on?' on':'')+'" data-t="'+esc(it.t)+'" data-r="'+esc(it.r)+'" data-l="'+esc(it.l)+'">'+
+        '<span>'+esc(it.l)+'</span><button type="button" aria-label="Add '+esc(it.l)+'">'+(on?'&#10003;':'+')+'</button></div>';
+    }).join('');
+    const secBtn=g.section
+      ? '<button class="addsec" type="button" data-sec="'+esc(g.section)+'"'+(has('section',g.section)?' disabled':'')+'>'+
+        (has('section',g.section)?'&#10003; Added':'+ Whole section')+'</button>'
+      : '';
+    return '<details class="g"'+open+'><summary><span class="a">&#9656;</span>'+esc(g.name)+
+      '<span class="c">'+g.items.length+'</span>'+secBtn+'</summary><div class="g-i">'+items+'</div></details>';
+  }).join('');
+}
+function openLib(){
+  const d=$('dw'),s=$('scrim');if(!d||!s)return;
+  renderLib();d.hidden=false;s.hidden=false;
+  requestAnimationFrame(()=>{d.classList.add('in');s.classList.add('in');});
+  if($('libq'))$('libq').focus();
+}
+function closeLib(){
+  const d=$('dw'),s=$('scrim');if(!d||!s)return;
+  d.classList.remove('in');
+  const sheetOpen=$('sheet')&&!$('sheet').hidden;
+  if(!sheetOpen)s.classList.remove('in');
+  setTimeout(()=>{d.hidden=true;if(!sheetOpen)s.hidden=true;},280);
+}
+$('openLib')&&$('openLib').addEventListener('click',openLib);
+$('closeLib')&&$('closeLib').addEventListener('click',closeLib);
+$('scrim')&&$('scrim').addEventListener('click',()=>{closeSheet();closeLib();});
+$('libq')&&$('libq').addEventListener('input',renderLib);
+$('libPages')&&$('libPages').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-page]');if(!b)return;
+  libPage=b.dataset.page;if($('libq'))$('libq').value='';renderLib();
+});
+$('libBody')&&$('libBody').addEventListener('click',ev=>{
+  const sec=ev.target.closest('.addsec');
+  if(sec){ev.preventDefault();ev.stopPropagation();add('section',sec.dataset.sec);return;}
+  const li=ev.target.closest('.li');
+  if(li&&ev.target.closest('button'))add(li.dataset.t,li.dataset.r);
+});
+$('libBody')&&$('libBody').addEventListener('pointerdown',ev=>{
+  if(ev.button!==0&&ev.pointerType==='mouse')return;
+  if(ev.target.closest('button'))return;
+  const li=ev.target.closest('.li');
+  if(!li||li.classList.contains('on'))return;
+  arm(ev,{type:li.dataset.t,ref:li.dataset.r,label:li.dataset.l});
+});
+
+/* ---------- search ---------- */
+function renderRes(q){
+  const box=$('res');if(!box)return;
+  const s=String(q).trim().toLowerCase();
+  if(!s){box.hidden=true;box.innerHTML='';return;}
+  const hit=v=>String(v).toLowerCase().indexOf(s)>=0;
+  const secs=DATA.sections.filter(x=>hit(x.title)).slice(0,4);
+  const links=INDEX.filter(i=>hit(i.label)||hit(i.section)).slice(0,12);
+  const evs=DATA.events.filter(e=>hit(e.title)||hit(e.where)||hit(e.desc)).slice(0,6);
+  let h='';
+  if(secs.length)h+='<div class="res-k mono">Sections</div>'+secs.map(x=>
+    '<div class="ri"><span class="ri-c"><b>'+esc(x.title)+'</b><small>'+esc(x.page)+' &middot; '+(x.items||[]).length+' links</small></span>'+
+    '<button class="ri-a" data-t="section" data-r="'+esc(x.title)+'" aria-label="Add section">+</button></div>').join('');
+  if(links.length)h+='<div class="res-k mono">Resources</div>'+links.map(i=>
+    '<div class="ri"><a class="ri-c" href="'+esc(i.url)+'" target="_blank" rel="noopener"><b>'+esc(i.label)+'</b><small>'+esc(i.page)+' &middot; '+esc(i.section)+'</small></a>'+
+    '<button class="ri-a" data-t="link" data-r="'+esc(i.ref)+'" aria-label="Pin resource">+</button></div>').join('');
+  if(evs.length)h+='<div class="res-k mono">Events</div>'+evs.map(e=>
+    '<a class="ri" href="'+esc(e.url||'#')+'"'+(e.url?' target="_blank" rel="noopener"':'')+'><span class="ri-c"><b>'+esc(e.title)+'</b><small>'+esc(e.date)+(e.time?' &middot; '+esc(e.time):'')+'</small></span></a>').join('');
+  box.innerHTML=h||'<p class="res-0">Nothing matches that. Try &ldquo;registration&rdquo;, &ldquo;housing&rdquo; or &ldquo;career&rdquo;.</p>';
+  box.hidden=false;
+}
+$('q')&&$('q').addEventListener('input',e=>renderRes(e.target.value));
+$('res')&&$('res').addEventListener('click',ev=>{
+  const a=ev.target.closest('.ri-a');
+  if(a)add(a.dataset.t,a.dataset.r);
+});
+
+/* ---------- backdrop picker ---------- */
+function closePop(){const p=$('bgPop');if(p){p.hidden=true;$('bgBtn')&&$('bgBtn').setAttribute('aria-expanded','false');}}
+$('bgBtn')&&$('bgBtn').addEventListener('click',ev=>{
+  ev.stopPropagation();
+  const p=$('bgPop');if(!p)return;
+  const show=p.hidden;
+  if(show)renderBackdrops();
+  p.hidden=!show;
+  $('bgBtn').setAttribute('aria-expanded',String(show));
+});
+$('bgs')&&$('bgs').addEventListener('click',ev=>{
+  const btn=ev.target.closest('button[data-bg]');
+  if(btn)applyBackdrop(btn.dataset.bg);
+});
+document.addEventListener('click',ev=>{
+  const box=$('res');
+  if(box&&!box.hidden&&!ev.target.closest('.find'))box.hidden=true;
+  const p=$('bgPop');
+  if(p&&!p.hidden&&!ev.target.closest('#bgPop')&&!ev.target.closest('#bgBtn'))closePop();
+});
+document.addEventListener('keydown',ev=>{
+  const tag=((document.activeElement||{}).tagName||'');
+  if(ev.key==='/'&&!/^(INPUT|TEXTAREA)$/.test(tag)){ev.preventDefault();$('q')&&$('q').focus();}
+  if(ev.key==='Escape'){
+    const p=$('bgPop');if(p&&!p.hidden){closePop();return;}
+    const box=$('res');
+    if(box&&!box.hidden){box.hidden=true;$('q')&&$('q').blur();return;}
+    if($('sheet')&&!$('sheet').hidden){closeSheet();return;}
+    if($('dw')&&!$('dw').hidden)closeLib();
+  }
+});
+
+/* ---------- theme ----------
+   Light is the default on purpose. The OS preference is deliberately not
+   consulted, so opening this on a machine set to dark does not hand back a
+   dark dashboard; the toggle is still there for anyone who wants it. */
+function theme(t){document.documentElement.setAttribute('data-theme',t);store.set(THEME_KEY,t);}
+theme(store.get(THEME_KEY)==='dark'?'dark':'light');
+$('themeBtn')&&$('themeBtn').addEventListener('click',()=>{
+  theme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+});
+$('resetBtn')&&$('resetBtn').addEventListener('click',()=>{
+  tiles=STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));render();renderLib();toast('Starter layout restored');
+});
+if(store.get(HINT_KEY)==='off'&&$('hint'))$('hint').hidden=true;
+$('hintX')&&$('hintX').addEventListener('click',()=>{
+  if($('hint'))$('hint').hidden=true;store.set(HINT_KEY,'off');
+});
+
+/* ---------- first-run drop hint ---------- */
+(function dropHint(){
+  const dz=$('dz'),t=$('dzText');
+  if(!dz||!t)return;
+  const label='Drag and drop here';
+  const step=55;
+  t.innerHTML=label.split('').map((c,i)=>
+    '<i style="animation-delay:'+(i*step)+'ms">'+(c===' '?'&nbsp;':esc(c))+'</i>').join('');
+  if(store.get(DZ_KEY)==='seen')return;
+  store.set(DZ_KEY,'seen');
+  const inDone=label.length*step+500;
+  dz.classList.add('show','in');
+  setTimeout(()=>{dz.classList.remove('in');dz.classList.add('out');},inDone+1300);
+  setTimeout(()=>{dz.classList.remove('show','out');},inDone+1300+label.length*step+500);
+})();
+
+function hello(){
+  const h=today.getHours(),el=$('hello'),name=(store.get(NAME_KEY)||'').trim();
+  if(!el)return;
+  el.innerHTML=esc((h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(name?', '+name:''))+'<br><em>'+esc(today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</em>';
+}
+hello();
+if($('nameIn')){
+  $('nameIn').value=store.get(NAME_KEY)||'';
+  $('nameIn').addEventListener('input',e=>{store.set(NAME_KEY,e.target.value.slice(0,24));hello();});
+}
+
+applyBackdrop(store.get(BG_KEY)||'white');
+renderBackdrops();
+render();
+// Same live layer mstc.html uses: events from the forwarded-email sweep, added
+// after first paint so a slow or failed request never blocks the board.
+fetch('/api/mstc-events').then(r=>r.ok?r.json():[]).then(list=>{
+  if(!Array.isArray(list)||!list.length)return;
+  const have=new Set(DATA.events.map(e=>String(e.title).trim().toLowerCase()));
+  const fresh=list.filter(e=>e&&e.title&&M[e.month]!=null&&!have.has(String(e.title).trim().toLowerCase()));
+  if(!fresh.length)return;
+  const key=e=>M[e.month]*100+parseInt(e.day,10);
+  DATA.events=DATA.events.concat(fresh).sort((a,b)=>key(a)-key(b));
+  quiet=true;render();quiet=false;
+}).catch(()=>{});
+
+</script>
+</body>
+</html>
