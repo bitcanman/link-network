@@ -39,6 +39,7 @@
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
 }
 :root[data-theme="dark"]{
+  --brand:#E08A4A;
   --bg:#000000; --card:#1C1C1E; --card-2:#2C2C2E;
   --ink:#F5F5F7; --ink-2:#C7C7CC; --ink-3:#8E8E93;
   --line:#2C2C2E; --line-2:#48484A;
@@ -479,9 +480,6 @@ body{background-attachment:fixed}
 .seg a,.seg button{display:inline-flex;align-items:center;height:28px;padding:0 14px;border:0;border-radius:7px;background:transparent;font:500 13px var(--sans);color:var(--ink-2);text-decoration:none;cursor:pointer}
 .seg .on{background:#fff;color:#1D1D1F;font-weight:600;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.12)}
 .mast{row-gap:14px}
-.name-in{display:block;width:118px;padding:0;border:0;background:transparent;outline:none;font:600 15px var(--sans);letter-spacing:-.01em;color:var(--ink)}
-.name-in::placeholder{color:var(--ink-3);font-weight:500}
-.name-in:focus{box-shadow:0 1.5px 0 var(--accent)}
 .t-body.ask-b{display:flex;flex-direction:column;gap:7px;padding:10px 12px 12px}
 .ask{display:flex;gap:6px;flex:none}
 .ask input{flex:1;min-width:0;height:34px;padding:0 12px;border:0;border-radius:10px;background:var(--fill);font-size:13.5px;outline:none;cursor:text}
@@ -669,7 +667,7 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
   <div class="mast">
         <h1 id="hello">Me<br><em>your Longhorn Links</em></h1>
     <div class="mast-meta">
-      <div><span class="mono">Name</span><input class="name-in" id="nameIn" type="text" maxlength="24" placeholder="Add yours" aria-label="Your first name" autocomplete="off"></div>
+      
       <div><span class="mono">Today</span><b id="mToday">&mdash;</b></div>
     </div>
   </div>
@@ -737,7 +735,7 @@ const DATA = {"sections": [{"title": "Academics & Classes", "subtitle": "", "pag
      type 'today'   ref = null              -> what is on right now
    ========================================================================== */
 const KEY='lhl-me-grid-v2', THEME_KEY='lhl-me-theme', BG_KEY='lhl-me-bg',
-      DZ_KEY='lhl-me-dz', NAME_KEY='lhl-me-name';
+      DZ_KEY='lhl-me-dz';
 const PAGES=['General','MBA','MechE','MSTC'];
 const M={JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
 const TONES=['plain','accent','ink'];
@@ -1852,15 +1850,11 @@ $('hintHow')&&$('hintHow').addEventListener('click',()=>{
 })();
 
 function hello(){
-  const h=today.getHours(),el=$('hello'),name=(store.get(NAME_KEY)||'').trim();
+  const h=today.getHours(),el=$('hello');
   if(!el)return;
-  el.innerHTML=esc((h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(name?', '+name:''))+'<br><em>'+esc(today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</em>';
+  el.innerHTML=esc(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+'<br><em>'+esc(today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</em>';
 }
 hello();
-if($('nameIn')){
-  $('nameIn').value=store.get(NAME_KEY)||'';
-  $('nameIn').addEventListener('input',e=>{store.set(NAME_KEY,e.target.value.slice(0,24));hello();});
-}
 
 applyBackdrop(store.get(BG_KEY)||'white');
 renderBackdrops();
