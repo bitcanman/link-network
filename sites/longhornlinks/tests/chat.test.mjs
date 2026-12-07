@@ -125,13 +125,22 @@ test('/api/mstc-events: serves only inbox-sourced mstc events (not the hand-main
  // pool and removed again in `finally` - events.mjs is a singleton module
  // import shared with every other test in this file, so a leak here would
  // silently corrupt the October/November/December assertions above.
- const fixture=sanitizeInboxEvents([{id:'inbox-test-mstc',program:'mstc',title:'Zz Test MSTC Mixer',date:'2026-12-03',endDate:null,dateLabel:'Thursday, December 3, 2026',time:'6:00-8:00 PM',where:'RRH 3.310',desc:'A test fixture, never published for real.',url:null,kind:'Event',sourceUrl:'https://longhornlinks.com/mstc#opportunities',verifiedAt:'2026-11-11'}]);
+ // The handler only serves events that have not already happened, so the
+ // fixture's date is derived from today rather than hardcoded - an earlier
+ // version pinned it to a fixed day and started failing the moment that day
+ // passed, which is a property of the test, not of the code under test.
+ const soon=new Date(Date.now()+14*864e5);
+ const iso=soon.toISOString().slice(0,10);
+ const expectDay=String(soon.getUTCDate());
+ const expectMonth=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][soon.getUTCMonth()];
+ const expectLabel=soon.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+ const fixture=sanitizeInboxEvents([{id:'inbox-test-mstc',program:'mstc',title:'Zz Test MSTC Mixer',date:iso,endDate:null,dateLabel:expectLabel,time:'6:00-8:00 PM',where:'RRH 3.310',desc:'A test fixture, never published for real.',url:null,kind:'Event',sourceUrl:'https://longhornlinks.com/mstc#opportunities',verifiedAt:iso}]);
  events.mstc.push(...fixture);
  try{
   const after=await (await mstcEventsHandler(new Request('https://longhornlinks.com/api/mstc-events'))).json();
   const mine=after.find(e=>e.title==='Zz Test MSTC Mixer');
   assert(mine,'the fixture comes back once pushed onto events.mstc');
-  assert.deepEqual(mine,{day:'3',month:'DEC',date:'Thursday, December 3, 2026',title:'Zz Test MSTC Mixer',kind:'Event',time:'6:00-8:00 PM',where:'RRH 3.310',cost:'',desc:'A test fixture, never published for real.',url:'https://longhornlinks.com/mstc#opportunities',cta:'Details',short:'Zz Test MSTC Mixer'},'shaped exactly like mstc.html\'s own DATA.events entries, with the sourceUrl fallback standing in for the null email link');
+  assert.deepEqual(mine,{day:expectDay,month:expectMonth,date:expectLabel,title:'Zz Test MSTC Mixer',kind:'Event',time:'6:00-8:00 PM',where:'RRH 3.310',cost:'',desc:'A test fixture, never published for real.',url:'https://longhornlinks.com/mstc#opportunities',cta:'Details',short:'Zz Test MSTC Mixer'},'shaped exactly like mstc.html\'s own DATA.events entries, with the sourceUrl fallback standing in for the null email link');
   assert.equal(after.length,before.length+1,'only the one fixture was added, nothing else leaked in or out');
  }finally{
   events.mstc.length=events.mstc.length-fixture.length;
@@ -667,7 +676,11 @@ test('every .html page in the site folder loads headlessly without a JS error - 
   const node={
    tagName:(opts.tag||'div').toUpperCase(),id:opts.id||'',className:'',
    classList:{add(){},remove(){},toggle(){},contains(){return false;}},
-   style:{},dataset:{},children:[],attributes:{},
+   // style is a CSSStyleDeclaration in a real browser, so it carries the
+   // property accessors as well as the camelCase keys - a page setting a CSS
+   // custom variable has no other way to do it.
+   style:{setProperty(k,v){this[k]=String(v);},getPropertyValue(k){return k in this?this[k]:'';},removeProperty(k){delete this[k];}},
+   dataset:{},children:[],attributes:{},
    textContent:opts.textContent||'',innerHTML:opts.textContent||'',innerText:'',value:'',
    hidden:false,disabled:false,checked:false,href:'',src:'',type:'',title:'',rel:'',target:'',
    setAttribute(k,v){this.attributes[k]=String(v);},
