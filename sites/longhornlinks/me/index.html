@@ -532,6 +532,27 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 .cal-m{padding:0 3px;font-size:10px;color:var(--ink-3)}
 .cal.roomy .cal-d{padding:6px 6px;gap:4px}
 </style>
+<style>
+/* Full chat, opened from the Ask tile. The engine is the same page that used
+   to live at /ask/, framed through the /chat rewrite so there is one chat
+   implementation rather than two drifting copies. */
+.chatwrap{position:fixed;inset:0;z-index:90;display:none}
+.chatwrap.in{display:block}
+.chatwrap .chat-scrim{position:absolute;inset:0;background:rgba(26,23,21,.42);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s}
+.chatwrap.show .chat-scrim{opacity:1}
+.chat-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-47%);width:min(880px,calc(100vw - 28px));height:min(86vh,900px);
+  background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 30px 70px rgba(26,23,21,.3);opacity:0;transition:opacity .2s,transform .2s}
+.chatwrap.show .chat-panel{opacity:1;transform:translate(-50%,-50%)}
+.chat-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #E7E2DA;flex:none;background:#fff}
+.chat-bar b{font-size:15px;font-weight:660;letter-spacing:-.02em;flex:1}
+.chat-bar a,.chat-bar button{border:1px solid #E7E2DA;background:#fff;border-radius:999px;height:32px;padding:0 12px;
+  font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:inherit}
+.chat-bar a:hover,.chat-bar button:hover{background:#F6F4F1}
+.chat-panel iframe{flex:1;width:100%;border:0;display:block;background:#fff}
+@media(max-width:620px){.chat-panel{width:100vw;height:100dvh;border-radius:0;top:0;left:0;transform:none}
+  .chatwrap.show .chat-panel{transform:none}}
+</style>
 </head>
 <body>
 
@@ -955,7 +976,7 @@ function askHTML(t){
     '<button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button></form>';
   if(t.h<2)return out;
   if(!askQ)return out+'<div class="ask-chips">'+ASK_TRY.map(q=>'<button type="button" data-a="try" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>'+
-    '<p class="ask-say">Opens the Longhorn Links assistant with your question.</p>';
+    '<p class="ask-say">Opens the full assistant right here.</p>';
   if(!askA.length)return out+'<p class="ask-say">Nothing in Longhorn Links matches that yet. Try fewer words.</p>';
   const n=Math.max(1,Math.floor((t.h*ROW+(t.h-1)*GAP-58-56-26)/28))*t.w;
   return out+'<p class="ask-say">Best matches'+(askA.length>n?' &middot; '+(askA.length-n)+' more when this tile is bigger':'')+'</p>'+
@@ -963,8 +984,32 @@ function askHTML(t){
 }
 function askGo(q,t){
   const s=String(q).trim();
-  if(s)location.href='/ask/?q='+encodeURIComponent(s.slice(0,300));
+  if(!s)return;
+  openChat(s);
 }
+/* The assistant opens over the board rather than navigating away, so the
+   student keeps their dashboard. /chat is a rewrite of the chat engine;
+   ?embed=1 tells it to drop its own header. */
+function openChat(q){
+  const w=document.getElementById('chatwrap'),f=document.getElementById('chatframe');
+  if(!w||!f)return;
+  f.src='/chat?embed=1'+(q?'&q='+encodeURIComponent(String(q).slice(0,300)):'');
+  w.classList.add('in');
+  requestAnimationFrame(()=>w.classList.add('show'));
+  document.body.style.overflow='hidden';
+}
+function closeChat(){
+  const w=document.getElementById('chatwrap'),f=document.getElementById('chatframe');
+  if(!w||!f)return;
+  w.classList.remove('show');
+  document.body.style.overflow='';
+  setTimeout(()=>{w.classList.remove('in');f.src='about:blank';},220);
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-chat-close]'))closeChat();});
+document.addEventListener('keydown',e=>{
+  const w=document.getElementById('chatwrap');
+  if(e.key==='Escape'&&w&&w.classList.contains('in'))closeChat();
+});
 function openAskSheet(){
   const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
   sheetUid=null;
@@ -1589,5 +1634,15 @@ fetch('/api/mstc-events').then(r=>r.ok?r.json():[]).then(list=>{
 }).catch(()=>{});
 
 </script>
+<div class="chatwrap" id="chatwrap" role="dialog" aria-modal="true" aria-label="Longhorn Links assistant">
+  <div class="chat-scrim" data-chat-close></div>
+  <div class="chat-panel">
+    <div class="chat-bar">
+      <b>Assistant</b>
+      <button type="button" data-chat-close aria-label="Close assistant">Close</button>
+    </div>
+    <iframe id="chatframe" title="Longhorn Links assistant" referrerpolicy="same-origin"></iframe>
+  </div>
+</div>
 </body>
 </html>
