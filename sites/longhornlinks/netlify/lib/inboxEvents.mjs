@@ -226,5 +226,20 @@ export const inboxEvents = [
   "kind": "Event",
   "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
   "verifiedAt": "2026-11-25"
+ },
+ {
+  "id": "inbox-97d6fcfc0e",
+  "program": "general",
+  "title": "Business for BioScience Bootcamp",
+  "date": "2027-02-05",
+  "endDate": "2027-04-16",
+  "dateLabel": "Friday, February 5, 2027",
+  "time": "",
+  "where": "Rowling Hall",
+  "desc": "A program for PhD students and postdocs pursuing bioscience industry careers, with no business background required.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-07"
  }
 ];
