@@ -654,6 +654,7 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
         <div class="bgs" id="bgs"></div>
       </div>
     </div>
+    <button class="b b-sq" id="hintHow" aria-label="How this board works" title="How it works"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor"/></svg></button>
     <button class="b b-sq" id="themeBtn" aria-label="Switch theme" title="Light / dark">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     </button>
@@ -673,13 +674,6 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
     </div>
   </div>
 
-  <div class="hint" id="hint">
-    <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drag</b> a tile anywhere</span>
-    <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 20h6v-6M20 20l-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drag the corner</b> to resize</span>
-    <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Tap a gap</b> to add a tile or picture</span>
-    <button class="how" type="button" id="hintHow">How it works</button>
-    <button class="x" type="button" id="hintX">Hide</button>
-  </div>
   <div class="board">
     <div class="bento" id="bento"></div>
     <div class="cells" id="cells" aria-hidden="true"></div>
@@ -743,7 +737,7 @@ const DATA = {"sections": [{"title": "Academics & Classes", "subtitle": "", "pag
      type 'today'   ref = null              -> what is on right now
    ========================================================================== */
 const KEY='lhl-me-grid-v2', THEME_KEY='lhl-me-theme', BG_KEY='lhl-me-bg',
-      HINT_KEY='lhl-me-hint', DZ_KEY='lhl-me-dz', NAME_KEY='lhl-me-name';
+      DZ_KEY='lhl-me-dz', NAME_KEY='lhl-me-name';
 const PAGES=['General','MBA','MechE','MSTC'];
 const M={JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
 const TONES=['plain','accent','ink'];
@@ -1823,10 +1817,6 @@ $('themeBtn')&&$('themeBtn').addEventListener('click',()=>{
 });
 $('resetBtn')&&$('resetBtn').addEventListener('click',()=>{
   tiles=STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));render();renderLib();toast('Starter layout restored');
-});
-if(store.get(HINT_KEY)==='off'&&$('hint'))$('hint').hidden=true;
-$('hintX')&&$('hintX').addEventListener('click',()=>{
-  if($('hint'))$('hint').hidden=true;store.set(HINT_KEY,'off');
 });
 $('hintHow')&&$('hintHow').addEventListener('click',()=>{
   // Reuses the existing sheet rather than introducing a second overlay.
