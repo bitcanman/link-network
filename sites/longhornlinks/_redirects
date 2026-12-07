@@ -1,9 +1,5 @@
-# The chat engine still lives at ask/index.html, but it is no longer a
-# destination: /ask sends people to the Me page, and the Me page frames the
-# engine through /chat. A rewrite (200), not a redirect, so the embed cannot
-# bounce off the /ask rule below and loop.
-/chat /ask/index.html 200
-/chat/ /ask/index.html 200
+# The assistant now lives in the Me page itself and talks to
+# /api/lhl-chat directly, so /ask is no longer a destination.
 /ask /me/ 301!
 /ask/ /me/ 301!
 /me /me/ 301

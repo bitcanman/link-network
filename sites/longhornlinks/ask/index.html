@@ -47,28 +47,7 @@ header{gap:24px}header>nav{margin-left:auto;display:flex;gap:30px;align-items:ce
   .lhl-nav{gap:19px;font-size:14.5px;width:100%;overflow-x:auto}
 }
 
-</style><style>/* Embedded in the Me page's chat panel.
-
-   This page's chat is itself a docked modal (.scrim + .panel), so framing it
-   produced a card inside a card. In embed mode the panel stops being a modal
-   and becomes the whole surface: no inset, no radius, no shadow, no scrim,
-   and no header of its own - the host already supplies a title bar and a
-   close control. */
-body.lhl-embed{overflow:hidden;background:var(--paper)}
-body.lhl-embed .lhl-head,
-body.lhl-embed .chat-launch,
-body.lhl-embed .panel-header,
-body.lhl-embed .scrim{display:none!important}
-body.lhl-embed .panel{
-  position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;z-index:50!important}
-/* a touch tighter than the standalone page, since the panel is narrow */
-body.lhl-embed .bubble,body.lhl-embed .answer-body{font-size:14px}
-body.lhl-embed .chat-body{padding:14px 15px}
-body.lhl-embed .chat-foot{padding:10px 15px 12px}
-body.lhl-embed .caption{font-size:10.5px}
-</style>
-</head><body>
+</style></head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><symbol id="spark" viewBox="0 0 24 24"><path d="M12 2l2.7 6.8L22 12l-7.3 3.2L12 22l-2.7-6.8L2 12l7.3-3.2z"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol><symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-3-7-3-9-2v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-2-1-6-1-9 2Zm0 0v15"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h3m4 0h3"/></symbol><symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol><symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11H3Zm6 11v-8h6v8"/></symbol><symbol id="cap" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5Zm4 3v7c4 3 8 3 12 0v-7m4-3v9"/></symbol><symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-9 9H3l1.5-5A9 9 0 1 1 21 12Z"/><path d="M8 10h8m-8 4h5"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="thumbUp" viewBox="0 0 24 24"><path d="M7 10v11H3V10Zm0 1 5-8c3 0 2 4 1 7h7l-2 11H7"/></symbol><symbol id="thumbDown" viewBox="0 0 24 24"><path d="M7 14V3H3v11Zm0-1 5 8c3 0 2-4 1-7h7L18 3H7"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M16 21H5a2 2 0 0 1-2-2V7"/></symbol><symbol id="sources" viewBox="0 0 24 24"><path d="M8 3h12v15H8ZM4 7v14h12m-5-13h6m-6 4h6"/></symbol></svg>
 <header class="lhl-head">
   <div class="lhl-in">
@@ -477,23 +456,4 @@ function normalizeFavoriteUrl(value){let raw=String(value).trim();if(!raw||/[\r\
 $('#addForm').onsubmit=e=>{e.preventDefault();try{const url=normalizeFavoriteUrl($('#linkUrl').value);if(favorites.some(f=>{try{return new URL(f.url).href===url}catch{return false}})){toast('That link is already saved');return}favorites.push({name:$('#linkName').value.trim(),url,desc:'Your custom shortcut'});save();closeDialog();$('#addForm').reset();toast('Added to favorites')}catch{toast('Enter a website address, like utexas.edu')}};
 Promise.resolve(JSON.parse(document.getElementById('catalogData').textContent)).then(data=>{links=data.links;cats=data.cats;try{const saved=JSON.parse(localStorage.getItem(key));favorites=Array.isArray(saved)?saved.filter(x=>x&&typeof x.name==='string'&&/^https?:\/\//.test(x.url)):null}catch{}if(!favorites)favorites=[['Canvas (LMS)','Canvas'],['Course Schedule (Registrar)','Course schedule'],['Tuition & “What I Owe”','What I owe'],['Room Reservations','Study rooms']].map(([name,short])=>({...links.find(x=>x.name===name),short}));renderFavorites();const params=new URLSearchParams(location.search);const handoff=(params.get('q')||'').trim().slice(0,300);/* a question handed over from the Me page's Ask tile */if(handoff)ask(handoff);else if(params.get('demo')==='housing')ask('on-campus housing');else if(params.get('demo')==='research')ask('research on AI');else if(params.get('demo')==='funding')ask('Where can I find funding?');else if(params.get('demo')==='registration'||params.get('demo')==='conversation'){ask('I need to register for classes');setTimeout(()=>ask('What about holds?'),900)}}).catch(()=>{toast('The resource collection could not load. Please refresh.');$('#heroInput').disabled=true;$('#chatInput').disabled=true});
 
-</script><script>/* Embedded mode: being in a frame is the reliable signal - a query
-   flag depends on the rewrite preserving the query string, and cross-origin
-   access to window.top can throw, so both are guarded and either one wins.
-   The launcher is hidden in embed mode, so the chat is opened through the
-   page's own handler rather than by duplicating its open logic here. */
-(function(){
-  var framed=false;
-  try{framed=window.self!==window.top;}catch(e){framed=true;}
-  try{if(!framed&&new URLSearchParams(location.search).get('embed'))framed=true;}catch(e){}
-  if(!framed)return;
-  document.body.classList.add('lhl-embed');
-  function open(){
-    var b=document.getElementById('chatLaunch');
-    if(b&&b.onclick){b.onclick();return true;}
-    return false;
-  }
-  if(!open())setTimeout(open,120);
-})();
-</script>
-</body></html>
+</script></body></html>

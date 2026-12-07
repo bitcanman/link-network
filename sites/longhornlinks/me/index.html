@@ -540,27 +540,83 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 .chatwrap.in{display:block}
 .chatwrap .chat-scrim{position:absolute;inset:0;background:rgba(26,23,21,.30);backdrop-filter:blur(5px);opacity:0;transition:opacity .22s}
 .chatwrap.show .chat-scrim{opacity:1}
-/* One surface, using the Me page's own tokens - card ground, hairline border,
-   12px radius - so the popout reads as part of the dashboard, not a second
-   site dropped on top of it. */
+/* Built from the board's own tokens, so the assistant reads as part of the
+   dashboard rather than a second site dropped on top of it. */
 .chat-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%) scale(.99);
-  width:min(520px,calc(100vw - 32px));height:min(620px,calc(100dvh - 88px));
+  width:min(540px,calc(100vw - 32px));height:min(640px,calc(100dvh - 80px));
   background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
   display:flex;flex-direction:column;box-shadow:var(--sh-2);
   opacity:0;transition:opacity .2s cubic-bezier(.2,.7,.3,1),transform .2s cubic-bezier(.2,.7,.3,1)}
 .chatwrap.show .chat-panel{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.chat-bar{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--line);flex:none}
+
+.chat-bar{display:flex;align-items:center;gap:9px;padding:11px 11px 11px 15px;border-bottom:1px solid var(--line);flex:none}
 .chat-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
-.chat-bar b{font-size:12.5px;font-weight:640;letter-spacing:-.01em;flex:1;color:var(--ink)}
-.chat-x{width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;
+.chat-bar b{font-size:13px;font-weight:650;letter-spacing:-.01em;flex:1;color:var(--ink)}
+.chat-icon{width:27px;height:27px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;
   color:var(--ink-3);cursor:pointer;transition:background .14s,color .14s;flex:none}
-.chat-x:hover{background:var(--card-2);color:var(--ink)}
-.chat-x svg{width:14px;height:14px}
-.chat-panel iframe{flex:1;width:100%;border:0;display:block;background:var(--card)}
+.chat-icon:hover{background:var(--card-2);color:var(--ink)}
+.chat-icon svg{width:15px;height:15px}
+
+.chat-thread{flex:1;min-height:0;overflow-y:auto;padding:16px 15px 6px;display:flex;flex-direction:column;gap:14px}
+.chat-empty{margin:auto 0;text-align:center;padding:10px 4px 18px}
+.chat-empty h4{margin:0 0 6px;font-size:16px;font-weight:650;letter-spacing:-.025em}
+.chat-empty p{margin:0 0 16px;font-size:13px;color:var(--ink-3);line-height:1.5}
+.chat-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.chat-chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;
+  font-size:12.5px;font-weight:550;color:var(--ink-2);cursor:pointer;transition:border-color .14s,background .14s,color .14s}
+.chat-chips button:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+
+.msg{display:flex;flex-direction:column;gap:7px;max-width:100%}
+.msg.you{align-items:flex-end}
+.msg.you .bub{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
+  padding:9px 13px;border-radius:14px 14px 4px 14px;font-size:13.5px;line-height:1.45;max-width:85%}
+.msg.bot .bub{font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.msg.bot h4{margin:0 0 6px;font-size:14px;font-weight:650;color:var(--ink);letter-spacing:-.015em}
+.msg.bot p{margin:0 0 9px}
+.msg.bot p:last-child{margin-bottom:0}
+.msg.bot ul,.msg.bot ol{margin:0 0 9px;padding-left:20px}
+.msg.bot li{margin:0 0 5px;line-height:1.5}
+.cite{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.cite:hover{border-bottom-color:var(--accent)}
+
+.chat-card{border:1px solid var(--line);border-radius:10px;background:var(--card-2);overflow:hidden}
+.chat-card-k{padding:9px 12px 7px;font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.chat-card a{display:flex;align-items:center;gap:9px;padding:9px 12px;text-decoration:none;color:inherit;
+  border-top:1px solid var(--line);font-size:13px;font-weight:550;transition:background .13s}
+.chat-card a:hover{background:var(--card)}
+.chat-card a span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-card a em{font-style:normal;color:var(--ink-3);font-size:11px;flex:none}
+.chat-card a:hover em{color:var(--accent)}
+
+.chat-deep{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--line);
+  background:var(--card);border-radius:10px;padding:9px 13px;cursor:pointer;text-align:left;transition:border-color .14s,background .14s}
+.chat-deep:hover{border-color:var(--accent);background:var(--accent-soft)}
+.chat-deep b{display:block;font-size:12.5px;font-weight:640}
+.chat-deep small{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.chat-wait{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3)}
+.chat-wait i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:cpulse 1s ease-in-out infinite}
+.chat-wait i:nth-child(2){animation-delay:.15s}.chat-wait i:nth-child(3){animation-delay:.3s}
+@keyframes cpulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+.chat-err{font-size:12.5px;color:#9A3412;background:#FEF2E8;border:1px solid #F5D7BE;border-radius:9px;padding:9px 12px;line-height:1.45}
+:root[data-theme="dark"] .chat-err{color:#FCA55D;background:#2A1A10;border-color:#4A2D18}
+
+.chat-foot{flex:none;border-top:1px solid var(--line);padding:11px 12px;display:flex;flex-direction:column;gap:7px;background:var(--card)}
+.chat-form{display:flex;align-items:flex-end;gap:8px}
+.chat-form textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);border-radius:12px;background:var(--card);
+  padding:10px 12px;font-size:13.5px;line-height:1.4;max-height:96px;outline:none;font-family:inherit;color:var(--ink);
+  transition:border-color .16s,box-shadow .16s}
+.chat-form textarea::placeholder{color:var(--ink-3)}
+.chat-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+.chat-send{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:10px;
+  background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:opacity .14s,transform .1s}
+.chat-send:hover{opacity:.9}.chat-send:active{transform:translateY(1px)}
+.chat-send[disabled]{opacity:.35;cursor:default}
+.chat-send svg{width:16px;height:16px}
+.chat-note{font-size:10.5px;color:var(--ink-3);text-align:center;line-height:1.4}
 @media(max-width:620px){
   .chat-panel{width:100vw;height:100dvh;border-radius:0;border:0;top:0;left:0;transform:translateY(8px)}
   .chatwrap.show .chat-panel{transform:none}}
-@media(prefers-reduced-motion:reduce){.chat-panel,.chatwrap .chat-scrim{transition:none}}
+@media(prefers-reduced-motion:reduce){.chat-panel,.chatwrap .chat-scrim,.chat-wait i{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -992,33 +1048,193 @@ function askHTML(t){
     '<div class="ask-list" style="grid-template-columns:repeat('+t.w+',minmax(0,1fr))">'+askA.slice(0,n).map(askRowHTML).join('')+'</div>';
 }
 function askGo(q,t){
-  const s=String(q).trim();
-  if(!s)return;
-  openChat(s);
+  const v=String(q).trim();
+  if(v)openChat(v);
 }
-/* The assistant opens over the board rather than navigating away, so the
-   student keeps their dashboard. /chat is a rewrite of the chat engine;
-   ?embed=1 tells it to drop its own header. */
+
+/* ---------- the assistant ----------
+   Talks to /api/lhl-chat directly. The old build framed the standalone Ask
+   page, which meant fighting that page's own modal layout from the outside
+   and inheriting styling that had nothing to do with this board. This is the
+   same endpoint, rendered in the dashboard's own language. */
+const CHAT_API='/api/lhl-chat';
+let chatHistory=[], chatBusy=false, chatSeq=0, chatOpener=null;
+const CHAT_SID=(function(){
+  // Per-tab and cleared on close, so it measures "asked twice in one sitting"
+  // without following anyone between visits.
+  try{
+    let v=sessionStorage.getItem('lhl-sid');
+    if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));sessionStorage.setItem('lhl-sid',v);}
+    return v;
+  }catch(e){return null;}
+})();
+
+function chatScroll(){const t=$('chatThread');if(t)t.scrollTop=t.scrollHeight;}
+function chatEl(cls,html){const d=document.createElement('div');d.className=cls;if(html!=null)d.innerHTML=html;return d;}
+
+function chatEmpty(){
+  return '<div class="chat-empty"><h4>Ask about UT</h4>'+
+    '<p>Registration, tuition, housing, advising &mdash; anything in the directory.</p>'+
+    '<div class="chat-chips">'+ASK_TRY.map(q=>'<button type="button" data-chat-try="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div></div>';
+}
+function chatReset(){
+  chatHistory=[];
+  const t=$('chatThread');
+  if(t)t.innerHTML=chatEmpty();
+}
+
+/* Paragraphs come back as light markdown with [[rNN]] citations. Everything is
+   escaped first, then only the few marks we understand are reintroduced, so a
+   model response can never inject markup. */
+function chatInline(text,byId){
+  let h=esc(text);
+  h=h.replace(/\[\[([a-z0-9]+)\]\]/gi,(m,id)=>{
+    const r=byId[id.toLowerCase()];
+    return r?'<a class="cite" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>':'';
+  });
+  h=h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  return h;
+}
+function chatAnswerHTML(data){
+  const byId={};
+  (data.sources||[]).forEach(r=>{if(r&&r.id)byId[String(r.id).toLowerCase()]=r;});
+  const parts=(data.paragraphs||[]).filter(p=>typeof p==='string'&&p.trim());
+  let html=data.heading?'<h4>'+esc(data.heading)+'</h4>':'';
+  let bullets=[];
+  const flush=()=>{if(bullets.length){html+='<ul>'+bullets.map(b=>'<li>'+b+'</li>').join('')+'</ul>';bullets=[];}};
+  parts.forEach(p=>{
+    const t=p.trim();
+    const m=t.match(/^[-*\u2022]\s+(.*)$/);
+    if(m){bullets.push(chatInline(m[1],byId));return;}
+    flush();
+    html+='<p>'+chatInline(t,byId)+'</p>';
+  });
+  flush();
+  const shown=new Set();
+  (data.paragraphs||[]).join(' ').replace(/\[\[([a-z0-9]+)\]\]/gi,(m,id)=>{shown.add(id.toLowerCase());return m;});
+  const extra=(data.sources||[]).filter(r=>r&&r.url&&!shown.has(String(r.id).toLowerCase()));
+  if(extra.length){
+    html+='<div class="chat-card"><div class="chat-card-k">Also useful</div>'+
+      extra.slice(0,4).map(r=>'<a href="'+esc(r.url)+'" target="_blank" rel="noopener"><span>'+esc(r.name)+'</span><em>&#8599;</em></a>').join('')+'</div>';
+  }
+  return html||'<p>No answer came back for that.</p>';
+}
+
+function chatAsk(q){
+  const t=$('chatThread'); if(!t||chatBusy) return;
+  const question=String(q).trim().slice(0,300);
+  if(!question) return;
+  const empty=t.querySelector('.chat-empty'); if(empty)empty.remove();
+
+  const you=chatEl('msg you','<div class="bub">'+esc(question)+'</div>');
+  t.appendChild(you);
+
+  // Local directory matches land immediately; the model is opt-in from there,
+  // which keeps the common lookup instant and free.
+  const hits=askFind(question);
+  const bot=chatEl('msg bot');
+  if(hits.length){
+    bot.innerHTML='<div class="chat-card"><div class="chat-card-k">Matched instantly from the directory</div>'+
+      hits.slice(0,4).map(h=>'<a href="'+esc(h.url)+'" target="_blank" rel="noopener"><span>'+esc(h.label)+'</span><em>&#8599;</em></a>').join('')+'</div>';
+  }else{
+    bot.innerHTML='<div class="bub">Nothing in the directory matches that directly.</div>';
+  }
+  const deep=document.createElement('button');
+  deep.type='button';deep.className='chat-deep';
+  deep.innerHTML='<span><b>'+(hits.length?'Not what you needed?':'Search UT\u2019s site')+'</b><small>Reads UT\u2019s site &mdash; takes a few seconds</small></span>';
+  deep.onclick=()=>{deep.remove();chatDeep(question,bot);};
+  bot.appendChild(deep);
+  t.appendChild(bot);
+  chatScroll();
+}
+
+async function chatDeep(question,afterEl){
+  const t=$('chatThread'); if(!t) return;
+  chatBusy=true;
+  const send=$('chatSend'); if(send)send.disabled=true;
+  const wait=chatEl('msg bot','<div class="chat-wait"><i></i><i></i><i></i><span>Reading UT&rsquo;s site&hellip;</span></div>');
+  t.appendChild(wait); chatScroll();
+  const seq=++chatSeq;
+  try{
+    const res=await fetch(CHAT_API,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:question,audience:'everyone',history:chatHistory.slice(-8),sessionId:CHAT_SID,seq:seq})
+    });
+    const type=res.headers.get('content-type')||'';
+    if(!type.includes('application/json'))throw new Error('The assistant is not available right now.');
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error||'The assistant is unavailable. Please try again.');
+    if(seq!==chatSeq){wait.remove();return;}
+    if(!Array.isArray(data.paragraphs))throw new Error('The answer came back malformed.');
+    wait.remove();
+    const ans=chatEl('msg bot','<div class="bub">'+chatAnswerHTML(data)+'</div>');
+    t.appendChild(ans);
+    chatHistory.push({role:'user',content:question},{role:'assistant',content:data.paragraphs.join('\n')});
+  }catch(err){
+    wait.remove();
+    t.appendChild(chatEl('msg bot','<div class="chat-err">'+esc(err.message||'Something went wrong.')+'</div>'));
+  }finally{
+    chatBusy=false;
+    if(send)send.disabled=false;
+    chatScroll();
+  }
+}
+
 function openChat(q){
-  const w=document.getElementById('chatwrap'),f=document.getElementById('chatframe');
-  if(!w||!f)return;
-  f.src='/chat?embed=1'+(q?'&q='+encodeURIComponent(String(q).slice(0,300)):'');
+  const w=$('chatwrap'); if(!w) return;
+  chatOpener=document.activeElement;
+  if(!$('chatThread').children.length)chatReset();
   w.classList.add('in');
   requestAnimationFrame(()=>w.classList.add('show'));
   document.body.style.overflow='hidden';
+  if(q)chatAsk(q); else setTimeout(()=>{const i=$('chatInput');if(i)i.focus();},60);
 }
 function closeChat(){
-  const w=document.getElementById('chatwrap'),f=document.getElementById('chatframe');
-  if(!w||!f)return;
+  const w=$('chatwrap'); if(!w||!w.classList.contains('in')) return;
   w.classList.remove('show');
   document.body.style.overflow='';
-  setTimeout(()=>{w.classList.remove('in');f.src='about:blank';},220);
+  setTimeout(()=>w.classList.remove('in'),220);
+  // Focus goes back where it came from, so keyboard users are not dropped at
+  // the top of the document.
+  if(chatOpener&&chatOpener.focus)try{chatOpener.focus();}catch(e){}
 }
-document.addEventListener('click',e=>{if(e.target.closest('[data-chat-close]'))closeChat();});
-document.addEventListener('keydown',e=>{
-  const w=document.getElementById('chatwrap');
-  if(e.key==='Escape'&&w&&w.classList.contains('in'))closeChat();
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-chat-close]')){closeChat();return;}
+  const chip=e.target.closest('[data-chat-try]');
+  if(chip){chatAsk(chip.dataset.chatTry);return;}
+  if(e.target.closest('#chatNew')){chatReset();const i=$('chatInput');if(i)i.focus();}
 });
+document.addEventListener('keydown',e=>{
+  const w=$('chatwrap');
+  if(e.key==='Escape'&&w&&w.classList.contains('in')){closeChat();return;}
+  // Keep tabbing inside the dialog while it is open.
+  if(e.key==='Tab'&&w&&w.classList.contains('in')){
+    const f=w.querySelectorAll('button,textarea,a[href]');
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+(function(){
+  const form=$('chatForm'),input=$('chatInput');
+  if(!form||!input)return;
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=input.value.trim();
+    if(!v||chatBusy)return;
+    input.value='';input.style.height='auto';
+    chatAsk(v);
+  });
+  input.addEventListener('input',()=>{
+    input.style.height='auto';
+    input.style.height=Math.min(96,input.scrollHeight)+'px';
+  });
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}
+  });
+})();
 function openAskSheet(){
   const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
   sheetUid=null;
@@ -1643,17 +1859,30 @@ fetch('/api/mstc-events').then(r=>r.ok?r.json():[]).then(list=>{
 }).catch(()=>{});
 
 </script>
-<div class="chatwrap" id="chatwrap" role="dialog" aria-modal="true" aria-label="Longhorn Links assistant">
+<div class="chatwrap" id="chatwrap">
   <div class="chat-scrim" data-chat-close></div>
-  <div class="chat-panel">
+  <div class="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
     <div class="chat-bar">
       <span class="dot" aria-hidden="true"></span>
-      <b>Assistant</b>
-      <button type="button" class="chat-x" data-chat-close aria-label="Close assistant">
+      <b id="chatTitle">Assistant</b>
+      <button type="button" class="chat-icon" id="chatNew" aria-label="Start a new conversation" title="New conversation">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="chat-icon" data-chat-close aria-label="Close assistant">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <iframe id="chatframe" title="Longhorn Links assistant" referrerpolicy="same-origin"></iframe>
+    <div class="chat-thread" id="chatThread" role="log" aria-live="polite" aria-relevant="additions text"></div>
+    <div class="chat-foot">
+      <form class="chat-form" id="chatForm">
+        <label for="chatInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask a question</label>
+        <textarea id="chatInput" rows="1" placeholder="Ask about UT resources..." autocomplete="off"></textarea>
+        <button type="submit" class="chat-send" id="chatSend" aria-label="Send question">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="chat-note">AI can make mistakes. Check the linked source for current details.</p>
+    </div>
   </div>
 </div>
 </body>
