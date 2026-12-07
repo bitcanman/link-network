@@ -538,20 +538,30 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
    implementation rather than two drifting copies. */
 .chatwrap{position:fixed;inset:0;z-index:90;display:none}
 .chatwrap.in{display:block}
-.chatwrap .chat-scrim{position:absolute;inset:0;background:rgba(26,23,21,.42);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s}
+.chatwrap .chat-scrim{position:absolute;inset:0;background:rgba(26,23,21,.34);backdrop-filter:blur(4px);opacity:0;transition:opacity .22s}
 .chatwrap.show .chat-scrim{opacity:1}
-.chat-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-47%);width:min(880px,calc(100vw - 28px));height:min(86vh,900px);
-  background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
-  box-shadow:0 30px 70px rgba(26,23,21,.3);opacity:0;transition:opacity .2s,transform .2s}
-.chatwrap.show .chat-panel{opacity:1;transform:translate(-50%,-50%)}
-.chat-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #E7E2DA;flex:none;background:#fff}
-.chat-bar b{font-size:15px;font-weight:660;letter-spacing:-.02em;flex:1}
-.chat-bar a,.chat-bar button{border:1px solid #E7E2DA;background:#fff;border-radius:999px;height:32px;padding:0 12px;
-  font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:inherit}
-.chat-bar a:hover,.chat-bar button:hover{background:#F6F4F1}
-.chat-panel iframe{flex:1;width:100%;border:0;display:block;background:#fff}
-@media(max-width:620px){.chat-panel{width:100vw;height:100dvh;border-radius:0;top:0;left:0;transform:none}
-  .chatwrap.show .chat-panel{transform:none}}
+/* Deliberately compact - this is a popout from a tile, not a second site.
+   It should feel like it belongs to the dashboard behind it. */
+.chat-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%) scale(.985);
+  width:min(560px,calc(100vw - 32px));height:min(600px,calc(100dvh - 96px));
+  background:#FFFDFB;border:1px solid #E7E2DA;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 24px 60px rgba(26,23,21,.22),0 2px 6px rgba(26,23,21,.06);
+  opacity:0;transition:opacity .22s cubic-bezier(.2,.7,.3,1),transform .22s cubic-bezier(.2,.7,.3,1)}
+.chatwrap.show .chat-panel{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.chat-bar{display:flex;align-items:center;gap:9px;padding:11px 12px 11px 15px;border-bottom:1px solid #EFEAE2;flex:none;background:#FFFDFB}
+.chat-bar .dot{width:7px;height:7px;border-radius:50%;background:#A24D12;flex:none}
+.chat-bar b{font-size:13.5px;font-weight:650;letter-spacing:-.015em;flex:1;color:#1A1715}
+.chat-bar small{font-size:11.5px;color:#857C74;font-weight:500}
+.chat-x{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;
+  color:#857C74;cursor:pointer;transition:background .14s,color .14s;flex:none}
+.chat-x:hover{background:#F2EEE9;color:#1A1715}
+.chat-x svg{width:15px;height:15px}
+.chat-panel iframe{flex:1;width:100%;border:0;display:block;background:#FFFDFB}
+@media(max-width:620px){
+  .chat-panel{width:100vw;height:100dvh;border-radius:0;border:0;top:0;left:0;transform:translateY(8px)}
+  .chatwrap.show .chat-panel{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.chat-panel,.chatwrap .chat-scrim{transition:none}}
 </style>
 </head>
 <body>
@@ -1638,8 +1648,11 @@ fetch('/api/mstc-events').then(r=>r.ok?r.json():[]).then(list=>{
   <div class="chat-scrim" data-chat-close></div>
   <div class="chat-panel">
     <div class="chat-bar">
-      <b>Assistant</b>
-      <button type="button" data-chat-close aria-label="Close assistant">Close</button>
+      <span class="dot" aria-hidden="true"></span>
+      <b>Assistant</b><small>Longhorn Links</small>
+      <button type="button" class="chat-x" data-chat-close aria-label="Close assistant">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
     </div>
     <iframe id="chatframe" title="Longhorn Links assistant" referrerpolicy="same-origin"></iframe>
   </div>

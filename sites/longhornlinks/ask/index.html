@@ -460,7 +460,12 @@ function normalizeFavoriteUrl(value){let raw=String(value).trim();if(!raw||/[\r\
 $('#addForm').onsubmit=e=>{e.preventDefault();try{const url=normalizeFavoriteUrl($('#linkUrl').value);if(favorites.some(f=>{try{return new URL(f.url).href===url}catch{return false}})){toast('That link is already saved');return}favorites.push({name:$('#linkName').value.trim(),url,desc:'Your custom shortcut'});save();closeDialog();$('#addForm').reset();toast('Added to favorites')}catch{toast('Enter a website address, like utexas.edu')}};
 Promise.resolve(JSON.parse(document.getElementById('catalogData').textContent)).then(data=>{links=data.links;cats=data.cats;try{const saved=JSON.parse(localStorage.getItem(key));favorites=Array.isArray(saved)?saved.filter(x=>x&&typeof x.name==='string'&&/^https?:\/\//.test(x.url)):null}catch{}if(!favorites)favorites=[['Canvas (LMS)','Canvas'],['Course Schedule (Registrar)','Course schedule'],['Tuition & “What I Owe”','What I owe'],['Room Reservations','Study rooms']].map(([name,short])=>({...links.find(x=>x.name===name),short}));renderFavorites();const params=new URLSearchParams(location.search);const handoff=(params.get('q')||'').trim().slice(0,300);/* a question handed over from the Me page's Ask tile */if(handoff)ask(handoff);else if(params.get('demo')==='housing')ask('on-campus housing');else if(params.get('demo')==='research')ask('research on AI');else if(params.get('demo')==='funding')ask('Where can I find funding?');else if(params.get('demo')==='registration'||params.get('demo')==='conversation'){ask('I need to register for classes');setTimeout(()=>ask('What about holds?'),900)}}).catch(()=>{toast('The resource collection could not load. Please refresh.');$('#heroInput').disabled=true;$('#chatInput').disabled=true});
 
-</script><script>/* ?embed=1 is set by the Me page when it frames this file through the /chat rewrite; direct visitors never see it. */
-try{if(new URLSearchParams(location.search).get('embed'))document.body.classList.add('lhl-embed');}catch(e){}
+</script><script>/* Embedded mode: being in a frame is the reliable signal - a query
+   flag depends on the rewrite preserving the query string, and cross-origin
+   access to window.top can throw, so both are guarded and either one wins. */
+(function(){var framed=false;
+ try{framed=window.self!==window.top;}catch(e){framed=true;}
+ try{if(!framed&&new URLSearchParams(location.search).get('embed'))framed=true;}catch(e){}
+ if(framed)document.body.classList.add('lhl-embed');})();
 </script>
 </body></html>

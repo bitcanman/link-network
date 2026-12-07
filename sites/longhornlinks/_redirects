@@ -4,8 +4,8 @@
 # bounce off the /ask rule below and loop.
 /chat /ask/index.html 200
 /chat/ /ask/index.html 200
-/ask /me/ 301
-/ask/ /me/ 301
+/ask /me/ 301!
+/ask/ /me/ 301!
 /me /me/ 301
 /mba /mba.html 200
 /mba/ /mba.html 200
