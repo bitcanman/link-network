@@ -50,7 +50,13 @@
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background-color:var(--bg);background-repeat:repeat;background-attachment:fixed;
   font-family:var(--sans);-webkit-font-smoothing:antialiased}
-body.busy{user-select:none}
+/* Selection is killed on the tiles themselves, not just once a drag has
+   been recognised - the 5px threshold meant the first pixels of every
+   drag still painted a selection. -webkit- is required for Safari. */
+.t,.t *{-webkit-user-select:none;user-select:none}
+.t input,.t textarea{-webkit-user-select:text;user-select:text}
+body.busy,body.busy *{-webkit-user-select:none!important;user-select:none!important}
+body.busy{cursor:grabbing}
 body.busy.dragging{cursor:grabbing}
 body.busy.sizing{cursor:nwse-resize}
 a{color:inherit}
@@ -667,6 +673,13 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
     </div>
   </div>
 
+  <div class="hint" id="hint">
+    <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drag</b> a tile anywhere</span>
+    <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 20h6v-6M20 20l-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Drag the corner</b> to resize</span>
+    <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Tap a gap</b> to add a tile or picture</span>
+    <button class="how" type="button" id="hintHow">How it works</button>
+    <button class="x" type="button" id="hintX">Hide</button>
+  </div>
   <div class="board">
     <div class="bento" id="bento"></div>
     <div class="cells" id="cells" aria-hidden="true"></div>
@@ -1434,7 +1447,7 @@ function startDrag(ev,spec){
   }
   ghost.classList.add('ghost');
   document.body.appendChild(ghost);
-  document.body.classList.add('busy','dragging');
+  document.body.classList.add('busy','dragging');try{window.getSelection&&window.getSelection().removeAllRanges()}catch(e){};
   paintCells(g,t);
   act={kind:'drag',g:g,ghost:ghost,src:src,tile:t,dx:dx,dy:dy,w:w,h:h,spec:spec,col:t?t.col:0,row:t?t.row:0};
   moveDrag(ev.clientX,ev.clientY);
@@ -1814,6 +1827,22 @@ $('resetBtn')&&$('resetBtn').addEventListener('click',()=>{
 if(store.get(HINT_KEY)==='off'&&$('hint'))$('hint').hidden=true;
 $('hintX')&&$('hintX').addEventListener('click',()=>{
   if($('hint'))$('hint').hidden=true;store.set(HINT_KEY,'off');
+});
+$('hintHow')&&$('hintHow').addEventListener('click',()=>{
+  // Reuses the existing sheet rather than introducing a second overlay.
+  if($('sheetKind'))$('sheetKind').textContent='Your board';
+  if($('sheetTitle'))$('sheetTitle').textContent='How it works';
+  if($('sheetSub'))$('sheetSub').textContent='Everything here is yours to rearrange. It saves to this browser.';
+  if($('sheetBody'))$('sheetBody').innerHTML=
+    '<div class="how-list">'+
+    '<p><b>Move a tile.</b> Drag it from anywhere that is not a link. Open cells light up as you go.</p>'+
+    '<p><b>Resize it.</b> Drag the corner handle. Tiles run from 1&times;1 up to 2&times;2.</p>'+
+    '<p><b>Fill a gap.</b> Tap an empty cell to add a tile, a pinned link, or a picture.</p>'+
+    '<p><b>Recolour a tile.</b> Use the circle button in its header.</p>'+
+    '<p><b>Ask a question.</b> The Ask tile answers from the directory instantly, and can search UT&rsquo;s site when you need more.</p>'+
+    '<p><b>Start over.</b> The reset button in the header restores the starter layout.</p></div>';
+  const sh=$('sheet'),sc=$('scrim');
+  if(sh&&sc){sh.hidden=false;sc.hidden=false;requestAnimationFrame(()=>{sh.classList.add('in');sc.classList.add('in');});}
 });
 
 /* ---------- first-run drop hint ---------- */
