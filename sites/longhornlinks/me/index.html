@@ -798,7 +798,7 @@ function applyBackdrop(id){
 }
 function renderBackdrops(){
   const host=$('bgs');if(!host)return;
-  const raw=store.get(BG_KEY)||'white',cur=BG_OLD[raw]||raw;
+  const raw=store.get(BG_KEY)||'orange',cur=BG_OLD[raw]||raw;
   host.innerHTML=BACKDROPS.map(b=>
     '<button type="button" data-bg="'+b.id+'" aria-pressed="'+(b.id===cur)+'" title="'+esc(b.label)+'" '+
     'style="'+(b.color?'background-color:'+b.color+';':'')+'background-image:'+b.img.replace(/"/g,'&quot;')+';background-size:'+b.size+'">'+
@@ -815,17 +815,17 @@ const picSVG=p=>p.src?'<img class="pic-i" src="'+p.src+'" alt="" draggable="fals
 
 /* ---------- state ---------- */
 const STARTER=[
-  {uid:'a',type:'today', ref:null,col:0,row:0,w:2,h:1,tone:'ink'},
-  {uid:'b',type:'events',ref:null,col:2,row:0,w:1,h:2,tone:'plain'},
-  {uid:'c',type:'pins',  refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & “What I Owe”','UT Essentials||UT Email (Office 365)'],col:3,row:0,w:1,h:2,tone:'accent'},
-  {uid:'k',type:'ask',   ref:null,col:0,row:1,w:2,h:1,tone:'plain'},
-  {uid:'d',type:'section',ref:'Academics & Classes',col:0,row:2,w:2,h:2,tone:'plain'},
-  {uid:'e',type:'section',ref:'Registration & Records',col:2,row:2,w:2,h:2,tone:'plain'},
-  {uid:'f',type:'section',ref:'Tuition & Financial Aid',col:0,row:4,w:2,h:2,tone:'plain'},
-  {uid:'g',type:'section',ref:'UT Essentials',col:2,row:4,w:2,h:2,tone:'plain'},
-  {uid:'h',type:'section',ref:'Housing & Dining',col:0,row:6,w:2,h:2,tone:'plain'},
-  {uid:'i',type:'section',ref:'Health & Safety',col:2,row:6,w:2,h:2,tone:'plain'},
-  {uid:'m',type:'cal',ref:null,col:0,row:8,w:2,h:2,tone:'plain'}
+  // Row 0-1: what is coming up, two reference sections, and favourites.
+  {uid:'a',type:'events', ref:null,col:0,row:0,w:1,h:2,tone:'ink'},
+  {uid:'b',type:'section',ref:'Academics & Classes',col:1,row:0,w:1,h:2,tone:'plain'},
+  {uid:'c',type:'section',ref:'Tuition & Financial Aid',col:2,row:0,w:1,h:2,tone:'plain'},
+  {uid:'d',type:'pins',   refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & \u201cWhat I Owe\u201d','UT Essentials||UT Email (Office 365)'],col:3,row:0,w:1,h:2,tone:'accent'},
+  // Row 2-3: the month, with two more sections beside it.
+  {uid:'e',type:'cal',    ref:null,col:0,row:2,w:2,h:2,tone:'plain'},
+  {uid:'f',type:'section',ref:'Registration & Records',col:2,row:2,w:1,h:2,tone:'plain'},
+  {uid:'g',type:'section',ref:'Health & Safety',col:3,row:2,w:1,h:2,tone:'plain'},
+  // Row 4: ask, under the two right-hand sections.
+  {uid:'h',type:'ask',    ref:null,col:2,row:4,w:2,h:1,tone:'plain'}
 ];
 let tiles=load(),seq=Date.now();
 if(store.get('lhl-me-cal')!=='1'){
@@ -1678,10 +1678,8 @@ let libPage='General';
 function groups(filter){
   const f=String(filter||'').trim().toLowerCase(),hit=s=>!f||String(s).toLowerCase().indexOf(f)>=0;
   const out=[];
-  const w=[{t:'cal',r:'',l:'Month calendar'},{t:'ask',r:'',l:'Ask'},{t:'today',r:'',l:'Right now'},{t:'events',r:'',l:'Upcoming events'}].filter(i=>hit(i.l));
+  const w=[{t:'cal',r:'',l:'Month calendar'},{t:'ask',r:'',l:'Ask'},{t:'events',r:'',l:'Upcoming events'}].filter(i=>hit(i.l));
   if(w.length)out.push({name:'Widgets',items:w});
-  const pc=PICS.filter(p=>hit(p.label)||hit('pictures')).map(p=>({t:'pic',r:p.id,l:p.label}));
-  if(pc.length)out.push({name:'Pictures',items:pc});
   DATA.sections.forEach(sec=>{
     if(!f&&sec.page!==libPage)return;
     const links=(sec.items||[]).filter(i=>hit(i.label)||hit(sec.title)).map(i=>({t:'link',r:sec.title+'||'+i.label,l:i.label}));
@@ -1856,7 +1854,7 @@ function hello(){
 }
 hello();
 
-applyBackdrop(store.get(BG_KEY)||'white');
+applyBackdrop(store.get(BG_KEY)||'orange');
 renderBackdrops();
 render();
 // Same live layer mstc.html uses: events from the forwarded-email sweep, added
