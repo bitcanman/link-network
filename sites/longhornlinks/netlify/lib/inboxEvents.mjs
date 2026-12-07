@@ -48,6 +48,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-29"
  },
  {
+  "id": "inbox-b7f747a5f8",
+  "program": "general",
+  "title": "Free Food at Moody",
+  "date": "2026-12-07",
+  "endDate": null,
+  "dateLabel": "Monday, December 7, 2026",
+  "time": "",
+  "where": "Moody",
+  "desc": "Join us for free food and a celebration of our two #3 teams!",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-07"
+ },
+ {
   "id": "inbox-2433ed1a69",
   "program": "general",
   "title": "How to Decide Between an Academic and Nonacademic Career",
