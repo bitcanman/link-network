@@ -827,11 +827,12 @@ const picSVG=p=>p.src?'<img class="pic-i" src="'+p.src+'" alt="" draggable="fals
 
 /* ---------- state ---------- */
 const STARTER=[
-  // Two reference sections, an open cell, and Favourites on the right.
-  // Starter favourites: the handful nearly every student opens in a week.
-  {uid:'a',type:'section',ref:'Academics & Classes',col:0,row:0,w:1,h:2,tone:'plain'},
-  {uid:'b',type:'section',ref:'Tuition & Financial Aid',col:1,row:0,w:1,h:2,tone:'plain'},
-  {uid:'c',type:'pins',refs:['Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Academics & Classes||Academic Calendar','UT Essentials||UT Print (My Print Center)','Academics & Classes||Room Reservations'],col:3,row:0,w:1,h:2,tone:'accent'}
+  // Favourites on the left, an open column, Ask across the top right with
+  // the two reference sections tucked under it.
+  {uid:'a',type:'pins',refs:['Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Academics & Classes||Academic Calendar','UT Essentials||UT Print (My Print Center)','Academics & Classes||Room Reservations'],col:0,row:0,w:1,h:2,tone:'accent'},
+  {uid:'b',type:'ask',ref:null,col:2,row:0,w:2,h:2,tone:'ink'},
+  {uid:'c',type:'section',ref:'Academics & Classes',col:2,row:2,w:1,h:2,tone:'plain'},
+  {uid:'d',type:'section',ref:'Tuition & Financial Aid',col:3,row:2,w:1,h:2,tone:'plain'}
 ];
 let tiles=load(),seq=Date.now();
 if(store.get('lhl-me-cal')!=='1'){
