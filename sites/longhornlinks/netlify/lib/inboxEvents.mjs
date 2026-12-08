@@ -123,6 +123,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-25"
  },
  {
+  "id": "inbox-b299c57074",
+  "program": "general",
+  "title": "Austin Startup Connections",
+  "date": "2026-12-09",
+  "endDate": null,
+  "dateLabel": "Wednesday, December 9, 2026",
+  "time": "6:00pm - 9:00pm",
+  "where": "",
+  "desc": "Meet people across Austin’s technology and startup community through structured, one-on-one conversations based on shared interests. Students exploring startup careers are welcome, you don’t need to be a founder to participate.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-08"
+ },
+ {
   "id": "inbox-177a8874b3",
   "program": "mstc",
   "title": "Fall 2026 Texas Venture Labs Investment Competition",
