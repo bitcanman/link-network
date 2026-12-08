@@ -820,13 +820,13 @@ const picSVG=p=>p.src?'<img class="pic-i" src="'+p.src+'" alt="" draggable="fals
 
 /* ---------- state ---------- */
 const STARTER=[
-  // Deliberately sparse: four tiles that are useful without having been
-  // chosen, and visible gaps beside them. The reference sections are left for
-  // the student to add, which is what the drawer opening on arrival is for.
-  {uid:'a',type:'events',ref:null,col:0,row:0,w:1,h:2,tone:'ink'},
-  {uid:'b',type:'pins',  refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & \u201cWhat I Owe\u201d','UT Essentials||UT Email (Office 365)'],col:1,row:0,w:1,h:2,tone:'accent'},
-  {uid:'c',type:'cal',   ref:null,col:0,row:2,w:2,h:2,tone:'plain'},
-  {uid:'d',type:'ask',   ref:null,col:2,row:0,w:2,h:1,tone:'plain'}
+  // Three reference sections and a visible gap. Nothing here is personal, so
+  // a new student sees useful links immediately and an obvious place to add
+  // their own. Favourites are not placed by default: pullShared() creates
+  // that tile only if the student already has stars from the general page.
+  {uid:'a',type:'section',ref:'Academics & Classes',col:0,row:0,w:1,h:2,tone:'plain'},
+  {uid:'b',type:'section',ref:'Tuition & Financial Aid',col:1,row:0,w:1,h:2,tone:'plain'},
+  {uid:'c',type:'section',ref:'UT Essentials',col:3,row:0,w:1,h:2,tone:'accent'}
 ];
 let tiles=load(),seq=Date.now();
 if(store.get('lhl-me-cal')!=='1'){
