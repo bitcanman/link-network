@@ -178,6 +178,13 @@ button.t-open:hover .cv{transform:translateX(3px);color:var(--accent)}
 .r em{font-style:normal;color:var(--ink-3);font-size:11.5px;flex:none;transition:transform .14s,color .14s}
 .r:hover em{transform:translate(1px,-1px);color:var(--accent)}
 .r.pin{gap:4px;padding-right:4px}
+.r.pin.lift{opacity:.3}
+.r.pin.before{box-shadow:inset 0 2px 0 var(--accent)}
+.r.pin.after{box-shadow:inset 0 -2px 0 var(--accent)}
+.rowghost{position:fixed;left:0;top:0;z-index:95;pointer-events:none;border-radius:var(--r-sm);
+  background:var(--card);box-shadow:0 10px 24px rgba(26,23,21,.22);opacity:.96;will-change:transform}
+body.rowdrag{cursor:grabbing}
+body.rowdrag .t{cursor:default}
 .pin-a{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
 .r.pin:hover .pin-a span{text-decoration:underline;text-underline-offset:2px}
 .unpin{flex:none;width:23px;height:23px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;opacity:0;transition:opacity .14s,background .14s,color .14s}
@@ -848,6 +855,7 @@ function ok(t){
   return false;
 }
 function normalize(t){
+  if(t.order&&!Array.isArray(t.order))delete t.order;
   t.w=clamp(t.w|0||1,minSpan(t),maxSpan(t));
   t.h=clamp(t.h|0||1,minSpan(t),maxSpan(t));
   t.col=clamp(t.col|0,0,10);
@@ -973,9 +981,23 @@ function meta(t){
   return{h:t.ref,s:k+(k===1?' link':' links')+(hid?' · '+hid+' removed':'')};
 }
 const hiddenOf=t=>Array.isArray(t.hidden)?t.hidden:[];
-const linksOf=t=>(BY_TITLE[t.ref].items||[]).filter(i=>hiddenOf(t).indexOf(i.label)<0);
+const orderOf=t=>Array.isArray(t.order)?t.order:[];
+/* A tile shows only the links that fit, so which ones come first matters.
+   t.order lists labels the student has arranged; anything not in it keeps
+   its catalog position behind them, which means a link added to the
+   catalog later still turns up rather than being stranded. */
+function linksOf(t){
+  const items=(BY_TITLE[t.ref].items||[]).filter(i=>hiddenOf(t).indexOf(i.label)<0);
+  const ord=orderOf(t);
+  if(!ord.length)return items;
+  const left={};items.forEach(i=>{left[i.label]=i;});
+  const out=[];
+  ord.forEach(l=>{if(left[l]){out.push(left[l]);delete left[l];}});
+  items.forEach(i=>{if(left[i.label])out.push(i);});
+  return out;
+}
 function secRowHTML(i){
-  return '<div class="r pin"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
+  return '<div class="r pin" data-row="'+esc(i.label)+'"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
     '<span>'+esc(i.label)+'</span><em>&#8599;</em></a>'+
     '<button class="unpin" data-a="hide" data-label="'+esc(i.label)+'" aria-label="Remove '+esc(i.label)+' from this tile" title="Remove from this tile">&times;</button></div>';
 }
@@ -985,7 +1007,7 @@ function rowHTML(label,url){
 function pinRowHTML(ref){
   const l=linkByRef(ref);
   if(!l)return '';
-  return '<div class="r pin"><a class="pin-a" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+
+  return '<div class="r pin" data-row="'+esc(ref)+'"><a class="pin-a" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+
     '<span>'+esc(l.label)+'</span><em>&#8599;</em></a>'+
     '<button class="unpin" data-a="unpin" data-ref="'+esc(ref)+'" aria-label="Unpin '+esc(l.label)+'" title="Unpin">&times;</button></div>';
 }
@@ -1556,10 +1578,85 @@ function arm(ev,spec){
   window.addEventListener('pointercancel',cancel);
 }
 
+/* ---------- reordering links inside a tile ----------
+   Rows are links, so a press only becomes a drag after a few pixels; a plain
+   click still opens the link. Tile dragging already ignores anchors, so the
+   two never contend for the same gesture. */
+let rowDrag=null;
+function rowsOf(bodyEl){return [].slice.call(bodyEl.querySelectorAll('.r.pin[data-row]'));}
+function clearRowMarks(){
+  document.querySelectorAll('.r.pin.before,.r.pin.after').forEach(el=>el.classList.remove('before','after'));
+}
+function armRowDrag(ev,row){
+  const body=row.closest('.t-body'),card=row.closest('.t');
+  if(!body||!card)return;
+  const tile=tiles.filter(t=>t.uid===card.dataset.uid)[0];
+  if(!tile||(tile.type!=='section'&&tile.type!=='pins'))return;
+  const sx=ev.clientX,sy=ev.clientY;
+  let live=false,ghost=null,target=null,where='before';
+  function start(){
+    const r=row.getBoundingClientRect();
+    ghost=row.cloneNode(true);
+    ghost.classList.add('rowghost');
+    ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';
+    document.body.appendChild(ghost);
+    document.body.classList.add('rowdrag');
+    row.classList.add('lift');
+    rowDrag={dx:sx-r.left,dy:sy-r.top};
+  }
+  function move(e){
+    if(!live){
+      if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<6)return;
+      live=true;start();
+    }
+    e.preventDefault();
+    ghost.style.transform='translate3d('+Math.round(e.clientX-rowDrag.dx)+'px,'+Math.round(e.clientY-rowDrag.dy)+'px,0)';
+    clearRowMarks();
+    target=null;
+    rowsOf(body).forEach(el=>{
+      if(el===row)return;
+      const b=el.getBoundingClientRect();
+      if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom){
+        target=el;where=(e.clientY<b.top+b.height/2)?'before':'after';
+        el.classList.add(where);
+      }
+    });
+  }
+  function done(commit){
+    window.removeEventListener('pointermove',move);
+    window.removeEventListener('pointerup',up);
+    window.removeEventListener('pointercancel',cancel);
+    if(!live)return;
+    if(ghost)ghost.remove();
+    row.classList.remove('lift');
+    document.body.classList.remove('rowdrag');
+    clearRowMarks();
+    rowDrag=null;
+    if(!commit||!target)return;
+    const keys=rowsOf(body).map(el=>el.dataset.row);
+    const from=keys.indexOf(row.dataset.row);
+    let to=keys.indexOf(target.dataset.row);
+    if(from<0||to<0)return;
+    keys.splice(from,1);
+    to=keys.indexOf(target.dataset.row)+(where==='after'?1:0);
+    keys.splice(to,0,row.dataset.row);
+    if(tile.type==='pins')tile.refs=keys;
+    else tile.order=keys.concat(orderOf(tile).filter(l=>keys.indexOf(l)<0));
+    render();
+  }
+  function up(){done(true);}
+  function cancel(){done(false);}
+  window.addEventListener('pointermove',move,{passive:false});
+  window.addEventListener('pointerup',up);
+  window.addEventListener('pointercancel',cancel);
+}
+
 const bento=$('bento');
 if(bento){
   bento.addEventListener('pointerdown',ev=>{
     if(ev.button!==0&&ev.pointerType==='mouse')return;
+    const row=ev.target.closest('.r.pin[data-row]');
+    if(row&&!ev.target.closest('button')){armRowDrag(ev,row);return;}
     const card=ev.target.closest('.t');if(!card)return;
     const t=tiles.filter(x=>x.uid===card.dataset.uid)[0];if(!t)return;
     if(ev.target.closest('[data-size]')){
