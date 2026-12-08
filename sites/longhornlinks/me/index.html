@@ -1947,5 +1947,10 @@ fetch('/api/mstc-events').then(r=>r.ok?r.json():[]).then(list=>{
     </div>
   </div>
 </div>
+<!-- First-visit intro for this board. Lazily pulls its own animation
+     only when the pop-up opens, so normal loads are unaffected. It takes
+     over the ? button in the capture phase, which is why the sheet
+     handler below it no longer fires for that button. -->
+<script src="/me-first-visit/first-visit.js" defer></script>
 </body>
 </html>
