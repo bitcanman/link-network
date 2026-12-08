@@ -18,51 +18,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-02"
  },
  {
-  "id": "inbox-29104c4b30",
-  "program": "mstc",
-  "title": "Austin Startup Meetup",
-  "date": "2026-12-07",
-  "endDate": null,
-  "dateLabel": "Monday, December 7, 2026",
-  "time": "6:00 PM – 9:00 PM",
-  "where": "STATION Austin, Voltron Room, 701 Brazos St., Austin, TX",
-  "desc": "Connect with a community of entrepreneurs and professionals at the monthly Austin Startup Meetup.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-11-25"
- },
- {
-  "id": "inbox-a3f4b9c78f",
-  "program": "general",
-  "title": "Deadline to Request Student Ticket for CFP Games",
-  "date": "2026-12-07",
-  "endDate": null,
-  "dateLabel": "Monday, December 7, 2026",
-  "time": "4:00 PM",
-  "where": "",
-  "desc": "Students can request one ticket for potential College Football Playoff games that the Longhorns may qualify for. This includes Quarterfinals, Semifinals, and National Championship games.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-11-29"
- },
- {
-  "id": "inbox-b7f747a5f8",
-  "program": "general",
-  "title": "Free Food at Moody",
-  "date": "2026-12-07",
-  "endDate": null,
-  "dateLabel": "Monday, December 7, 2026",
-  "time": "",
-  "where": "Moody",
-  "desc": "Join us for free food and a celebration of our two #3 teams!",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-12-07"
- },
- {
   "id": "inbox-2433ed1a69",
   "program": "general",
   "title": "How to Decide Between an Academic and Nonacademic Career",
@@ -76,21 +31,6 @@ export const inboxEvents = [
   "kind": "Event",
   "sourceUrl": "",
   "verifiedAt": "2026-11-30"
- },
- {
-  "id": "inbox-c1bb07433b",
-  "program": "general",
-  "title": "Snow Much Fun! Movie Night",
-  "date": "2026-12-07",
-  "endDate": null,
-  "dateLabel": "Monday, December 7, 2026",
-  "time": "5:30 PM",
-  "where": "Main Mall",
-  "desc": "Celebrate the last day of class with a holiday movie night featuring free snacks, live performances, and Home Alone on the Tower.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-12-01"
  },
  {
   "id": "inbox-2142dce28a",
