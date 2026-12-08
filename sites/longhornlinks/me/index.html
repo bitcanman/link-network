@@ -831,7 +831,7 @@ const STARTER=[
   // Starter favourites: the handful nearly every student opens in a week.
   {uid:'a',type:'section',ref:'Academics & Classes',col:0,row:0,w:1,h:2,tone:'plain'},
   {uid:'b',type:'section',ref:'Tuition & Financial Aid',col:1,row:0,w:1,h:2,tone:'plain'},
-  {uid:'c',type:'pins',refs:['Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','UT Essentials||UT Print (My Print Center)','Academics & Classes||Room Reservations'],col:3,row:0,w:1,h:2,tone:'accent'}
+  {uid:'c',type:'pins',refs:['Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Academics & Classes||Academic Calendar','UT Essentials||UT Print (My Print Center)','Academics & Classes||Room Reservations'],col:3,row:0,w:1,h:2,tone:'accent'}
 ];
 let tiles=load(),seq=Date.now();
 if(store.get('lhl-me-cal')!=='1'){
@@ -1604,23 +1604,44 @@ function armRowDrag(ev,row){
     row.classList.add('lift');
     rowDrag={dx:sx-r.left,dy:sy-r.top};
   }
+  /* Row geometry is measured once. Nothing in the tile reflows during a row
+     drag - the source row only changes opacity - so the rects stay valid,
+     and re-measuring every row on every pointermove was forcing a layout per
+     frame. Only the body's own scroll can shift them, so that is tracked. */
+  let rects=[],scroll0=0,queued=false,px=0,py=0;
+  function measure(){
+    scroll0=body.scrollTop;
+    rects=rowsOf(body).filter(el=>el!==row).map(el=>{
+      const b=el.getBoundingClientRect();
+      return {el:el,left:b.left,right:b.right,top:b.top,bottom:b.bottom,mid:b.top+b.height/2};
+    });
+  }
+  function paint(){
+    queued=false;
+    if(!live)return;
+    ghost.style.transform='translate3d('+Math.round(px-rowDrag.dx)+'px,'+Math.round(py-rowDrag.dy)+'px,0)';
+    const shift=scroll0-body.scrollTop;
+    let next=null,side='before';
+    for(let i=0;i<rects.length;i++){
+      const r=rects[i],top=r.top+shift,bot=r.bottom+shift;
+      if(px>=r.left&&px<=r.right&&py>=top&&py<=bot){
+        next=r.el;side=py<r.mid+shift?'before':'after';break;
+      }
+    }
+    if(next!==target||side!==where){
+      clearRowMarks();
+      target=next;where=side;
+      if(target)target.classList.add(where);
+    }
+  }
   function move(e){
     if(!live){
       if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<6)return;
-      live=true;start();
+      live=true;start();measure();
     }
     e.preventDefault();
-    ghost.style.transform='translate3d('+Math.round(e.clientX-rowDrag.dx)+'px,'+Math.round(e.clientY-rowDrag.dy)+'px,0)';
-    clearRowMarks();
-    target=null;
-    rowsOf(body).forEach(el=>{
-      if(el===row)return;
-      const b=el.getBoundingClientRect();
-      if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom){
-        target=el;where=(e.clientY<b.top+b.height/2)?'before':'after';
-        el.classList.add(where);
-      }
-    });
+    px=e.clientX;py=e.clientY;
+    if(!queued){queued=true;requestAnimationFrame(paint);}
   }
   function done(commit){
     window.removeEventListener('pointermove',move);
