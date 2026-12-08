@@ -97,6 +97,9 @@ button,input{font:inherit;color:inherit}
 .mast h1 em{font-style:normal;color:var(--ink-3)}
 .mast-meta{display:flex;gap:26px;flex-wrap:wrap;padding-bottom:5px}
 .mast-meta div span{display:block;color:var(--ink-3);margin-bottom:5px}
+.name-in{width:7.5ch;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:640;letter-spacing:-.015em;padding:0 0 2px;outline:none;transition:border-color .16s}
+.name-in:focus{border-bottom-color:var(--accent)}
+.name-in::placeholder{color:var(--ink-3);font-weight:500}
 .mast-meta div b{font-size:16px;font-weight:640;letter-spacing:-.015em}
 
 /* ---------- hint ---------- */
@@ -668,6 +671,7 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
         <h1 id="hello">Me<br><em>your Longhorn Links</em></h1>
     <div class="mast-meta">
       
+      <div><span class="mono">Name</span><input class="name-in" id="nameIn" type="text" maxlength="24" placeholder="Add yours" aria-label="Your first name" autocomplete="off"></div>
       <div><span class="mono">Today</span><b id="mToday">&mdash;</b></div>
     </div>
   </div>
@@ -735,7 +739,7 @@ const DATA = {"sections": [{"title": "Academics & Classes", "subtitle": "", "pag
      type 'events'  ref = null              -> what is coming up
      type 'today'   ref = null              -> what is on right now
    ========================================================================== */
-const KEY='lhl-me-grid-v2', THEME_KEY='lhl-me-theme', BG_KEY='lhl-me-bg',
+const KEY='lhl-me-grid-v2', NAME_KEY='lhl-me-name', THEME_KEY='lhl-me-theme', BG_KEY='lhl-me-bg',
       DZ_KEY='lhl-me-dz';
 const PAGES=['General','MBA','MechE','MSTC'];
 const M={JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
@@ -863,7 +867,53 @@ function load(){
     return clean.length?clean:STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));
   }catch(e){return STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));}
 }
-function save(){try{store.set(KEY,JSON.stringify(tiles));}catch(e){}}
+/* ---------- favourites shared with the general page ----------
+   index.html keys a link "cat|name" and this page "Section||Label", but both
+   point at the same URL, so a list of URLs is the common ground. */
+const SHARED_FAV='lhl-favs-v1';
+const REF_BY_URL={};INDEX.forEach(i=>{if(!REF_BY_URL[i.url])REF_BY_URL[i.url]=i.ref;});
+function sharedRead(){
+  try{const raw=localStorage.getItem(SHARED_FAV);if(!raw)return null;
+    const a=JSON.parse(raw);return Array.isArray(a)?a.filter(x=>typeof x==='string'):null;}catch(e){return null;}
+}
+function sharedWrite(urls){
+  try{localStorage.setItem(SHARED_FAV,JSON.stringify([...new Set(urls.filter(Boolean))]));}catch(e){}
+}
+function pushShared(){
+  const p=pinsTile();
+  if(!p)return;
+  sharedWrite(p.refs.map(r=>{const l=linkByRef(r);return l&&l.url;}));
+}
+/* The shared list wins on load, so a star removed on the general page is gone
+   from the board too. The exception is first contact: until this board has
+   contributed its own pins once, the lists are merged rather than replaced. */
+const FAV_SEEDED='lhl-favs-seeded-me';
+function pullShared(){
+  const shared=sharedRead();
+  const p=pinsTile();
+  const mine=p?p.refs.map(r=>{const l=linkByRef(r);return l&&l.url;}).filter(Boolean):[];
+  const seeded=store.get(FAV_SEEDED)==='1';
+  let urls;
+  if(shared===null||!seeded){
+    urls=(shared||[]).slice();
+    mine.forEach(u=>{if(urls.indexOf(u)<0)urls.push(u);});
+    sharedWrite(urls);
+    store.set(FAV_SEEDED,'1');
+  }else{
+    urls=shared;
+  }
+  const refs=[];
+  urls.forEach(u=>{const r=REF_BY_URL[u];if(r&&refs.indexOf(r)<0)refs.push(r);});
+  if(!p){
+    if(!refs.length)return;
+    const at=freeCell(1,1);
+    tiles.push({uid:uid(),type:'pins',refs:refs,col:at.col,row:at.row,w:1,h:2,tone:'accent'});
+    return;
+  }
+  p.refs=refs;
+  if(!p.refs.length)tiles=tiles.filter(t=>t!==p);
+}
+function save(){try{store.set(KEY,JSON.stringify(tiles));pushShared();}catch(e){}}
 
 /* ---------- occupancy ----------
    Placement is kept where the student put it; a tile only moves when
@@ -1842,15 +1892,21 @@ $('hintHow')&&$('hintHow').addEventListener('click',()=>{
 function hello(){
   const h=today.getHours(),el=$('hello');
   if(!el)return;
-  el.innerHTML=esc(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+'<br><em>'+esc(today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</em>';
+  const nm=(store.get(NAME_KEY)||'').trim();
+  el.innerHTML=esc((h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?', '+nm:''))+'<br><em>'+esc(today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</em>';
 }
 hello();
+if($('nameIn')){
+  $('nameIn').value=store.get(NAME_KEY)||'';
+  $('nameIn').addEventListener('input',e=>{store.set(NAME_KEY,e.target.value.slice(0,24));hello();});
+}
 
 /* First visit only: the drawer opens itself so the board is obviously
    something you add to. Once someone has a saved board they have already
    found it, and having it reopen every time would just be in the way. */
 if(!store.get(KEY))setTimeout(openLib,620);
 
+pullShared();
 applyBackdrop(store.get(BG_KEY)||'orange');
 renderBackdrops();
 render();

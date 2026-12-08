@@ -635,7 +635,69 @@
   QUICKLINKS.concat(LINKS).forEach(function(l){ const k = favId(l); if(!REAL_BY_FAVID[k]) REAL_BY_FAVID[k] = l; });
 
   function readJSON(key){ try{ const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }catch(e){ return null; } }
-  function persistFav(){ try{ localStorage.setItem(FAV_KEY, JSON.stringify(favState)); return true; }catch(e){ return false; } }
+  /* ---------- favourites shared with /me ----------
+     The two pages key links differently, so a URL list is the common ground.
+     Only catalog links sync; a student's own "My Links" entries have no URL
+     in the catalog and stay local to this page. */
+  const SHARED_FAV = "lhl-favs-v1";
+  function sharedRead(){
+    try{
+      const raw = localStorage.getItem(SHARED_FAV);
+      if(!raw) return null;
+      const a = JSON.parse(raw);
+      return Array.isArray(a) ? a.filter(function(x){ return typeof x === "string"; }) : null;
+    }catch(e){ return null; }
+  }
+  function sharedWrite(urls){
+    try{
+      const seen = {}, out = [];
+      urls.forEach(function(u){ if(u && !seen[u]){ seen[u] = 1; out.push(u); } });
+      localStorage.setItem(SHARED_FAV, JSON.stringify(out));
+    }catch(e){}
+  }
+  const URL_BY_FAVID = {}, FAVID_BY_URL = {};
+  Object.keys(REAL_BY_FAVID).forEach(function(id){
+    const u = REAL_BY_FAVID[id] && REAL_BY_FAVID[id].url;
+    if(!u) return;
+    URL_BY_FAVID[id] = u;
+    if(!FAVID_BY_URL[u]) FAVID_BY_URL[u] = id;
+  });
+  const isCustomFav = function(id){ return String(id).indexOf("custom-") === 0; };
+  function pushShared(){
+    sharedWrite(favState.saved.filter(function(id){ return !isCustomFav(id); })
+                              .map(function(id){ return URL_BY_FAVID[id]; }));
+  }
+  /* The shared list wins for catalog links, so a removal made on /me shows up
+     here. The exception is first contact: until this page has contributed its
+     own favourites once, the two lists are merged rather than one replacing
+     the other, so neither page's existing stars are lost. */
+  const FAV_SEEDED = "lhl-favs-seeded-general";
+  function pullShared(){
+    const shared = sharedRead();
+    const customs = favState.saved.filter(isCustomFav);
+    const mine = favState.saved.filter(function(id){ return !isCustomFav(id); })
+                               .map(function(id){ return URL_BY_FAVID[id]; })
+                               .filter(Boolean);
+    let seeded = false;
+    try{ seeded = localStorage.getItem(FAV_SEEDED) === "1"; }catch(e){}
+    let urls;
+    if(shared === null || !seeded){
+      urls = (shared || []).slice();
+      mine.forEach(function(u){ if(urls.indexOf(u) < 0) urls.push(u); });
+      sharedWrite(urls);
+      try{ localStorage.setItem(FAV_SEEDED, "1"); }catch(e){}
+    }else{
+      urls = shared;
+    }
+    const mapped = [];
+    urls.forEach(function(u){
+      const id = FAVID_BY_URL[u];
+      if(id && mapped.indexOf(id) < 0) mapped.push(id);
+    });
+    favState.saved = mapped.concat(customs);
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(favState)); }catch(e){}
+  }
+  function persistFav(){ try{ localStorage.setItem(FAV_KEY, JSON.stringify(favState)); pushShared(); return true; }catch(e){ return false; } }
 
   /* First visit: start from the curated QUICKLINKS defaults. A returning student who
      had customized the old Quick Links box keeps their personal links and any defaults
@@ -783,6 +845,7 @@
   }, true);
 
   initFav();
+  pullShared();
   renderFavorites();
 
   const sectionsEl = document.getElementById("sections");
