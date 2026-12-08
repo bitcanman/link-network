@@ -676,7 +676,8 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
     <div class="bento" id="bento"></div>
     <div class="cells" id="cells" aria-hidden="true"></div>
     <div class="drop" id="drop" aria-hidden="true"></div>
-    <div class="slot" id="slot" aria-hidden="true">+ Picture</div>
+    <div class="slot" id="slot" aria-hidden="true">+ Tile</div>
+    <input type="file" id="picFile" accept="image/*" hidden>
   </div>
   <div class="dz" id="dz" aria-hidden="true"><span class="dz-t" id="dzText"></span></div>
 </main>
@@ -1627,19 +1628,8 @@ if(bento){
   bento.addEventListener('pointerleave',hideSlot);
   bento.addEventListener('click',ev=>{
     if(ev.target!==bento)return;
-    const c=openCellAt(ev);if(c){hideSlot();openPics(c);}
+    const c=openCellAt(ev);if(c){hideSlot();picCell=c;openLib();}
   });
-}
-function openPics(cell){
-  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
-  picCell=cell;sheetUid=null;
-  if($('sheetKind'))$('sheetKind').textContent='Pictures';
-  $('sheetTitle').textContent='Add a picture';
-  $('sheetSub').textContent='Pick one for this space, or use a photo of your own. Drag its corner to make it bigger.';
-  $('sheetBody').innerHTML='<div class="pics">'+PICS.map(p=>'<button type="button" data-pic="'+p.id+'" aria-label="'+esc(p.label)+'">'+picSVG(p)+'<i>'+esc(p.label)+'</i></button>').join('')+
-    '<button type="button" class="own" data-own>+ Your own photo</button></div><input type="file" id="picFile" accept="image/*" hidden>';
-  s.hidden=false;sc.hidden=false;
-  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
 }
 function addPic(o){
   const at=(picCell&&freeAt(picCell.col,picCell.row))?picCell:freeCell(1,1);
@@ -1648,12 +1638,7 @@ function addPic(o){
   tiles.push(t);picCell=null;
   render();renderLib();closeSheet();toast('Picture added');
 }
-$('sheetBody')&&$('sheetBody').addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-pic]');
-  if(b){addPic({ref:b.dataset.pic});return;}
-  if(ev.target.closest('[data-own]')&&$('picFile'))$('picFile').click();
-});
-$('sheetBody')&&$('sheetBody').addEventListener('change',ev=>{
+document.addEventListener('change',ev=>{
   if(ev.target.id!=='picFile')return;
   const f=ev.target.files&&ev.target.files[0];if(!f)return;
   const url=URL.createObjectURL(f),im=new Image();
@@ -1681,6 +1666,11 @@ function groups(filter){
     const links=(sec.items||[]).filter(i=>hit(i.label)||hit(sec.title)).map(i=>({t:'link',r:sec.title+'||'+i.label,l:i.label}));
     if(hit(sec.title)||links.length)out.push({name:sec.title,section:sec.title,items:links});
   });
+  // Pictures go last: they are the least-reached-for thing in here, so they
+  // should not sit between the student and the links.
+  const pc=PICS.filter(p=>hit(p.label)||hit('pictures')).map(p=>({t:'pic',r:p.id,l:p.label}));
+  if(hit('your own photo')||hit('upload'))pc.push({t:'own',r:'',l:'Your own photo'});
+  if(pc.length)out.push({name:'Pictures',items:pc});
   return out;
 }
 function renderLib(){
@@ -1726,10 +1716,16 @@ $('libPages')&&$('libPages').addEventListener('click',ev=>{
   libPage=b.dataset.page;if($('libq'))$('libq').value='';renderLib();
 });
 $('libBody')&&$('libBody').addEventListener('click',ev=>{
+  // If the drawer was opened by clicking an open cell, the new tile goes
+  // there rather than wherever the next gap happens to be.
+  const aim=()=>{const c=picCell&&freeAt(picCell.col,picCell.row)?picCell:null;picCell=null;return c;};
   const sec=ev.target.closest('.addsec');
-  if(sec){ev.preventDefault();ev.stopPropagation();add('section',sec.dataset.sec);return;}
+  if(sec){ev.preventDefault();ev.stopPropagation();add('section',sec.dataset.sec,aim());return;}
   const li=ev.target.closest('.li');
-  if(li&&ev.target.closest('button'))add(li.dataset.t,li.dataset.r);
+  if(li&&ev.target.closest('button')){
+    if(li.dataset.t==='own'){picCell=picCell&&freeAt(picCell.col,picCell.row)?picCell:null;$('picFile')&&$('picFile').click();return;}
+    add(li.dataset.t,li.dataset.r,aim());
+  }
 });
 $('libBody')&&$('libBody').addEventListener('pointerdown',ev=>{
   if(ev.button!==0&&ev.pointerType==='mouse')return;
