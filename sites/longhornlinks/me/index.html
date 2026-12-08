@@ -1854,6 +1854,11 @@ function hello(){
 }
 hello();
 
+/* First visit only: the drawer opens itself so the board is obviously
+   something you add to. Once someone has a saved board they have already
+   found it, and having it reopen every time would just be in the way. */
+if(!store.get(KEY))setTimeout(openLib,620);
+
 applyBackdrop(store.get(BG_KEY)||'orange');
 renderBackdrops();
 render();
