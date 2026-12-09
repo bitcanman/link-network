@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <!-- Google tag (gtag.js) -->
@@ -20,6 +20,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex">
+<meta name="claude:search" content="A personal dashboard of program resources and events for MS in Technology Commercialization students. You drag sections from an All sections catalog onto your own board, resize tiles from any edge, star favorite links and search everything at once. Burnt orange tiles with tall condensed caps on a bento grid, like a phone's widget home screen. Also a start page, link hub or student portal shortcut board.">
+<!-- Card titles: League Gothic (SIL Open Font License), served by Fontsource on jsDelivr -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/league-gothic@5.3.1/index.css">
+<!-- Body text: Libre Franklin (SIL Open Font License), variable weights, served by Fontsource on jsDelivr -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@5.3.1/index.css">
 <style>
 /* ===========================================================================
    Four columns wide, as many rows as you build. Every tile is 1x1 up to 3x3
@@ -30,20 +36,19 @@
   --bg:#F5F5F7; --card:#FFFFFF; --card-2:#F2F2F7;
   --ink:#1D1D1F; --ink-2:#424245; --ink-3:#86868B;
   --line:#E5E5EA; --line-2:#C7C7CC;
-  --accent:#007AFF; --accent-ink:#FFFFFF; --accent-soft:#E5F1FF;
-  --red:#FF3B30; --green:#34C759; --brand:#A24D12; --fill:rgba(118,118,128,.12); --bar:rgba(255,255,255,.72); --grid:rgba(0,0,0,.035);
+  --accent:#BF5700; --accent-ink:#FFFFFF; --accent-soft:#FBEBDD;  /* burnt orange: every control, link and highlight */
+  --red:#FF3B30; --green:#34C759; --brand:#BF5700; --fill:rgba(118,118,128,.12); --bar:rgba(255,255,255,.72); --grid:rgba(0,0,0,.035);
   --r:20px; --r-sm:9px; --row:128px; --gap:14px;
   --sh:0 0 0 .5px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05);
   --sh-2:0 0 0 .5px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.05), 0 14px 36px rgba(0,0,0,.10);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Libre Franklin Variable","Libre Franklin",-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
 }
 :root[data-theme="dark"]{
-  --brand:#E08A4A;
   --bg:#000000; --card:#1C1C1E; --card-2:#2C2C2E;
   --ink:#F5F5F7; --ink-2:#C7C7CC; --ink-3:#8E8E93;
   --line:#2C2C2E; --line-2:#48484A;
-  --accent:#0A84FF; --accent-ink:#FFFFFF; --accent-soft:#0B2A4A;
+  --accent:#E0701F; --accent-ink:#FFFFFF; --accent-soft:#3A2312;  /* burnt orange, lifted for dark backgrounds */
   --red:#FF453A; --green:#30D158; --fill:rgba(118,118,128,.24); --bar:rgba(22,22,24,.72); --grid:rgba(255,255,255,.04);
   --sh:0 0 0 .5px rgba(255,255,255,.08); --sh-2:0 0 0 .5px rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.6);
 }
@@ -51,13 +56,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background-color:var(--bg);background-repeat:repeat;background-attachment:fixed;
   font-family:var(--sans);-webkit-font-smoothing:antialiased}
-/* Selection is killed on the tiles themselves, not just once a drag has
-   been recognised - the 5px threshold meant the first pixels of every
-   drag still painted a selection. -webkit- is required for Safari. */
-.t,.t *{-webkit-user-select:none;user-select:none}
-.t input,.t textarea{-webkit-user-select:text;user-select:text}
-body.busy,body.busy *{-webkit-user-select:none!important;user-select:none!important}
-body.busy{cursor:grabbing}
+body.busy{user-select:none}
 body.busy.dragging{cursor:grabbing}
 body.busy.sizing{cursor:nwse-resize}
 a{color:inherit}
@@ -97,9 +96,6 @@ button,input{font:inherit;color:inherit}
 .mast h1 em{font-style:normal;color:var(--ink-3)}
 .mast-meta{display:flex;gap:26px;flex-wrap:wrap;padding-bottom:5px}
 .mast-meta div span{display:block;color:var(--ink-3);margin-bottom:5px}
-.name-in{width:7.5ch;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:640;letter-spacing:-.015em;padding:0 0 2px;outline:none;transition:border-color .16s}
-.name-in:focus{border-bottom-color:var(--accent)}
-.name-in::placeholder{color:var(--ink-3);font-weight:500}
 .mast-meta div b{font-size:16px;font-weight:640;letter-spacing:-.015em}
 
 /* ---------- hint ---------- */
@@ -178,13 +174,6 @@ button.t-open:hover .cv{transform:translateX(3px);color:var(--accent)}
 .r em{font-style:normal;color:var(--ink-3);font-size:11.5px;flex:none;transition:transform .14s,color .14s}
 .r:hover em{transform:translate(1px,-1px);color:var(--accent)}
 .r.pin{gap:4px;padding-right:4px}
-.r.pin.lift{opacity:.3}
-.r.pin.before{box-shadow:inset 0 2px 0 var(--accent)}
-.r.pin.after{box-shadow:inset 0 -2px 0 var(--accent)}
-.rowghost{position:fixed;left:0;top:0;z-index:95;pointer-events:none;border-radius:var(--r-sm);
-  background:var(--card);box-shadow:0 10px 24px rgba(26,23,21,.22);opacity:.96;will-change:transform}
-body.rowdrag{cursor:grabbing}
-body.rowdrag .t{cursor:default}
 .pin-a{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
 .r.pin:hover .pin-a span{text-decoration:underline;text-underline-offset:2px}
 .unpin{flex:none;width:23px;height:23px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;opacity:0;transition:opacity .14s,background .14s,color .14s}
@@ -245,7 +234,6 @@ body.dragging .dz-t i{opacity:.8!important;transform:none!important;animation:no
 .li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .li button{flex:none;width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:18px;line-height:1;transition:background .14s,border-color .14s,color .14s}
 .li button:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.li.on{opacity:.42}.li.on button{pointer-events:none}
 .dw-none{padding:28px 4px;color:var(--ink-3);font-size:14px;text-align:center}
 
 .sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-48%);width:min(640px,calc(100vw - 32px));max-height:min(78vh,720px);z-index:50;background:var(--bg);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;opacity:0;transition:opacity .2s,transform .2s;box-shadow:0 28px 64px rgba(26,23,21,.26)}
@@ -335,7 +323,7 @@ button.t-open .cv{font-size:13px}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px;border-radius:8px}
 .bar{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line-2)}
 .bar-in{height:52px;gap:10px}
-.mark i{width:28px;height:28px;border-radius:7.5px;background:linear-gradient(180deg,#C97B3F,var(--brand));color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 .5px 1.5px rgba(0,0,0,.2)}
+.mark i{width:28px;height:28px;border-radius:7.5px;background:linear-gradient(180deg,#D96F1E,var(--brand));color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 .5px 1.5px rgba(0,0,0,.2)}
 .mark b{font-size:14px;font-weight:600;letter-spacing:-.01em}
 .mark em{font-size:10.5px;letter-spacing:.04em;margin-top:2px}
 .find input{height:32px;border:0;border-radius:9px;background:var(--fill);font-size:13.5px;padding:0 30px}
@@ -411,7 +399,7 @@ body.dragging .dz{border-color:transparent;background:transparent}
 .dz-t{font-size:17px;font-weight:500;letter-spacing:-.01em}
 /* drawer, sheet, popovers */
 .scrim{background:rgba(0,0,0,.28);backdrop-filter:none}
-.dw{border-left:.5px solid var(--line-2);box-shadow:-20px 0 60px rgba(0,0,0,.12)}
+.dw{border-left:.5px solid var(--line-2);box-shadow:-20px 0 60px rgba(0,0,0,.12);background:var(--card)}  /* the Add tiles menu is white */
 .dw-h,.sheet-h{border-bottom:.5px solid var(--line-2)}
 .dw-s{border-bottom:0;padding-bottom:4px}
 .dw-h h2,.sheet-h h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
@@ -462,7 +450,7 @@ footer{border-top:.5px solid var(--line-2)}
 /* backgrounds: what sits directly on the canvas follows the background, not the theme */
 body{background-attachment:fixed}
 :root[data-bgtone="dark"] .mast,:root[data-bgtone="dark"] footer,:root[data-bgtone="dark"] .dz,:root[data-bgtone="dark"] .board>.cells{--ink:#FFFFFF;--ink-2:rgba(255,255,255,.86);--ink-3:rgba(255,255,255,.72);--fill:rgba(255,255,255,.18);--accent:#FFFFFF;--line-2:rgba(255,255,255,.26)}
-:root[data-bgtone="light"] .mast,:root[data-bgtone="light"] footer,:root[data-bgtone="light"] .dz,:root[data-bgtone="light"] .board>.cells{--ink:#1D1D1F;--ink-2:#424245;--ink-3:#86868B;--fill:rgba(118,118,128,.12);--accent:#007AFF;--line-2:#C7C7CC}
+:root[data-bgtone="light"] .mast,:root[data-bgtone="light"] footer,:root[data-bgtone="light"] .dz,:root[data-bgtone="light"] .board>.cells{--ink:#1D1D1F;--ink-2:#424245;--ink-3:#86868B;--fill:rgba(118,118,128,.12);--accent:#BF5700;--line-2:#C7C7CC}
 :root[data-bgtone] .mast,:root[data-bgtone] .dz{color:var(--ink)}
 :root[data-bgtone="dark"] .cell{background:rgba(255,255,255,.14)}
 :root[data-bgtone="light"] .cell{background:rgba(0,0,0,.045)}
@@ -485,40 +473,171 @@ body{background-attachment:fixed}
 .flink{border:0;background:transparent;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 @media(max-width:620px){.bar-in{height:auto;padding:10px 0;flex-wrap:wrap}.find{order:3;flex-basis:100%;max-width:none}.res,.pop{width:calc(100vw - 30px)}.pop{right:auto;left:0}.mast{padding-top:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-/* ---------- Me page additions: page switcher, name, the Ask tile ---------- */
-.seg{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:var(--fill)}
-.seg a,.seg button{display:inline-flex;align-items:center;height:28px;padding:0 14px;border:0;border-radius:7px;background:transparent;font:500 13px var(--sans);color:var(--ink-2);text-decoration:none;cursor:pointer}
-.seg .on{background:#fff;color:#1D1D1F;font-weight:600;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.12)}
-.mast{row-gap:14px}
-.t-body.ask-b{display:flex;flex-direction:column;gap:7px;padding:10px 12px 12px}
-.ask{display:flex;gap:6px;flex:none}
-.ask input{flex:1;min-width:0;height:34px;padding:0 12px;border:0;border-radius:10px;background:var(--fill);font-size:13.5px;outline:none;cursor:text}
-.ask input::placeholder{color:var(--ink-3)}
-.ask input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
-.ask button{flex:none;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:var(--accent);color:#fff}
-.ask button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.t.ink .ask input{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
-.ask-chips{display:flex;flex-wrap:wrap;gap:6px}
-.ask-chips button{height:26px;padding:0 11px;border:0;border-radius:999px;background:var(--fill);font-size:12px;color:var(--ink-2)}
-.ask-chips button:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
-.t.ink .ask-chips button{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}
-.ask-say{margin:1px 2px 0;font-size:12px;line-height:1.4;color:var(--ink-3)}
-.ask-list{display:grid;gap:0 14px}
-@media(min-width:621px) and (max-width:900px){.mark,.acts{flex:0 0 auto}.find{flex:1 1 0;max-width:none}}
-.ask-list .unpin,.sheet-b .unpin.add{font-size:15px}
-.t.pic{background:#1C1C1E}
-.pic-i{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 32%;pointer-events:none}
-.t.pic .tools{z-index:2}
-.t.pic .tool{background:rgba(0,0,0,.5);color:#fff}
-.t.pic .nib i{border-color:rgba(255,255,255,.9)}
-.slot{position:absolute;left:0;top:0;z-index:1;display:grid;place-items:center;border-radius:var(--r);background:color-mix(in srgb,var(--accent) 9%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent);font-size:13px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .14s}
-.slot.on{opacity:1}
-body.busy .slot{opacity:0}
-.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;padding:8px}
-.pics button{position:relative;aspect-ratio:4/3;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--fill);box-shadow:var(--sh);transition:transform .14s}
-.pics button:hover{transform:translateY(-2px)}
-.pics button i{position:absolute;left:0;right:0;bottom:0;padding:16px 9px 7px;font-style:normal;font-size:11.5px;font-weight:600;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.pics .own{display:grid;place-items:center;color:var(--accent);font:600 13px var(--sans)}
+/* ---------- two zones: the student's dashboard on top, every section below ---------- */
+.zone-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.zone-h h2{margin:0;font-size:17px;font-weight:650;letter-spacing:-.015em;color:var(--ink)}
+.zone-h p{margin:0;font-size:12.5px;color:var(--ink-3)}
+.cat{padding:8px 0 48px;border-radius:var(--r);transition:background .16s,box-shadow .16s}
+.cat-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:var(--gap)}
+/* cards size to their links, so an opened card grows on its own and its neighbours keep their height */
+.cat-card{min-height:calc(var(--row) + 14px)}
+.cat-card .t-body{overflow:visible;flex:none}
+.r.more{grid-column:1/-1;width:100%;border:0;background:transparent;font:inherit;color:var(--ink-2);text-align:left;cursor:pointer}
+.r.more svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-right:-1px}
+.r.more span{font-weight:500}
+.cat-card .t-h-c{padding-right:0!important}
+.cat-card.on{opacity:.5;cursor:default}
+.cat-add{flex:none;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--fill);color:var(--accent);font:600 17px/1 var(--sans);cursor:pointer;transition:background .14s,color .14s}
+.cat-add:hover,.cat-add.on{background:var(--accent);color:#fff}
+.cat-add.on:hover{background:var(--red)}
+body.overcat .drop{opacity:0!important}
+.tools{opacity:1!important}
+.tools .tool{opacity:0;transition:opacity .16s,background .14s,color .14s}
+.t:hover .tools .tool,.t:focus-within .tools .tool{opacity:1}
+@media(hover:none){.tools .tool{opacity:.7}}
+.t-h-c{padding-right:0}
+@media(hover:hover){.t:hover .t-h-c,.t:focus-within .t-h-c{padding-right:64px}}
+@media(hover:none){.t-h-c{padding-right:64px}}
+/* edge resizing: a matching cursor and a burnt-orange line on the edge or corner in hand */
+.t[data-edge="n"],.t[data-edge="s"]{cursor:ns-resize}.t[data-edge="e"],.t[data-edge="w"]{cursor:ew-resize}
+.t[data-edge="ne"],.t[data-edge="sw"]{cursor:nesw-resize}.t[data-edge="nw"],.t[data-edge="se"]{cursor:nwse-resize}
+.t[data-edge]{box-shadow:var(--sh-2)}
+.t[data-edge]::after{content:"";position:absolute;pointer-events:none;z-index:4;border:0 solid var(--accent)}
+.t[data-edge="n"]::after{left:14px;right:14px;top:2px;border-top-width:3px;border-radius:3px}
+.t[data-edge="s"]::after{left:14px;right:14px;bottom:2px;border-bottom-width:3px;border-radius:3px}
+.t[data-edge="e"]::after{top:14px;bottom:14px;right:2px;border-right-width:3px;border-radius:3px}
+.t[data-edge="w"]::after{top:14px;bottom:14px;left:2px;border-left-width:3px;border-radius:3px}
+.t[data-edge="ne"]::after{top:3px;right:3px;width:12px;height:12px;border-top-width:3px;border-right-width:3px;border-radius:0 7px 0 0}
+.t[data-edge="nw"]::after{top:3px;left:3px;width:12px;height:12px;border-top-width:3px;border-left-width:3px;border-radius:7px 0 0 0}
+.t[data-edge="se"]::after{bottom:3px;right:3px;width:12px;height:12px;border-bottom-width:3px;border-right-width:3px;border-radius:0 0 7px 0}
+.t[data-edge="sw"]::after{bottom:3px;left:3px;width:12px;height:12px;border-bottom-width:3px;border-left-width:3px;border-radius:0 0 0 7px}
+body.sizing:is([data-zone="n"],[data-zone="s"]),body.sizing:is([data-zone="n"],[data-zone="s"]) *{cursor:ns-resize!important}
+body.sizing:is([data-zone="e"],[data-zone="w"]),body.sizing:is([data-zone="e"],[data-zone="w"]) *{cursor:ew-resize!important}
+body.sizing:is([data-zone="ne"],[data-zone="sw"]),body.sizing:is([data-zone="ne"],[data-zone="sw"]) *{cursor:nesw-resize!important}
+body.sizing:is([data-zone="nw"],[data-zone="se"]),body.sizing:is([data-zone="nw"],[data-zone="se"]) *{cursor:nwse-resize!important}
+/* tiles use a 10px corner radius: dashboard tiles,
+   All sections cards, the tile in hand, the drop outline and slot, and the tutorial's mini tiles */
+:root{--r-tile:10px}
+.t,.t.accent,.t.ink,.ghost,.drop,.cell,.t.slot,.dm .dm-t{border-radius:var(--r-tile)!important}
+/* Right now: each date sits in a white rounded-lg square (8px), whatever the tile's colour */
+.t[data-type="today"] .ev-d{flex:none;width:42px;height:40px;padding:0;border-radius:8px;background:#fff;color:#1D1D1F;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06)}
+.t[data-type="today"] .ev-d small{line-height:1;color:var(--red)}
+.t[data-type="today"] .ev-d b{line-height:1;margin:0;font-size:18px;white-space:nowrap;color:#1D1D1F}
+.t[data-type="today"] .ev-d.rng b{font-size:13px;letter-spacing:-.03em}
+/* the masthead's date under Today uses the same square */
+.mast-meta .today-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:42px;height:40px;border-radius:8px;
+  background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.08);font-family:var(--sans)}
+.mast-meta .today-chip small{font-size:9px;font-weight:600;letter-spacing:.02em;line-height:1;color:#FF3B30}
+.mast-meta .today-chip b{font-size:16px;font-weight:400;line-height:1;color:#1D1D1F}
+/* the Today block drops 12px so the TODAY caps line up with the Good morning caps (measured) */
+.mast-meta>div:first-child{position:relative;top:12px}
+/* Right now's event rows: 1px more above and below (46px -> 48px) */
+.t[data-type="today"] .ev{height:48px}
+/* the chip stays white with its own colours when the row turns orange on hover */
+.t[data-type="today"] .ev:hover .ev-d small{color:var(--red)!important}
+.t[data-type="today"] .ev:hover .ev-d b{color:#1D1D1F!important}
+/* footer: the page-width container's padding was wiping out its vertical spacing, leaving the
+   disclaimer touching the divider line and the bottom of the page */
+footer.shell{padding-top:22px;padding-bottom:64px}
+/* no light-orange landing shadow while dragging or resizing: the gap the other tiles open is the cue */
+.drop,body.dragging .drop,body.sizing .drop{display:none!important}
+.dm .dm-t.slot{background:transparent;box-shadow:none}
+/* the Add tiles button: squarer corners */
+#openLib,#themeBtn,#resetBtn{border-radius:6px}
+/* backdrop button: a live colour-ring swatch of the current backdrop (fill, gap, ring), no grey button */
+#bgBtn,#bgBtn:hover,#bgBtn:active{background:none;width:32px;height:32px;padding:0;border-radius:50%;transform:none}
+#bgBtn .sw-now{display:block;width:32px;height:32px;border-radius:50%;padding:3px;border:2px solid var(--app-ring,#BF5700);
+  background:var(--app-bg,#fff);background-clip:content-box;background-origin:content-box;box-shadow:0 0 0 .5px rgba(0,0,0,.25);transition:transform .14s}
+#bgBtn:hover .sw-now{transform:scale(1.08)}
+#bgBtn[aria-expanded="true"] .sw-now{box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 0 0 3px var(--card),0 0 0 4.5px var(--ink-3)}
+/* tooltips for the header's icon buttons: a small dark label under the button on hover or keyboard focus */
+.acts [data-tip]{position:relative}
+.acts [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;z-index:40;transform:translate(-50%,-3px);
+  padding:5px 9px;border-radius:6px;background:#1D1D1F;color:#fff;font:500 12px/1.2 var(--sans);letter-spacing:0;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .12s ease .3s,transform .12s ease .3s}
+.acts [data-tip]:hover::after,.acts [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+:root[data-theme="dark"] .acts [data-tip]::after{background:#fff;color:#1D1D1F}
+#bgBtn[aria-expanded="true"]::after{display:none}   /* not over the open picker */
+/* dark mode toggle and reset layout: slate with a white icon in light mode, white with a slate icon in dark mode */
+#themeBtn,#resetBtn{border:0}
+:root:not([data-theme="dark"]) :is(#themeBtn,#resetBtn){background:#334155;color:#fff}
+:root:not([data-theme="dark"]) :is(#themeBtn,#resetBtn):hover{background:#1E293B}
+:root[data-theme="dark"] :is(#themeBtn,#resetBtn){background:#fff;color:#334155}
+:root[data-theme="dark"] :is(#themeBtn,#resetBtn):hover{background:#E2E8F0}   /* Add tiles, dark mode and reset share the squarer corners */
+/* backdrop picker: round swatches - the backdrop's colour, a gap, then a contrasting ring */
+.pop{width:auto}
+.bgs{grid-template-columns:repeat(5,auto);gap:4px 10px;justify-content:start}
+.bgs button,.bgs button:hover,.bgs button[aria-pressed="true"]{height:auto;width:auto;padding:2px 0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;transform:none;
+  display:flex;flex-direction:column;align-items:center;gap:6px}
+.bgs .sw{display:block;width:40px;height:40px;border-radius:50%;padding:3px;border:2px solid var(--ring);background-clip:content-box;background-origin:content-box;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.22);transition:transform .14s,box-shadow .14s}
+.bgs button:hover .sw{transform:scale(1.06)}
+.bgs button[aria-pressed="true"] .sw{box-shadow:0 0 0 .5px rgba(0,0,0,.22),0 0 0 3px var(--card),0 0 0 4.5px var(--ink-3)}
+.bgs button i,.bgs button[data-bg] i{position:static;padding:0;background:none;color:var(--ink-2);font-size:10.5px;font-weight:500;white-space:nowrap}
+.bgs button[aria-pressed="true"] i{color:var(--ink);font-weight:650}
+/* the search fields' clear button: the browser draws it blue, so draw our own */
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:14px;height:14px;cursor:pointer;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6 6 18' stroke='%2386868B' stroke-width='2.6' stroke-linecap='round'/></svg>") center/14px no-repeat}
+input[type=search]::-webkit-search-cancel-button:hover{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6 6 18' stroke='%23BF5700' stroke-width='2.6' stroke-linecap='round'/></svg>")}
+/* links on hover: burnt orange with white text, everywhere a row opens a link -
+   tile rows, Favorites, events, the section sheet and search results */
+.r:not(.gone):hover,.ev:hover,a.ri:hover,.ri:has(> a.ri-c):hover,
+.t.ink .r:not(.gone):hover,.t.ink .ev:hover{background:var(--brand)!important;color:#fff!important}
+.r:not(.gone):hover *,.ev:hover *,a.ri:hover *,.ri:has(> a.ri-c):hover *{color:#fff!important}
+.r.pin:hover .unpin:hover,.ri:has(> a.ri-c):hover .ri-a{background:rgba(255,255,255,.22)!important}
+/* every rounded-square icon: burnt orange with a white glyph (overrides the per-section colours) */
+.t-ic,.dm .dm-t i{background:var(--brand)!important;color:#fff}
+/* icons sit with their top edge on the cap line of the title */
+.t-h{align-items:flex-start}
+.t-ic{margin-top:3px;width:34px;height:34px;border-radius:9px}  /* caps start 5px below the title box; the icon's top sits 2px above them */
+.t-ic svg{width:19px;height:19px}
+/* card titles: tall condensed caps, matched to the MSTC wordmark */
+:root{--display:"League Gothic","Oswald",Impact,"Arial Narrow",sans-serif}
+.t-h h3{font-family:var(--display);font-weight:400;font-size:23px;line-height:1;letter-spacing:-.005em;text-transform:uppercase;padding-top:2px}
+.t-sub{margin-top:3px}
+.dm .dm-t b{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:-.005em;text-transform:uppercase;vertical-align:-1px}
+.dm{padding:6px 22px 20px}
+.dm-stage{position:relative}
+.dm-lab{position:absolute;left:0;top:0;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3)}
+.dm-t{position:absolute;border-radius:11px;background:var(--card);box-shadow:var(--sh);padding:9px 10px;overflow:hidden;white-space:nowrap;
+  transition-property:left,top,width,height,opacity,transform,box-shadow;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.dm-t i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.dm-t b{font-size:11.5px;font-weight:600}
+.dm-t span{display:block;height:5px;border-radius:3px;background:var(--fill);margin-top:7px;width:70%}
+.dm-t span+span{width:45%}
+.dm-t em{position:absolute;top:6px;right:8px;font-style:normal;font-size:11px;color:var(--ink-3);opacity:.7;transition:color .15s,transform .15s}
+.dm-t.ink{background:#1C1C1E;color:#F5F5F7}.dm-t.ink span{background:rgba(255,255,255,.18)}.dm-t.ink em{color:rgba(255,255,255,.6)}
+.dm-t.accent{background:var(--accent-soft)}
+.dm-t.slot{background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 38%,transparent)}
+.dm-t.dim{opacity:.45}
+.dm-t.lift{z-index:5;transform:rotate(-1.5deg) scale(1.04);box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.dm-t.hot{box-shadow:var(--sh),inset 0 -3px 0 var(--accent)}
+.dm-cur{position:absolute;z-index:9;width:20px;height:20px;pointer-events:none;transform-origin:4px 3px;
+  transition-property:left,top,transform;transition-timing-function:cubic-bezier(.45,0,.25,1);filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+.dm-cur.down{transform:scale(.82)}
+.dm-foot{display:flex;align-items:center;gap:16px;margin-top:16px}
+.dm-cap{flex:1;margin:0;font-size:14px;color:var(--ink-2);line-height:1.45;min-height:2.9em}
+.dm-cap span{display:block;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.dm-dots{display:flex;gap:6px;flex:none}
+.dm-dots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:var(--line-2);cursor:pointer;transition:width .2s,background .2s}
+.dm-dots button[aria-current="true"]{background:var(--accent);width:22px}
+.t.slot{background:transparent!important;box-shadow:none!important;cursor:grabbing}
+.t a{-webkit-user-drag:none}
+body.catdrop .cat{background:color-mix(in srgb,var(--accent) 8%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 38%,transparent)}
+:root[data-bgtone="dark"] .zone-h h2{color:#fff}
+:root[data-bgtone="dark"] .zone-h p{color:rgba(255,255,255,.72)}
+/* library rows: + makes a tile of its own, the star saves to Favorites; both toggle */
+.li button+button{margin-left:-4px}
+.li button.on{background:var(--accent);color:#fff}
+.li button.on:hover{background:var(--red)}
+.li button.fav{color:var(--ink-3);font-size:15px}
+.li button.fav.on{background:color-mix(in srgb,#FFB800 22%,transparent);color:#E0A100}
+.li button.fav:hover{background:color-mix(in srgb,#FFB800 30%,transparent);color:#E0A100}
+.addsec.on{background:var(--accent);color:#fff}
+.addsec.on:hover{background:var(--red)}
+.ri-a.fav{color:var(--ink-3);font-size:15px}
+.ri-a.fav.on{background:color-mix(in srgb,#FFB800 22%,transparent);color:#E0A100}
+.ri-a.on:not(.fav){background:var(--accent);color:#fff}
 /* ---------- month calendar tile ---------- */
 .cal-h{display:flex;align-items:center;gap:5px;min-width:0}
 .cal-h h3{flex:0 1 auto;margin-right:3px}
@@ -545,92 +664,55 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 .t.ink .cal-d,.t.accent .cal-d{border-color:color-mix(in srgb,currentColor 16%,transparent)}
 .cal-m{padding:0 3px;font-size:10px;color:var(--ink-3)}
 .cal.roomy .cal-d{padding:6px 6px;gap:4px}
-</style>
-<style>
-/* Full chat, opened from the Ask tile. The engine is the same page that used
-   to live at /ask/, framed through the /chat rewrite so there is one chat
-   implementation rather than two drifting copies. */
-.chatwrap{position:fixed;inset:0;z-index:90;display:none}
-.chatwrap.in{display:block}
-.chatwrap .chat-scrim{position:absolute;inset:0;background:rgba(26,23,21,.30);backdrop-filter:blur(5px);opacity:0;transition:opacity .22s}
-.chatwrap.show .chat-scrim{opacity:1}
-/* Built from the board's own tokens, so the assistant reads as part of the
-   dashboard rather than a second site dropped on top of it. */
-.chat-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%) scale(.99);
-  width:min(540px,calc(100vw - 32px));height:min(640px,calc(100dvh - 80px));
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
-  display:flex;flex-direction:column;box-shadow:var(--sh-2);
-  opacity:0;transition:opacity .2s cubic-bezier(.2,.7,.3,1),transform .2s cubic-bezier(.2,.7,.3,1)}
-.chatwrap.show .chat-panel{opacity:1;transform:translate(-50%,-50%) scale(1)}
-
-.chat-bar{display:flex;align-items:center;gap:9px;padding:11px 11px 11px 15px;border-bottom:1px solid var(--line);flex:none}
-.chat-bar .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
-.chat-bar b{font-size:13px;font-weight:650;letter-spacing:-.01em;flex:1;color:var(--ink)}
-.chat-icon{width:27px;height:27px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;
-  color:var(--ink-3);cursor:pointer;transition:background .14s,color .14s;flex:none}
-.chat-icon:hover{background:var(--card-2);color:var(--ink)}
-.chat-icon svg{width:15px;height:15px}
-
-.chat-thread{flex:1;min-height:0;overflow-y:auto;padding:16px 15px 6px;display:flex;flex-direction:column;gap:14px}
-.chat-empty{margin:auto 0;text-align:center;padding:10px 4px 18px}
-.chat-empty h4{margin:0 0 6px;font-size:16px;font-weight:650;letter-spacing:-.025em}
-.chat-empty p{margin:0 0 16px;font-size:13px;color:var(--ink-3);line-height:1.5}
-.chat-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.chat-chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;
-  font-size:12.5px;font-weight:550;color:var(--ink-2);cursor:pointer;transition:border-color .14s,background .14s,color .14s}
-.chat-chips button:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
-
-.msg{display:flex;flex-direction:column;gap:7px;max-width:100%}
-.msg.you{align-items:flex-end}
-.msg.you .bub{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
-  padding:9px 13px;border-radius:14px 14px 4px 14px;font-size:13.5px;line-height:1.45;max-width:85%}
-.msg.bot .bub{font-size:13.5px;line-height:1.55;color:var(--ink-2)}
-.msg.bot h4{margin:0 0 6px;font-size:14px;font-weight:650;color:var(--ink);letter-spacing:-.015em}
-.msg.bot p{margin:0 0 9px}
-.msg.bot p:last-child{margin-bottom:0}
-.msg.bot ul,.msg.bot ol{margin:0 0 9px;padding-left:20px}
-.msg.bot li{margin:0 0 5px;line-height:1.5}
-.cite{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
-.cite:hover{border-bottom-color:var(--accent)}
-
-.chat-card{border:1px solid var(--line);border-radius:10px;background:var(--card-2);overflow:hidden}
-.chat-card-k{padding:9px 12px 7px;font-size:11.5px;font-weight:600;color:var(--ink-3)}
-.chat-card a{display:flex;align-items:center;gap:9px;padding:9px 12px;text-decoration:none;color:inherit;
-  border-top:1px solid var(--line);font-size:13px;font-weight:550;transition:background .13s}
-.chat-card a:hover{background:var(--card)}
-.chat-card a span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chat-card a em{font-style:normal;color:var(--ink-3);font-size:11px;flex:none}
-.chat-card a:hover em{color:var(--accent)}
-
-.chat-deep{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--line);
-  background:var(--card);border-radius:10px;padding:9px 13px;cursor:pointer;text-align:left;transition:border-color .14s,background .14s}
-.chat-deep:hover{border-color:var(--accent);background:var(--accent-soft)}
-.chat-deep b{display:block;font-size:12.5px;font-weight:640}
-.chat-deep small{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
-.chat-wait{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-3)}
-.chat-wait i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:cpulse 1s ease-in-out infinite}
-.chat-wait i:nth-child(2){animation-delay:.15s}.chat-wait i:nth-child(3){animation-delay:.3s}
-@keyframes cpulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
-.chat-err{font-size:12.5px;color:#9A3412;background:#FEF2E8;border:1px solid #F5D7BE;border-radius:9px;padding:9px 12px;line-height:1.45}
-:root[data-theme="dark"] .chat-err{color:#FCA55D;background:#2A1A10;border-color:#4A2D18}
-
-.chat-foot{flex:none;border-top:1px solid var(--line);padding:11px 12px;display:flex;flex-direction:column;gap:7px;background:var(--card)}
-.chat-form{display:flex;align-items:flex-end;gap:8px}
-.chat-form textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);border-radius:12px;background:var(--card);
-  padding:10px 12px;font-size:13.5px;line-height:1.4;max-height:96px;outline:none;font-family:inherit;color:var(--ink);
-  transition:border-color .16s,box-shadow .16s}
-.chat-form textarea::placeholder{color:var(--ink-3)}
-.chat-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
-.chat-send{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:10px;
-  background:var(--accent);color:var(--accent-ink);cursor:pointer;transition:opacity .14s,transform .1s}
-.chat-send:hover{opacity:.9}.chat-send:active{transform:translateY(1px)}
-.chat-send[disabled]{opacity:.35;cursor:default}
-.chat-send svg{width:16px;height:16px}
-.chat-note{font-size:10.5px;color:var(--ink-3);text-align:center;line-height:1.4}
-@media(max-width:620px){
-  .chat-panel{width:100vw;height:100dvh;border-radius:0;border:0;top:0;left:0;transform:translateY(8px)}
-  .chatwrap.show .chat-panel{transform:none}}
-@media(prefers-reduced-motion:reduce){.chat-panel,.chatwrap .chat-scrim,.chat-wait i{transition:none;animation:none}}
+/* ---------- Me page additions on top of the MSTC dashboard: page switcher, calendar, pictures, Ask ---------- */
+.seg{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:var(--fill)}
+.seg button{display:inline-flex;align-items:center;height:28px;padding:0 13px;border:0;border-radius:7px;background:transparent;font:500 13px var(--sans);color:var(--ink-2);cursor:pointer}
+.seg .on{background:#fff;color:#1D1D1F;font-weight:600;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.12)}
+.zone-h .seg{margin-left:auto}
+.t.pic{background:#1C1C1E}
+.pic-i{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 32%;pointer-events:none}
+.t.pic .tools{z-index:2}
+.t.pic .tool{background:rgba(0,0,0,.5);color:#fff}
+/* Ask lives on the top bar and opens a chat panel */
+#askBtn{border-radius:6px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);font-weight:600}
+#askBtn:hover{background:var(--accent);color:#fff}
+#askBtn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){#askBtn{width:32px;padding:0;font-size:0;gap:0}}
+.ask-log{flex:1;overflow-y:auto;padding:16px 18px 8px;display:flex;flex-direction:column;gap:12px}
+.ask-me{align-self:flex-end;max-width:85%;padding:9px 13px;border-radius:16px 16px 4px 16px;background:var(--brand);color:#fff;font-size:14px;line-height:1.4}
+.ask-bot{align-self:stretch;display:flex;gap:10px;align-items:flex-start}
+.ask-av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff}
+.ask-av svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask-ans{flex:1;min-width:0;padding:10px 6px 6px;border-radius:4px 16px 16px 16px;background:var(--card-2)}
+.ask-ans p{margin:0 8px 6px;font-size:14px;line-height:1.45;color:var(--ink)}
+.ask-ans .ri-c small{white-space:nowrap}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 8px 6px}
+.ask-chips button{height:28px;padding:0 12px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--sh);font:500 12.5px var(--sans);color:var(--accent);cursor:pointer}
+.ask-chips button:hover{background:var(--accent);color:#fff}
+.ask-f{flex:none;display:flex;gap:8px;padding:12px 18px 8px;border-top:.5px solid var(--line-2)}
+.ask-f input{flex:1;min-width:0;height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--fill);font-size:14.5px;outline:none}
+.ask-f input:focus{box-shadow:0 0 0 3.5px color-mix(in srgb,var(--accent) 35%,transparent)}
+.ask-f button{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer}
+.ask-f button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ask-note{flex:none;margin:0;padding:0 18px 14px;font-size:11.5px;color:var(--ink-3)}
+/* the chat as a dashboard tile: same bubbles, tighter */
+.t.ask-t .ask-log{padding:8px 12px 4px;gap:9px}
+.t.ask-t .ask-f{padding:8px 12px 12px;border-top:0}
+.t.ask-t .ask-f input{height:34px;font-size:13.5px}
+.t.ask-t .ask-f button{width:34px;height:34px}
+.t.ask-t .ask-av{display:none}
+.t.ask-t .ask-ans{background:var(--fill)}
+.t.ask-t .ask-ans p{font-size:13px}
+.t.accent.ask-t .ask-chips button,.t.ask-t .ask-chips button{box-shadow:none;background:var(--card)}
+@media(min-width:621px) and (max-width:980px){.mark,.acts{flex:0 0 auto}.find{flex:1 1 0;max-width:none;min-width:0}}
+.ask-more{display:block;margin:6px 8px 4px;height:30px;padding:0 12px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--sh);font:600 12.5px var(--sans);color:var(--accent);cursor:pointer}
+.ask-more:hover{background:var(--accent);color:#fff}
+.ask-wait,.ask-err,.ask-k{margin:6px 8px!important;font-size:12.5px!important;color:var(--ink-3)!important}
+.ask-err{color:var(--red)!important}
+.ask-deep{margin-top:6px;padding-top:8px;border-top:.5px solid var(--line-2)}
+.ask-deep ul{margin:0 8px 6px;padding-left:18px;font-size:14px;line-height:1.45}
+.ask-deep a.cite{color:var(--accent);font-weight:600;text-decoration:none}
+.ask-deep a.cite:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -648,13 +730,17 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
       <div class="res noscroll" id="res" hidden></div>
     </div>
     <div class="acts">
+    <button class="b" id="askBtn" aria-label="Ask the assistant">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+      Ask
+    </button>
     <button class="b b-ink" id="openLib">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
       Add tiles
     </button>
     <div style="position:relative">
-      <button class="b b-sq" id="bgBtn" aria-label="Choose a backdrop" aria-expanded="false" title="Backdrop">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="m3 15 5-4 4 3 3-2 6 4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <button class="b b-sq" id="bgBtn" aria-label="Change Background" aria-expanded="false" data-tip="Change Background">
+        <span class="sw-now" aria-hidden="true"></span>
       </button>
       <div class="pop" id="bgPop" hidden>
         <h4>Backdrop</h4>
@@ -662,11 +748,10 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
         <div class="bgs" id="bgs"></div>
       </div>
     </div>
-    <button class="b b-sq" id="hintHow" aria-label="How this board works" title="How it works"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor"/></svg></button>
-    <button class="b b-sq" id="themeBtn" aria-label="Switch theme" title="Light / dark">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <button class="b b-sq" id="themeBtn" aria-label="Dark Mode" data-tip="Dark Mode">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
     </button>
-    <button class="b b-sq" id="resetBtn" aria-label="Reset layout" title="Reset to the starter layout">
+    <button class="b b-sq" id="resetBtn" aria-label="Reset Layout" data-tip="Reset Layout">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     </div>
@@ -675,28 +760,31 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 
 <main class="shell" id="top">
   <div class="mast">
-        <h1 id="hello">Me<br><em>your Longhorn Links</em></h1>
+    <h1 id="hello">Your MSTC<br><em>dashboard</em></h1>
     <div class="mast-meta">
-      
-      <div><span class="mono">Name</span><input class="name-in" id="nameIn" type="text" maxlength="24" placeholder="Add yours" aria-label="Your first name" autocomplete="off"></div>
-      <div><span class="mono">Today</span><b id="mToday">&mdash;</b></div>
+      <div><span class="mono">Today</span><span class="today-chip" id="mToday" role="img">&mdash;</span></div>
+      <button class="how" id="howBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>Tutorial</button>
     </div>
   </div>
 
+  <div class="zone-h"><h2>Your dashboard</h2></div>
   <div class="board">
     <div class="bento" id="bento"></div>
     <div class="cells" id="cells" aria-hidden="true"></div>
     <div class="drop" id="drop" aria-hidden="true"></div>
-    <div class="slot" id="slot" aria-hidden="true">+ Tile</div>
-    <input type="file" id="picFile" accept="image/*" hidden>
   </div>
   <div class="dz" id="dz" aria-hidden="true"><span class="dz-t" id="dzText"></span></div>
+
+  <section class="cat" id="cat" aria-labelledby="catTitle">
+    <div class="zone-h"><h2 id="catTitle">All sections</h2><div class="seg" id="catPages" role="tablist" aria-label="Which Longhorn Links page"></div></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
 </main>
 
 <footer class="shell">
   Unofficial &amp; not affiliated with, endorsed by, or operated by The University of Texas at Austin or the McCombs School of Business.
   Links point to official or public sources owned by their respective organizations. Verify deadlines and requirements on the official page &mdash; this hub is a shortcut, not the source of record.
-  Your Me board is saved in this browser only. <a href="/ask/" style="color:inherit">Ask the assistant</a> &middot; <a href="/calendar.html" style="color:inherit">Event calendar</a>
+  Your Me board is saved in this browser only. <button class="flink" id="howBtn2" type="button">Tutorial</button>
 </footer>
 
 <div class="scrim" id="scrim" hidden></div>
@@ -704,7 +792,7 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 <aside class="dw" id="dw" hidden aria-label="Tile library">
   <div class="dw-h">
     <div style="flex:1"><span class="mono" style="color:var(--ink-3)">Library</span><h2>Add tiles</h2>
-      <p>Links from every Longhorn Links page. Press <b>+</b> to drop one on the board, or drag it straight to a cell.</p></div>
+      <p>Press <b>+</b> to add a link as its own tile, <b>&#9734;</b> to save it to Favorites, or drag it straight to a cell. Press either again to undo.</p></div>
     <button class="b b-sq" id="closeLib" aria-label="Close library">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
@@ -715,13 +803,14 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
       <input id="libq" type="search" placeholder="Filter the library" aria-label="Filter the library" autocomplete="off">
     </div>
     <div class="seg" id="libPages" role="tablist" aria-label="Which Longhorn Links page" style="margin-top:10px"></div>
+    <input type="file" id="ownPic" accept="image/*" hidden>
   </div>
   <div class="dw-b noscroll" id="libBody"></div>
 </aside>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-h">
-    <div style="flex:1"><span class="mono" id="sheetKind" style="color:var(--ink-3)">Section</span>
+    <div style="flex:1"><span class="mono" style="color:var(--ink-3)">Section</span>
       <h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
     <button class="b b-sq" id="closeSheet" aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -729,6 +818,32 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
   </div>
   <div class="sheet-b noscroll" id="sheetBody"></div>
 </div>
+
+<div class="sheet demo" id="demoSheet" hidden role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+  <div class="sheet-h">
+    <div style="flex:1"><span class="mono" style="color:var(--ink-3)">Tutorial</span>
+      <h2 id="demoTitle">How your dashboard works</h2>
+      <p>Four moves: add a section, move a tile, resize it, and send it back. Click a dot to jump to a step.</p></div>
+    <button class="b b-sq" id="closeDemo" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="demo-b"><div id="demoMount"></div></div>
+</div>
+
+<aside class="dw" id="askDw" hidden aria-label="Ask the assistant">
+  <div class="dw-h">
+    <div style="flex:1"><span class="mono" style="color:var(--ink-3)">Assistant</span><h2>Ask</h2>
+      <p>Answers from every Longhorn Links page.</p></div>
+    <button class="b b-sq" id="closeAsk" aria-label="Close Ask">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="ask-log noscroll" id="askLog" aria-live="polite"></div>
+  <form class="ask-f" id="askForm"><input id="askQ" type="text" placeholder="Ask anything about UT" aria-label="Ask a question" autocomplete="off" maxlength="300">
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button></form>
+  <p class="ask-note">Instant matches come from the Longhorn Links directory. “Search UT’s site” asks the assistant.</p>
+</aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -741,19 +856,20 @@ const DATA = {"sections": [{"title": "Academics & Classes", "subtitle": "", "pag
    each capped at 3. The board is COLS wide and as deep as you build it.
 
      type 'section' ref = section title     -> that section's links
-     type 'link'    ref = "section||label"  -> (folded into 'pins')
-     type 'pins'    refs = [...]            -> everything pinned individually
-     type 'events'  ref = null              -> what is coming up
-     type 'today'   ref = null              -> what is on right now
+     type 'link'    ref = "section||label"  -> one link, as a tile of its own
+     type 'pins'    refs = [...]            -> Favorites: links starred individually
+     type 'events'  ref = null              -> what is coming up after Right now
+     type 'today'   ref = null              -> the next few events
    ========================================================================== */
-const KEY='lhl-me-grid-v2', NAME_KEY='lhl-me-name', THEME_KEY='lhl-me-theme', BG_KEY='lhl-me-bg',
-      DZ_KEY='lhl-me-dz';
+const KEY='lhl-me-board-v1', THEME_KEY='lhl-me-theme', BG_KEY='lhl-me-bg',
+      HINT_KEY='lhl-me-hint', DZ_KEY='lhl-me-dz';
 const PAGES=['General','MBA','MechE','MSTC'];
+let curPage='General';
 const M={JAN:0,FEB:1,MAR:2,APR:3,MAY:4,JUN:5,JUL:6,AUG:7,SEP:8,OCT:9,NOV:10,DEC:11};
 const TONES=['plain','accent','ink'];
-const ROW=128, GAP=14, MAXSPAN=3, MAXROWS=60;
-// the calendar is the one tile that starts at 2x2 and may grow to 4x4
-const maxSpan=t=>t&&t.type==='cal'?4:MAXSPAN, minSpan=t=>t&&t.type==='cal'?2:1;
+const ROW=128, GAP=14, MAXW=4, MAXH=4, MAXROWS=60;
+// the chat (and the calendar, when it returns) cannot go below 2x2
+const minS=t=>t&&(t.type==='cal'||t.type==='ask')?2:1;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
@@ -761,8 +877,8 @@ const store={
   get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
   set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 };
-// four across everywhere but a phone, so the board keeps its shape in a narrow panel
-function columns(){return window.innerWidth<520?2:4;}
+// The dashboard is 4 units wide (phones fall back to 2, then 1) and as long as it needs to be.
+function columns(){return window.innerWidth<520?2:4;}   // stays four wide in a narrow side panel; two on a phone
 
 /* ---------- dates ---------- */
 const today=new Date();
@@ -777,6 +893,10 @@ const upcoming=()=>DATA.events.filter(e=>!isPast(e));
 const BY_TITLE={};DATA.sections.forEach(s=>BY_TITLE[s.title]=s);
 const INDEX=[];
 DATA.sections.forEach(sec=>(sec.items||[]).forEach(i=>INDEX.push({section:sec.title,page:sec.page,label:i.label,url:i.url,ref:sec.title+'||'+i.label})));
+/* pictures: built in, inline so nothing loads from outside; a student can add a photo of their own */
+const PICS=[{"id": "bluebonnets", "label": "Bluebonnets", "s": "<rect width='400' height='300' fill='#BFE3F5'/><path d='M0 150 Q200 110 400 150 V300 H0Z' fill='#7DB75F'/><path d='M0 200 Q200 170 400 205 V300 H0Z' fill='#5E9E48'/><path d='M19 300 Q23 219 19 179' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='19' cy='179' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='170' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='19' cy='161' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='152' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='19' cy='143' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='134' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='19' cy='125' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M48 300 Q42 213 48 166' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='48' cy='166' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='157' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='48' cy='148' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='139' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='48' cy='130' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='121' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='48' cy='112' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M70 300 Q73 216 70 172' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='70' cy='172' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='163' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='70' cy='154' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='145' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='70' cy='136' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='127' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='70' cy='118' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M95 300 Q103 213 95 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='95' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='95' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='95' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='95' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M113 300 Q107 212 113 164' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='113' cy='164' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='155' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='113' cy='146' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='137' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='113' cy='128' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='119' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='113' cy='110' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M140 300 Q134 236 140 213' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='140' cy='213' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='204' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='140' cy='195' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='186' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='140' cy='177' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='168' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='140' cy='159' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M161 300 Q166 215 161 171' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='161' cy='171' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='162' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='161' cy='153' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='144' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='161' cy='135' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='126' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='161' cy='117' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M182 300 Q181 217 182 175' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='182' cy='175' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='166' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='182' cy='157' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='148' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='182' cy='139' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='130' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='182' cy='121' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M216 300 Q220 213 216 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='216' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='216' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='216' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='216' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M230 300 Q223 224 230 188' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='230' cy='188' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='179' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='230' cy='170' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='161' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='230' cy='152' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='143' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='230' cy='134' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M262 300 Q263 218 262 177' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='262' cy='177' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='168' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='262' cy='159' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='150' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='262' cy='141' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='132' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='262' cy='123' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M284 300 Q279 219 284 178' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='284' cy='178' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='169' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='284' cy='160' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='151' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='284' cy='142' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='133' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='284' cy='124' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M311 300 Q308 229 311 199' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='311' cy='199' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='190' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='311' cy='181' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='172' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='311' cy='163' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='154' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='311' cy='145' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M327 300 Q330 222 327 184' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='327' cy='184' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='175' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='327' cy='166' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='157' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='327' cy='148' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='139' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='327' cy='130' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M351 300 Q345 245 351 230' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='351' cy='230' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='221' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='351' cy='212' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='203' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='351' cy='194' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='185' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='351' cy='176' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M383 300 Q381 213 383 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='383' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='383' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='383' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='383' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/>"}];
+const PIC_BY={};PICS.forEach(p=>PIC_BY[p.id]=p);
+const picSVG=p=>p.src?'<img class="pic-i" src="'+p.src+'" alt="" draggable="false">':'<svg class="pic-i" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+p.s+'</svg>';
 function linkByRef(ref){
   const p=String(ref).split('||'),sec=BY_TITLE[p[0]];
   if(!sec)return null;
@@ -790,19 +910,24 @@ function linkByRef(ref){
    and this site keeps its distance from UT branding. */
 // tone says what sits on the canvas itself (greeting, footer): 'dark' = light text, 'light' = dark text, none = follow the theme
 const BACKDROPS=[
-  {id:'white', label:'White',  color:'#FFFFFF', img:'none', size:'auto', tone:'light'},
-  {id:'black', label:'Black',  color:'#000000', img:'none', size:'auto', tone:'dark'},
-  {id:'blue',  label:'Blue',   color:'', img:"linear-gradient(176deg,color-mix(in srgb,var(--accent) 16%,var(--bg)) 0%,var(--bg) 46%)", size:'cover'},
-  {id:'orange',label:'Orange', color:'', img:"linear-gradient(176deg,color-mix(in srgb,#A24D12 26%,var(--bg)) 0%,var(--bg) 46%)", size:'cover'},
-  {id:'purple',label:'Purple', color:'', img:"linear-gradient(176deg,color-mix(in srgb,#8E44D6 22%,var(--bg)) 0%,var(--bg) 46%)", size:'cover'},
-  {id:'texas', label:'Burnt orange', color:'#A24D12', img:'none', size:'auto', tone:'dark'}
+  // ring: the swatch's outline in the picker; sw: the swatch fill, when the page fill would barely show in a small circle
+  {id:'white', label:'White',  color:'#FFFFFF', img:'none', size:'auto', tone:'light', ring:'#BF5700'},
+  {id:'black', label:'Black',  color:'#000000', img:'none', size:'auto', tone:'dark',  ring:'#FFFFFF'},
+  {id:'orange',label:'Orange', color:'', img:"linear-gradient(176deg,color-mix(in srgb,#BF5700 26%,var(--bg)) 0%,var(--bg) 46%)", size:'cover', ring:'#000000',
+   sw:"linear-gradient(176deg,color-mix(in srgb,#BF5700 40%,#fff) 0%,#fff 100%)"},
+  {id:'purple',label:'Purple', color:'', img:"linear-gradient(176deg,color-mix(in srgb,#8E44D6 22%,var(--bg)) 0%,var(--bg) 46%)", size:'cover', ring:'#000000',
+   sw:"linear-gradient(176deg,color-mix(in srgb,#8E44D6 36%,#fff) 0%,#fff 100%)"},
+  {id:'texas', label:'Burnt orange', color:'#BF5700', img:'none', size:'auto', tone:'dark', ring:'#FFFFFF'}
 ];
-const BG_OLD={sun:'blue'};
+const BG_OLD={sun:'orange',blue:'orange'};  // retired backdrops map to their closest survivor
 function applyBackdrop(id){
   const b=BACKDROPS.filter(x=>x.id===(BG_OLD[id]||id))[0]||BACKDROPS[0];
   document.body.style.backgroundImage=b.img;
   document.body.style.backgroundSize=b.size;
   document.body.style.backgroundColor=b.color||'';
+  // the reset button wears the backdrop: its fill, with the swatch's ring colour for border and icon
+  document.documentElement.style.setProperty('--app-bg',b.sw||b.color||'#FFFFFF');
+  document.documentElement.style.setProperty('--app-ring',b.ring||'#BF5700');
   if(b.tone)document.documentElement.setAttribute('data-bgtone',b.tone);else document.documentElement.removeAttribute('data-bgtone');
   store.set(BG_KEY,b.id);
   const host=$('bgs');
@@ -810,55 +935,46 @@ function applyBackdrop(id){
 }
 function renderBackdrops(){
   const host=$('bgs');if(!host)return;
-  const raw=store.get(BG_KEY)||'orange',cur=BG_OLD[raw]||raw;
+  const raw=store.get(BG_KEY)||'white',cur=BG_OLD[raw]||raw;
   host.innerHTML=BACKDROPS.map(b=>
-    '<button type="button" data-bg="'+b.id+'" aria-pressed="'+(b.id===cur)+'" title="'+esc(b.label)+'" '+
-    'style="'+(b.color?'background-color:'+b.color+';':'')+'background-image:'+b.img.replace(/"/g,'&quot;')+';background-size:'+b.size+'">'+
+    '<button type="button" data-bg="'+b.id+'" aria-pressed="'+(b.id===cur)+'" title="'+esc(b.label)+'">'+
+    '<span class="sw" style="--ring:'+b.ring+';'+(b.color?'background-color:'+b.color+';':'')+'background-image:'+(b.sw||b.img).replace(/"/g,'&quot;')+'"></span>'+
     '<i>'+esc(b.label)+'</i></button>').join('');
 }
 
-/* ---------- pictures ----------
-   Built-in pictures are inline so nothing loads from outside; real photos get
-   added to this list. A student can also add a photo of their own, which
-   stays in their browser. */
-const PICS=[{"id": "bevo-sign", "label": "Bevo", "s": "<image href='/pics/bevo-sign.jpg' x='0' y='0' width='400' height='300' preserveAspectRatio='xMidYMid slice'/>"}, {"id": "bevo-run", "label": "Game day", "s": "<image href='/pics/bevo-run.jpg' x='0' y='0' width='400' height='300' preserveAspectRatio='xMidYMid slice'/>"}, {"id": "bevo-pasture", "label": "Pasture", "s": "<image href='/pics/bevo-pasture.jpg' x='0' y='0' width='400' height='300' preserveAspectRatio='xMidYMid slice'/>"}, {"id": "longhorn-art", "label": "Longhorn", "s": "<rect width='400' height='300' fill='#F6E8D6'/><circle cx='200' cy='186' r='88' fill='#EFDCC2'/><path d='M338 58l6.4 19.8h20.8l-16.8 12.2 6.4 19.8-16.8-12.2-16.8 12.2 6.4-19.8-16.8-12.2h20.8z' fill='#A24D12' opacity='.38'/><path d='M180 132C148 112 104 104 64 116c-16 5-27 15-30 26-2 7 5 10 10 5 9-10 22-17 38-21 32-8 70 0 96 16z' fill='#FAF3E3' stroke='#D8C3A0' stroke-width='2.5' stroke-linejoin='round'/><path d='M220 132c32-20 76-28 116-16 16 5 27 15 30 26 2 7-5 10-10 5-9-10-22-17-38-21-32-8-70 0-96 16z' fill='#FAF3E3' stroke='#D8C3A0' stroke-width='2.5' stroke-linejoin='round'/><ellipse cx='139' cy='168' rx='20' ry='11.5' fill='#8E4D18' transform='rotate(-20 139 168)'/><ellipse cx='261' cy='168' rx='20' ry='11.5' fill='#8E4D18' transform='rotate(20 261 168)'/><path d='M200 132c38 0 61 26 61 62 0 40-26 69-61 69s-61-29-61-69c0-36 23-62 61-62z' fill='#B5651D'/><path d='M200 138c12 16 12 41 6 68-2 12-10 12-12 0-6-27-6-52 6-68z' fill='#FBF4E8'/><ellipse cx='200' cy='230' rx='35' ry='25' fill='#F7E4D4'/><ellipse cx='188' cy='226' rx='5.5' ry='7.5' fill='#C68E72'/><ellipse cx='212' cy='226' rx='5.5' ry='7.5' fill='#C68E72'/><ellipse cx='175' cy='184' rx='7' ry='8.5' fill='#2C1D13'/><ellipse cx='225' cy='184' rx='7' ry='8.5' fill='#2C1D13'/><circle cx='177.4' cy='181' r='2.4' fill='#fff' opacity='.9'/><circle cx='227.4' cy='181' r='2.4' fill='#fff' opacity='.9'/>"}, {"id": "bluebonnets", "label": "Bluebonnets", "s": "<rect width='400' height='300' fill='#BFE3F5'/><path d='M0 150 Q200 110 400 150 V300 H0Z' fill='#7DB75F'/><path d='M0 200 Q200 170 400 205 V300 H0Z' fill='#5E9E48'/><path d='M19 300 Q23 219 19 179' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='19' cy='179' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='170' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='19' cy='161' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='152' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='19' cy='143' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='19' cy='134' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='19' cy='125' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M48 300 Q42 213 48 166' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='48' cy='166' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='157' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='48' cy='148' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='139' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='48' cy='130' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='48' cy='121' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='48' cy='112' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M70 300 Q73 216 70 172' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='70' cy='172' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='163' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='70' cy='154' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='145' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='70' cy='136' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='70' cy='127' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='70' cy='118' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M95 300 Q103 213 95 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='95' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='95' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='95' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='95' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='95' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M113 300 Q107 212 113 164' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='113' cy='164' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='155' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='113' cy='146' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='137' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='113' cy='128' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='113' cy='119' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='113' cy='110' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M140 300 Q134 236 140 213' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='140' cy='213' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='204' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='140' cy='195' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='186' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='140' cy='177' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='140' cy='168' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='140' cy='159' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M161 300 Q166 215 161 171' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='161' cy='171' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='162' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='161' cy='153' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='144' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='161' cy='135' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='161' cy='126' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='161' cy='117' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M182 300 Q181 217 182 175' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='182' cy='175' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='166' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='182' cy='157' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='148' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='182' cy='139' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='182' cy='130' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='182' cy='121' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M216 300 Q220 213 216 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='216' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='216' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='216' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='216' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='216' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M230 300 Q223 224 230 188' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='230' cy='188' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='179' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='230' cy='170' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='161' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='230' cy='152' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='230' cy='143' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='230' cy='134' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M262 300 Q263 218 262 177' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='262' cy='177' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='168' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='262' cy='159' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='150' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='262' cy='141' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='262' cy='132' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='262' cy='123' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M284 300 Q279 219 284 178' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='284' cy='178' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='169' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='284' cy='160' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='151' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='284' cy='142' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='284' cy='133' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='284' cy='124' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M311 300 Q308 229 311 199' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='311' cy='199' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='190' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='311' cy='181' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='172' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='311' cy='163' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='311' cy='154' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='311' cy='145' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M327 300 Q330 222 327 184' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='327' cy='184' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='175' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='327' cy='166' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='157' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='327' cy='148' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='327' cy='139' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='327' cy='130' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M351 300 Q345 245 351 230' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='351' cy='230' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='221' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='351' cy='212' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='203' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='351' cy='194' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='351' cy='185' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='351' cy='176' rx='4.6' ry='6' fill='#F4F6FF'/><path d='M383 300 Q381 213 383 167' stroke='#3E7D3A' stroke-width='3' fill='none'/><ellipse cx='383' cy='167' rx='13.0' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='158' rx='11.6' ry='6' fill='#3451C7'/><ellipse cx='383' cy='149' rx='10.2' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='140' rx='8.8' ry='6' fill='#3451C7'/><ellipse cx='383' cy='131' rx='7.4' ry='6' fill='#4B6BE0'/><ellipse cx='383' cy='122' rx='6.0' ry='6' fill='#3451C7'/><ellipse cx='383' cy='113' rx='4.6' ry='6' fill='#F4F6FF'/>"}];
-const PIC_BY={};PICS.forEach(p=>PIC_BY[p.id]=p);
-const picSVG=p=>p.src?'<img class="pic-i" src="'+p.src+'" alt="" draggable="false">':'<svg class="pic-i" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+p.s+'</svg>';
-
 /* ---------- state ---------- */
+// The student's dashboard starts with the three personal widgets only;
+// every section waits in "All sections" below until it is dragged up.
 const STARTER=[
-  // Favourites on the left, an open column, Ask across the top right with
-  // the two reference sections tucked under it.
-  {uid:'a',type:'pins',refs:['Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Academics & Classes||Academic Calendar','UT Essentials||UT Print (My Print Center)','Academics & Classes||Room Reservations'],col:0,row:0,w:1,h:2,tone:'accent'},
-  {uid:'b',type:'ask',ref:null,col:2,row:0,w:2,h:2,tone:'ink'},
-  {uid:'c',type:'section',ref:'Academics & Classes',col:2,row:2,w:1,h:2,tone:'plain'},
-  {uid:'d',type:'section',ref:'Tuition & Financial Aid',col:3,row:2,w:1,h:2,tone:'plain'}
+  {uid:'a',type:'ask',  ref:null,col:0,row:0,w:2,h:2,tone:'plain'},
+  {uid:'c',type:'pins', refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & “What I Owe”','UT Essentials||UT Email (Office 365)'],col:2,row:0,w:2,h:2,tone:'accent'}
 ];
-let tiles=load(),seq=Date.now();
-if(store.get('lhl-me-cal')!=='1'){
-  store.set('lhl-me-cal','1');
-  if(!tiles.some(t=>t.type==='cal'))tiles.push({uid:'cal0',type:'cal',ref:null,col:0,row:tiles.reduce((n,t)=>Math.max(n,t.row+t.h),0),w:2,h:2,tone:'plain'});
-}
-const uid=()=>'t'+(++seq).toString(36);
-const WIDGET=t=>t==='events'||t==='today';
+// The order "All sections" shows: the everyday six first, then the rest as the data lists them.
+const CAT_FIRST=[];
+const TODAY_MAX=4;
+// Helpers first: load() calls ok(), which needs WIDGET. Loading before these were
+// defined threw inside load()'s try, so every saved layout silently reset to the starter.
+const WIDGET=t=>t==='events'||t==='today'||t==='cal'||t==='ask';
 const pinsTile=()=>tiles.filter(t=>t.type==='pins')[0];
-const has=(t,r)=>t==='link'
-  ? !!(pinsTile()&&pinsTile().refs.indexOf(r)>=0)
-  : tiles.some(x=>x.type===t&&x.ref===r);
+const isFav=r=>!!(pinsTile()&&pinsTile().refs.indexOf(r)>=0);
+const findTile=(t,r)=>tiles.filter(x=>x.type===t&&(WIDGET(t)||x.ref===r))[0];
+const has=(t,r)=>!!findTile(t,r);
+let tiles=load(),seq=Date.now();
+const uid=()=>'t'+(++seq).toString(36);
 
 function ok(t){
   if(!t||typeof t!=='object')return false;
-  if(WIDGET(t.type)||t.type==='ask'||t.type==='cal')return true;
+  if(WIDGET(t.type))return true;
   if(t.type==='pic')return !!(PIC_BY[t.ref]||(typeof t.src==='string'&&t.src.indexOf('data:image/')===0));
   if(t.type==='section')return !!BY_TITLE[t.ref];
-  // Self-healing: drop refs that no longer resolve, retire the tile when empty.
-  if(t.type==='pins'){t.refs=(t.refs||[]).filter(r=>linkByRef(r));return t.refs.length>0;}
+  if(t.type==='link')return !!linkByRef(t.ref);
+  // Self-healing: drop refs that no longer resolve. Favorites stays even when empty.
+  if(t.type==='pins'){t.refs=(t.refs||[]).filter(r=>linkByRef(r));return true;}
   return false;
 }
 function normalize(t){
-  if(t.order&&!Array.isArray(t.order))delete t.order;
-  t.w=clamp(t.w|0||1,minSpan(t),maxSpan(t));
-  t.h=clamp(t.h|0||1,minSpan(t),maxSpan(t));
+  t.w=clamp(t.w|0||1,minS(t),MAXW);
+  t.h=clamp(t.h|0||1,minS(t),MAXH);
   t.col=clamp(t.col|0,0,10);
   t.row=clamp(t.row|0,0,MAXROWS);
   if(!TONES.includes(t.tone))t.tone='plain';
@@ -870,14 +986,15 @@ function load(){
     const raw=store.get(KEY);
     if(!raw)return STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));
     const p=JSON.parse(raw);
-    const clean=Array.isArray(p)?p.filter(ok).map(normalize):[];
+    // saved boards keep their reading order: top to bottom, left to right
+    const clean=Array.isArray(p)?p.filter(ok).map(normalize).sort((a,b)=>(a.row-b.row)||(a.col-b.col)):[];
     return clean.length?clean:STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));
   }catch(e){return STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));}
 }
 /* ---------- favourites shared with the general page ----------
    index.html keys a link "cat|name" and this page "Section||Label", but both
    point at the same URL, so a list of URLs is the common ground. */
-const SHARED_FAV='lhl-favs-v1';
+const SHARED_FAV='lhl-favs-v1', FAV_SEEDED='lhl-favs-seeded-me';
 const REF_BY_URL={};INDEX.forEach(i=>{if(!REF_BY_URL[i.url])REF_BY_URL[i.url]=i.ref;});
 function sharedRead(){
   try{const raw=localStorage.getItem(SHARED_FAV);if(!raw)return null;
@@ -887,118 +1004,93 @@ function sharedWrite(urls){
   try{localStorage.setItem(SHARED_FAV,JSON.stringify([...new Set(urls.filter(Boolean))]));}catch(e){}
 }
 function pushShared(){
-  const p=pinsTile();
-  if(!p)return;
+  const p=pinsTile();if(!p)return;
   sharedWrite(p.refs.map(r=>{const l=linkByRef(r);return l&&l.url;}));
 }
 /* The shared list wins on load, so a star removed on the general page is gone
    from the board too. The exception is first contact: until this board has
    contributed its own pins once, the lists are merged rather than replaced. */
-const FAV_SEEDED='lhl-favs-seeded-me';
 function pullShared(){
-  const shared=sharedRead();
-  const p=pinsTile();
+  const shared=sharedRead(),p=pinsTile();
   const mine=p?p.refs.map(r=>{const l=linkByRef(r);return l&&l.url;}).filter(Boolean):[];
-  const seeded=store.get(FAV_SEEDED)==='1';
   let urls;
-  if(shared===null||!seeded){
+  if(shared===null||store.get(FAV_SEEDED)!=='1'){
     urls=(shared||[]).slice();
     mine.forEach(u=>{if(urls.indexOf(u)<0)urls.push(u);});
-    sharedWrite(urls);
-    store.set(FAV_SEEDED,'1');
-  }else{
-    urls=shared;
-  }
+    sharedWrite(urls);store.set(FAV_SEEDED,'1');
+  }else urls=shared;
   const refs=[];
   urls.forEach(u=>{const r=REF_BY_URL[u];if(r&&refs.indexOf(r)<0)refs.push(r);});
-  if(!p){
-    if(!refs.length)return;
-    const at=freeCell(1,1);
-    tiles.push({uid:uid(),type:'pins',refs:refs,col:at.col,row:at.row,w:1,h:2,tone:'accent'});
-    return;
-  }
-  p.refs=refs;
-  if(!p.refs.length)tiles=tiles.filter(t=>t!==p);
+  if(p)p.refs=refs;
+  else if(refs.length)tiles.push({uid:uid(),type:'pins',refs:refs,col:0,row:0,w:2,h:2,tone:'accent'});
 }
 function save(){try{store.set(KEY,JSON.stringify(tiles));pushShared();}catch(e){}}
 
-/* ---------- occupancy ----------
-   Placement is kept where the student put it; a tile only moves when
-   something else genuinely overlaps it, and then only downward. Holes are
-   left alone on purpose - the cell outlines show they are open. */
+/* ---------- layout: an ordered list that packs itself ----------
+   The board is a list in reading order. Each tile takes the first spot it fits,
+   scanning left to right then down, so gaps close on their own and the board
+   rearranges itself whenever a tile is moved, added, removed or resized. */
 const hits=(a,b)=>a.col<b.col+b.w&&b.col<a.col+a.w&&a.row<b.row+b.h&&b.row<a.row+a.h;
-function settle(priority){
-  const cols=columns();
-  const order=tiles.slice().sort((a,b)=>(a.row-b.row)||(a.col-b.col));
-  if(priority){
-    const i=order.indexOf(priority);
-    if(i>0){order.splice(i,1);order.unshift(priority);}
-  }
-  const placed=[];
-  order.forEach(t=>{
-    t.w=clamp(t.w,Math.min(minSpan(t),cols),Math.min(maxSpan(t),cols));
-    t.h=clamp(t.h,minSpan(t),maxSpan(t));
-    t.col=clamp(t.col,0,cols-t.w);
-    let r=clamp(t.row,0,MAXROWS);
-    let guard=0;
-    while(placed.some(p=>hits({col:t.col,row:r,w:t.w,h:t.h},p))&&guard++<MAXROWS)r++;
-    t.row=r;
-    placed.push({col:t.col,row:r,w:t.w,h:t.h});
+const W=t=>Math.min(t.w,columns());
+function pack(list){
+  const cols=columns(),occ=[];
+  const free=(c,r,w,h)=>{for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)if(occ[y]&&occ[y][x])return false;return true;};
+  list.forEach(t=>{
+    t.w=clamp(t.w,minS(t),MAXW);t.h=clamp(t.h,minS(t),MAXH);
+    const w=Math.min(t.w,cols);
+    for(let r=0;;r++){
+      let c=0;
+      for(;c<=cols-w;c++)if(free(c,r,w,t.h))break;
+      if(c<=cols-w){
+        t.col=c;t.row=r;
+        for(let y=r;y<r+t.h;y++){occ[y]=occ[y]||[];for(let x=c;x<c+w;x++)occ[y][x]=1;}
+        break;
+      }
+    }
   });
 }
+function settle(){pack(tiles);}
 function rowsUsed(){return tiles.reduce((n,t)=>Math.max(n,t.row+t.h),0);}
 
-const ICON_AS={'Academics & Classes':'Academics','MBA Academics':'Academics','Registration & Records':'Student request forms','Tuition & Financial Aid':'Admin','MBA Tuition & Aid':'Admin',
-  'Clubs, Greek & Campus Life':'Team dynamics & collaboration','MBA Clubs & Community':'Team dynamics & collaboration','Longhorn Sports':'@sports','Housing & Dining':'@home',
-  'Health & Safety':'Health, access & student support','UT Essentials':'Student essentials','Fall Admits':'Onboarding & campus logistics','MBA Fall Admits':'Onboarding & campus logistics',
-  'MBA Global & Study Abroad':'@globe','MBA Entrepreneurship':'Innovation ecosystem','MBA Careers':'Career development & resources','MBA Prospectives':'Handbook & degree plan'};
-Object.assign(ICON_AS,{"Academics & Classes": "Academics", "Registration & Records": "Student request forms", "Tuition & Financial Aid": "Admin", "Clubs, Greek & Campus Life": "Team dynamics & collaboration", "Entrepreneurship": "Innovation ecosystem", "Longhorn Sports": "@sports", "Housing & Dining": "@home", "Transportation & Campus": "Onboarding & campus logistics", "Health & Safety": "Health, access & student support", "UT Essentials": "Student essentials", "MBA Academics & Classes": "Academics", "MBA Registration & Records": "Student request forms", "MBA Tuition & Aid": "Admin", "MBA Clubs & Community": "Team dynamics & collaboration", "MBA Global & Study Abroad": "@globe", "MBA Entrepreneurship": "Innovation ecosystem", "MBA Careers": "Career development & resources", "MBA Transportation & Campus": "Onboarding & campus logistics", "MBA UT Essentials": "Student essentials", "MBA UT News & Sports": "@sports", "MBA For Prospectives": "Handbook & degree plan", "MechE Academic Resources": "Student request forms", "MechE Careers & experience": "Career development & resources", "MechE Design & Build Teams": "Harvard ManageMentor", "MechE Professional Societies & Communities": "Team dynamics & collaboration", "MechE Texas Inventionworks": "Innovation ecosystem", "MechE Equipment training": "Library & research"});
-const ICONS={"@cal":{"c":"#FF3B30","p":"<path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/><path d='M8 14h.01'/><path d='M12 14h.01'/><path d='M16 14h.01'/><path d='M8 18h.01'/><path d='M12 18h.01'/><path d='M16 18h.01'/>"},"@pic":{"c":"#A24D12","p":"<rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/>"},"@ask":{"c":"#A24D12","p":"<path d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/>"},"@sports":{"c":"#A24D12","p":"<path d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/><path d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/><path d='M4 22h16'/><path d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/><path d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/><path d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/>"},"@home":{"c":"#32ADE6","p":"<path d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/><path d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>"},"@globe":{"c":"#30B0C7","p":"<circle cx='12' cy='12' r='10'/><path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/><path d='M2 12h20'/>"},"Academics": {"c": "#5856D6", "p": "<path d='m16 6 4 14'/><path d='M12 6v14'/><path d='M8 8v12'/><path d='M4 4v16'/>"}, "Campus life": {"c": "#34C759", "p": "<path d='M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z'/><path d='M7 16v6'/><path d='M13 19v3'/><path d='M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5'/>"}, "Admin": {"c": "#8E8E93", "p": "<line x1='3' x2='21' y1='22' y2='22'/><line x1='6' x2='6' y1='18' y2='11'/><line x1='10' x2='10' y1='18' y2='11'/><line x1='14' x2='14' y1='18' y2='11'/><line x1='18' x2='18' y1='18' y2='11'/><polygon points='12 2 20 7 4 7'/>"},"Program calendars and schedules":{"c":"#FF3B30","p":"<path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/><path d='M8 14h.01'/><path d='M12 14h.01'/><path d='M16 14h.01'/><path d='M8 18h.01'/><path d='M12 18h.01'/><path d='M16 18h.01'/>"},"Advising & appointments":{"c":"#007AFF","p":"<path d='M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z'/><path d='M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'/>"},"Team dynamics & collaboration":{"c":"#5856D6","p":"<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/>"},"Student request forms":{"c":"#FF9500","p":"<rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/>"},"Library & research":{"c":"#A2845E","p":"<path d='M12 7v14'/><path d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/>"},"Student essentials":{"c":"#34C759","p":"<path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/>"},"Harvard Business Publishing":{"c":"#AF52DE","p":"<path d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2'/><path d='M18 14h-8'/><path d='M15 18h-5'/><path d='M10 6h8v4h-8V6Z'/>"},"Harvard ManageMentor":{"c":"#30B0C7","p":"<line x1='10' x2='14' y1='2' y2='2'/><line x1='12' x2='15' y1='14' y2='11'/><circle cx='12' cy='14' r='8'/>"},"Innovation ecosystem":{"c":"#FFB800","p":"<path d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/><path d='M9 18h6'/><path d='M10 22h4'/>"},"Military student resources":{"c":"#5E7D4B","p":"<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/>"},"Handbook & degree plan":{"c":"#FF2D55","p":"<path d='M10 2v8l3-3 3 3V2'/><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20'/>"},"Onboarding & campus logistics":{"c":"#32ADE6","p":"<path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/><circle cx='12' cy='10' r='3'/>"},"Health, access & student support":{"c":"#FF375F","p":"<path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/><path d='M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27'/>"},"Career development & resources":{"c":"#8E8E93","p":"<path d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/><rect width='20' height='14' x='2' y='6' rx='2'/>"},"@events":{"c":"#FF3B30","p":"<path d='M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5'/><path d='M16 2v4'/><path d='M8 2v4'/><path d='M3 10h5'/><path d='M17.5 17.5 16 16.3V14'/><circle cx='16' cy='16' r='6'/>"},"@today":{"c":"#FF9500","p":"<circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/>"},"@pins":{"c":"#FFB800","p":"<path d='M12 17v5'/><path d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/>"},"@chev":{"c":"","p":"<path d='m9 18 6-6-6-6'/>"}};
+const ICON_AS={"Academics & Classes": "Academics", "Registration & Records": "Student request forms", "Tuition & Financial Aid": "Admin", "Clubs, Greek & Campus Life": "Team dynamics & collaboration", "Entrepreneurship": "Innovation ecosystem", "Longhorn Sports": "@sports", "Housing & Dining": "@home", "Transportation & Campus": "Onboarding & campus logistics", "Health & Safety": "Health, access & student support", "UT Essentials": "Student essentials", "MBA Academics & Classes": "Academics", "MBA Registration & Records": "Student request forms", "MBA Tuition & Aid": "Admin", "MBA Clubs & Community": "Team dynamics & collaboration", "MBA Global & Study Abroad": "@globe", "MBA Entrepreneurship": "Innovation ecosystem", "MBA Careers": "Career development & resources", "MBA Transportation & Campus": "Onboarding & campus logistics", "MBA UT Essentials": "Student essentials", "MBA UT News & Sports": "@sports", "MBA For Prospectives": "Handbook & degree plan", "MechE Academic Resources": "Student request forms", "MechE Careers & experience": "Career development & resources", "MechE Design & Build Teams": "Harvard ManageMentor", "MechE Professional Societies & Communities": "Team dynamics & collaboration", "MechE Texas Inventionworks": "Innovation ecosystem", "MechE Equipment training": "Library & research"};
+const ICONS={"@cal":{"c":"#FF3B30","p":"<path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/><path d='M8 14h.01'/><path d='M12 14h.01'/><path d='M16 14h.01'/><path d='M8 18h.01'/><path d='M12 18h.01'/><path d='M16 18h.01'/>"},"@pic":{"c":"#BF5700","p":"<rect width='18' height='18' x='3' y='3' rx='2'/><circle cx='9' cy='9' r='2'/><path d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/>"},"@ask":{"c":"#BF5700","p":"<path d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/>"},"@sports":{"c":"#BF5700","p":"<path d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/><path d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/><path d='M4 22h16'/><path d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/><path d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/><path d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/>"},"@home":{"c":"#32ADE6","p":"<path d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/><path d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>"},"@globe":{"c":"#30B0C7","p":"<circle cx='12' cy='12' r='10'/><path d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/><path d='M2 12h20'/>"},"Academics": {"c": "#5856D6", "p": "<path d='m16 6 4 14'/><path d='M12 6v14'/><path d='M8 8v12'/><path d='M4 4v16'/>"}, "Campus life": {"c": "#34C759", "p": "<path d='M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z'/><path d='M7 16v6'/><path d='M13 19v3'/><path d='M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5'/>"}, "Admin": {"c": "#8E8E93", "p": "<line x1='3' x2='21' y1='22' y2='22'/><line x1='6' x2='6' y1='18' y2='11'/><line x1='10' x2='10' y1='18' y2='11'/><line x1='14' x2='14' y1='18' y2='11'/><line x1='18' x2='18' y1='18' y2='11'/><polygon points='12 2 20 7 4 7'/>"},"Program calendars and schedules":{"c":"#FF3B30","p":"<path d='M8 2v4'/><path d='M16 2v4'/><rect width='18' height='18' x='3' y='4' rx='2'/><path d='M3 10h18'/><path d='M8 14h.01'/><path d='M12 14h.01'/><path d='M16 14h.01'/><path d='M8 18h.01'/><path d='M12 18h.01'/><path d='M16 18h.01'/>"},"Advising & appointments":{"c":"#007AFF","p":"<path d='M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z'/><path d='M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1'/>"},"Team dynamics & collaboration":{"c":"#5856D6","p":"<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/>"},"Student request forms":{"c":"#FF9500","p":"<rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/>"},"Library & research":{"c":"#A2845E","p":"<path d='M12 7v14'/><path d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/>"},"Student essentials":{"c":"#34C759","p":"<path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/>"},"Harvard Business Publishing":{"c":"#AF52DE","p":"<path d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2'/><path d='M18 14h-8'/><path d='M15 18h-5'/><path d='M10 6h8v4h-8V6Z'/>"},"Harvard ManageMentor":{"c":"#30B0C7","p":"<line x1='10' x2='14' y1='2' y2='2'/><line x1='12' x2='15' y1='14' y2='11'/><circle cx='12' cy='14' r='8'/>"},"Innovation ecosystem":{"c":"#FFB800","p":"<path d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/><path d='M9 18h6'/><path d='M10 22h4'/>"},"Military student resources":{"c":"#5E7D4B","p":"<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/>"},"Handbook & degree plan":{"c":"#FF2D55","p":"<path d='M10 2v8l3-3 3 3V2'/><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20'/>"},"Onboarding & campus logistics":{"c":"#32ADE6","p":"<path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/><circle cx='12' cy='10' r='3'/>"},"Health, access & student support":{"c":"#FF375F","p":"<path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/><path d='M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27'/>"},"Career development & resources":{"c":"#8E8E93","p":"<path d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/><rect width='20' height='14' x='2' y='6' rx='2'/>"},"@events":{"c":"#FF3B30","p":"<path d='M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5'/><path d='M16 2v4'/><path d='M8 2v4'/><path d='M3 10h5'/><path d='M17.5 17.5 16 16.3V14'/><circle cx='16' cy='16' r='6'/>"},"@today":{"c":"#FF9500","p":"<circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/>"},"@pins":{"c":"#FFB800","p":"<path d='M12 17v5'/><path d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/>"},"@chev":{"c":"","p":"<path d='m9 18 6-6-6-6'/>"}};
 function iconFor(t){
-  const k=t.type==='section'?(ICON_AS[t.ref]||t.ref):'@'+t.type,ic=ICONS[k]||ICONS['@pins'];
+  const k0=t.type==='section'?t.ref:t.type==='link'?String(t.ref).split('||')[0]:'@'+t.type,k=ICON_AS[k0]||k0,ic=ICONS[k]||ICONS['@pins'];
   return '<span class="t-ic" style="background:'+ic.c+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+ic.p+'</svg></span>';
 }
 const I={
   tone:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>',
-  x:'<svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+  x:'<svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  size:'<svg viewBox="0 0 24 24" fill="none"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
 /* ---------- how many rows of content fit a given size ---------- */
-// link columns inside a tile: one per cell on a wide screen, fewer in a narrow panel so labels stay readable
-function lcols(t){return window.innerWidth<900?Math.ceil(t.w/2):t.w;}
 function capFor(t){
   const inner=t.h*ROW+(t.h-1)*GAP;
-  if(WIDGET(t.type))return Math.max(1,Math.floor((inner-60)/46))*t.w;
-  return Math.max(1,Math.floor((inner-62)/30))*lcols(t);
+  if(t.type==='today')return Math.max(1,Math.floor((inner-60)/46)); // one full-width list
+  if(WIDGET(t.type))return Math.max(1,Math.floor((inner-60)/46))*W(t);
+  return Math.max(1,Math.floor((inner-62)/30))*W(t);
 }
 
 /* ---------- rendering ---------- */
+/* Right now shows the next few events (up to TODAY_MAX, as many as its size fits);
+   Upcoming picks up where Right now stops, so the two never repeat each other. */
+function todayCount(){
+  const t=tiles.filter(x=>x.type==='today')[0];
+  return t?Math.min(TODAY_MAX,capFor(t),upcoming().length):0;
+}
 function meta(t){
-  if(t.type==='events')return{h:'Upcoming',s:upcoming().length+' ahead'};
-  if(t.type==='today') return{h:'Right now',s:''};
-  if(t.type==='ask')   return{h:'Ask',s:'Answers from every Longhorn Links page'};
-  if(t.type==='pins')  return{h:'Favorites',s:t.refs.length+' saved on this device'};
+  if(t.type==='events'){const k=Math.max(0,upcoming().length-todayCount());return{h:'Upcoming',s:k+' ahead'+(todayCount()?' after Right now':'')};}
+  if(t.type==='today') {const k=todayCount();return{h:'Right now',s:k?'Next '+k+(k===1?' event':' events'):'Nothing scheduled'};}
+  if(t.type==='pins')  return{h:'Favorites',s:t.refs.length?t.refs.length+' saved on this device':'Nothing saved yet'};
+  if(t.type==='link')  {const l=linkByRef(t.ref);return{h:l.label,s:l.section};}
   const k=linksOf(t).length,hid=hiddenOf(t).length;
-  return{h:t.ref,s:k+(k===1?' link':' links')+(hid?' · '+hid+' removed':'')};
+  return{h:t.ref,s:hid?hid+' removed':''};   // the ⌄ N more row replaces the link count
 }
 const hiddenOf=t=>Array.isArray(t.hidden)?t.hidden:[];
-const orderOf=t=>Array.isArray(t.order)?t.order:[];
-/* A tile shows only the links that fit, so which ones come first matters.
-   t.order lists labels the student has arranged; anything not in it keeps
-   its catalog position behind them, which means a link added to the
-   catalog later still turns up rather than being stranded. */
-function linksOf(t){
-  const items=(BY_TITLE[t.ref].items||[]).filter(i=>hiddenOf(t).indexOf(i.label)<0);
-  const ord=orderOf(t);
-  if(!ord.length)return items;
-  const left={};items.forEach(i=>{left[i.label]=i;});
-  const out=[];
-  ord.forEach(l=>{if(left[l]){out.push(left[l]);delete left[l];}});
-  items.forEach(i=>{if(left[i.label])out.push(i);});
-  return out;
-}
+const linksOf=t=>(BY_TITLE[t.ref].items||[]).filter(i=>hiddenOf(t).indexOf(i.label)<0);
 function secRowHTML(i){
-  return '<div class="r pin" data-row="'+esc(i.label)+'"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
+  return '<div class="r pin"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
     '<span>'+esc(i.label)+'</span><em>&#8599;</em></a>'+
     '<button class="unpin" data-a="hide" data-label="'+esc(i.label)+'" aria-label="Remove '+esc(i.label)+' from this tile" title="Remove from this tile">&times;</button></div>';
 }
@@ -1008,12 +1100,12 @@ function rowHTML(label,url){
 function pinRowHTML(ref){
   const l=linkByRef(ref);
   if(!l)return '';
-  return '<div class="r pin" data-row="'+esc(ref)+'"><a class="pin-a" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+
+  return '<div class="r pin"><a class="pin-a" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+
     '<span>'+esc(l.label)+'</span><em>&#8599;</em></a>'+
     '<button class="unpin" data-a="unpin" data-ref="'+esc(ref)+'" aria-label="Unpin '+esc(l.label)+'" title="Unpin">&times;</button></div>';
 }
 function evHTML(e){
-  const chip='<span class="ev-d"><small>'+(isNow(e)?'NOW':esc(e.month))+'</small><b>'+esc(e.day)+'</b></span>';
+  const chip='<span class="ev-d'+(String(e.day).indexOf('\u2013')>=0?' rng':'')+'"><small>'+(isNow(e)?'NOW':esc(e.month))+'</small><b>'+esc(e.day)+'</b></span>';
   const body='<span class="ev-c"><b>'+esc(e.title)+'</b><small>'+esc([e.time,e.where].filter(Boolean).join(' · ')||e.kind)+'</small></span>';
   return e.url?'<a class="ev" href="'+esc(e.url)+'" target="_blank" rel="noopener">'+chip+body+'</a>'
               :'<div class="ev">'+chip+body+'</div>';
@@ -1021,315 +1113,29 @@ function evHTML(e){
 function bodyHTML(t,n){
   if(t.type==='section'){
     const l=linksOf(t);
-    return l.length?l.slice(0,n).map(secRowHTML).join(''):'<div class="t-foot">Every link is removed. Open the title to add them back.</div>';
+    if(!l.length)return '<div class="t-foot">Every link is removed. Open the title to add them back.</div>';
+    if(t.open)return l.map(secRowHTML).join('')+moreRowHTML(true,0);
+    if(l.length<=n)return l.map(secRowHTML).join('');
+    const per=Math.max(1,Math.floor(n/W(t)));             // link lines that fit
+    const show=Math.max(1,(per-1)*W(t));                  // keep the last full line for the more row
+    return l.slice(0,show).map(secRowHTML).join('')+moreRowHTML(false,l.length-show);
   }
-  if(t.type==='pins')return t.refs.slice(0,n).map(pinRowHTML).join('');
+  if(t.type==='pins')return t.refs.length?t.refs.slice(0,n).map(pinRowHTML).join(''):'<div class="t-foot">Star a link in Add tiles or search to save it here.</div>';
+  if(t.type==='link'){const l=linkByRef(t.ref);return rowHTML('Open link',l.url);}
   if(t.type==='events'){
-    const l=upcoming().slice(0,n);
-    return l.length?l.map(evHTML).join(''):'<div class="t-foot">Nothing upcoming.</div>';
+    const skip=todayCount(),l=upcoming().slice(skip,skip+n);
+    return l.length?l.map(evHTML).join(''):'<div class="t-foot">'+(skip?'Nothing else coming up.':'Nothing upcoming.')+'</div>';
   }
-  const now=DATA.events.filter(isNow);
-  return (now.length?now:upcoming()).slice(0,n).map(evHTML).join('');
-}
-/* ---------- month calendar ----------
-   A month at a glance. Small (2x2) it marks the days that have something on;
-   pulled out to 3x3 or 4x4 the day cells are big enough to name the events. */
-let calOff=0;
-const calMonth=()=>new Date(today.getFullYear(),today.getMonth()+calOff,1);
-const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-function eventsOn(d){return DATA.events.filter(e=>{const s=evStart(e),x=evEnd(e);return !!s&&s<=d&&x>=d;});}
-function calHTML(t){
-  const m=calMonth(),y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1-m.getDay());
-  const weeks=Math.ceil((m.getDay()+new Date(y,mo+1,0).getDate())/7);
-  const inner=t.h*ROW+(t.h-1)*GAP,cellH=(inner-78)/weeks,roomy=t.w>=3&&cellH>=44;
-  const chips=roomy?Math.max(1,Math.floor((cellH-26)/26)):0,tk=dayKey(mid(today));
-  let cells='SMTWTFS'.split('').map(c=>'<div class="cal-w">'+c+'</div>').join('');
-  for(let i=0;i<weeks*7;i++){
-    const d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+i),ev=eventsOn(d);
-    const out=d.getMonth()!==mo,cls='cal-d'+(out?' out':'')+(dayKey(d)===tk?' now':'')+(i>=(weeks-1)*7?' last':'');
-    if(out){cells+='<div class="'+cls+'"></div>';continue;}
-    let inside='<span class="cal-n">'+d.getDate()+'</span>';
-    if(ev.length&&roomy){
-      const show=ev.length>chips?Math.max(1,chips-1):ev.length;
-      inside+=ev.slice(0,show).map(e=>'<span class="cal-e'+(ev.length===1&&cellH>=74?' wrap':'')+'">'+esc(e.short||e.title)+'</span>').join('')+
-        (ev.length>show?'<span class="cal-m">+'+(ev.length-show)+' more</span>':'');
-    }else if(ev.length)inside+='<span class="cal-dot"></span>';
-    cells+=ev.length
-      ? '<button type="button" class="'+cls+'" data-a="calday" data-d="'+d.getTime()+'" aria-label="'+esc(d.toLocaleDateString('en-US',{month:'long',day:'numeric'}))+', '+ev.length+(ev.length===1?' event':' events')+'">'+inside+'</button>'
-      : '<div class="'+cls+'">'+inside+'</div>';
-  }
-  const arrow=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'m15 18-6-6 6-6':'m9 18 6-6-6-6')+'"/></svg>';
-  return '<article class="t cal '+t.tone+(roomy?' roomy':'')+'" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+t.w+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
-    '<div class="t-h">'+iconFor(t)+'<div class="t-h-c"><div class="cal-h"><h3>'+esc(m.toLocaleDateString('en-US',{month:'long',year:'numeric'}))+'</h3>'+
-    '<button class="cal-nav" data-a="calprev" aria-label="Previous month">'+arrow(-1)+'</button>'+
-    '<button class="cal-nav" data-a="calnext" aria-label="Next month">'+arrow(1)+'</button>'+
-    (calOff?'<button class="cal-nav txt" data-a="caltoday">Today</button>':'')+'</div></div>'+
-    '<span class="tools"><button class="tool" data-a="tone" aria-label="Change tile colour" title="Change colour">'+I.tone+'</button>'+
-    '<button class="tool" data-a="del" aria-label="Remove tile" title="Remove tile">'+I.x+'</button></span></div>'+
-    '<div class="cal-b">'+cells+'</div><div class="nib" data-size title="Drag to resize"><i></i></div></article>';
-}
-function openDaySheet(ms){
-  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
-  const d=new Date(Number(ms)),ev=eventsOn(d);
-  sheetUid=null;
-  if($('sheetKind'))$('sheetKind').textContent='Calendar';
-  $('sheetTitle').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-  $('sheetSub').textContent=ev.length+(ev.length===1?' thing on':' things on');
-  $('sheetBody').innerHTML=ev.map(evHTML).join('');
-  s.hidden=false;sc.hidden=false;
-  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
-}
-
-/* ---------- Ask: the old Ask page, now a tile ----------
-   The tile hands the question to the full assistant at /ask/?q=, which
-   answers through /api/lhl-chat. */
-let askQ='',askA=[];
-const ASK_TRY=['Where do I pay tuition?','Register for classes','Book a study room','Football tickets'];
-const ASK_STOP={the:1,a:1,an:1,for:1,to:1,me:1,my:1,i:1,of:1,in:1,on:1,do:1,how:1,where:1,what:1,is:1,can:1,ut:1,find:1,get:1,and:1,or:1,at:1,with:1,need:1,want:1,there:1,are:1,it:1,when:1,who:1,does:1};
-const ASK_SYN={pay:['tuition','owe','payment'],bill:['tuition','owe','billing'],money:['tuition','aid'],loan:['financial aid'],fafsa:['financial aid'],dorm:['housing','residence'],food:['dining'],eat:['dining'],
-  class:['course','register'],classes:['course','register'],enroll:['register'],grades:['grade','canvas'],homework:['canvas'],gym:['recsports'],shots:['immunization'],vaccine:['immunization'],doctor:['health'],
-  therapy:['counseling'],club:['org'],clubs:['org'],job:['jobs','career'],jobs:['career'],internship:['career'],login:['eid','duo'],password:['eid'],wifi:['vpn','it@ut'],bus:['shuttle'],car:['parking'],
-  lawyer:['legal'],room:['reservation','libraries'],veteran:['gi bill','military'],startup:['entrepreneur','venture'],abroad:['global','exchange'],advisor:['advising'],tickets:['ticket'],game:['football','sports']};
-function askFind(q){
-  const ws=String(q).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>1&&!ASK_STOP[w]);
-  if(!ws.length)return [];
-  const seen={},out=[];
-  INDEX.forEach(i=>{
-    const lab=i.label.toLowerCase(),sec=i.section.toLowerCase();let s=0;
-    ws.forEach(w=>{
-      const st=w.length>4?w.replace(/(ing|es|s)$/,''):w;
-      [st].concat(ASK_SYN[w]||[]).forEach((a,k)=>{if(lab.indexOf(a)>=0)s+=k?2:3;else if(sec.indexOf(a)>=0)s+=1;});
-    });
-    if(s>0&&!seen[i.url]){seen[i.url]=1;out.push({s:s,i:i});}
-  });
-  return out.sort((a,b)=>b.s-a.s).slice(0,12).map(x=>x.i);
-}
-function askRowHTML(i){
-  return '<div class="r pin"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
-    '<span>'+esc(i.label)+'</span><em>&#8599;</em></a>'+
-    '<button class="unpin add" data-a="pinask" data-ref="'+esc(i.ref)+'" aria-label="Pin '+esc(i.label)+' to Favorites" title="Pin to Favorites">+</button></div>';
-}
-function askHTML(t){
-  let out='<form class="ask" data-ask><input type="text" name="q" placeholder="Ask anything about UT" aria-label="Ask a question" autocomplete="off" value="'+esc(askQ)+'">'+
-    '<button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button></form>';
-  if(t.h<2)return out;
-  if(!askQ)return out+'<div class="ask-chips">'+ASK_TRY.map(q=>'<button type="button" data-a="try" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>'+
-    '<p class="ask-say">Opens the full assistant right here.</p>';
-  if(!askA.length)return out+'<p class="ask-say">Nothing in Longhorn Links matches that yet. Try fewer words.</p>';
-  const n=Math.max(1,Math.floor((t.h*ROW+(t.h-1)*GAP-58-56-26)/28))*t.w;
-  return out+'<p class="ask-say">Best matches'+(askA.length>n?' &middot; '+(askA.length-n)+' more when this tile is bigger':'')+'</p>'+
-    '<div class="ask-list" style="grid-template-columns:repeat('+t.w+',minmax(0,1fr))">'+askA.slice(0,n).map(askRowHTML).join('')+'</div>';
-}
-function askGo(q,t){
-  const v=String(q).trim();
-  if(v)openChat(v);
-}
-
-/* ---------- the assistant ----------
-   Talks to /api/lhl-chat directly. The old build framed the standalone Ask
-   page, which meant fighting that page's own modal layout from the outside
-   and inheriting styling that had nothing to do with this board. This is the
-   same endpoint, rendered in the dashboard's own language. */
-const CHAT_API='/api/lhl-chat';
-let chatHistory=[], chatBusy=false, chatSeq=0, chatOpener=null;
-const CHAT_SID=(function(){
-  // Per-tab and cleared on close, so it measures "asked twice in one sitting"
-  // without following anyone between visits.
-  try{
-    let v=sessionStorage.getItem('lhl-sid');
-    if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));sessionStorage.setItem('lhl-sid',v);}
-    return v;
-  }catch(e){return null;}
-})();
-
-function chatScroll(){const t=$('chatThread');if(t)t.scrollTop=t.scrollHeight;}
-function chatEl(cls,html){const d=document.createElement('div');d.className=cls;if(html!=null)d.innerHTML=html;return d;}
-
-function chatEmpty(){
-  return '<div class="chat-empty"><h4>Ask about UT</h4>'+
-    '<p>Registration, tuition, housing, advising &mdash; anything in the directory.</p>'+
-    '<div class="chat-chips">'+ASK_TRY.map(q=>'<button type="button" data-chat-try="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div></div>';
-}
-function chatReset(){
-  chatHistory=[];
-  const t=$('chatThread');
-  if(t)t.innerHTML=chatEmpty();
-}
-
-/* Paragraphs come back as light markdown with [[rNN]] citations. Everything is
-   escaped first, then only the few marks we understand are reintroduced, so a
-   model response can never inject markup. */
-function chatInline(text,byId){
-  let h=esc(text);
-  h=h.replace(/\[\[([a-z0-9]+)\]\]/gi,(m,id)=>{
-    const r=byId[id.toLowerCase()];
-    return r?'<a class="cite" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>':'';
-  });
-  h=h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
-  return h;
-}
-function chatAnswerHTML(data){
-  const byId={};
-  (data.sources||[]).forEach(r=>{if(r&&r.id)byId[String(r.id).toLowerCase()]=r;});
-  const parts=(data.paragraphs||[]).filter(p=>typeof p==='string'&&p.trim());
-  let html=data.heading?'<h4>'+esc(data.heading)+'</h4>':'';
-  let bullets=[];
-  const flush=()=>{if(bullets.length){html+='<ul>'+bullets.map(b=>'<li>'+b+'</li>').join('')+'</ul>';bullets=[];}};
-  parts.forEach(p=>{
-    const t=p.trim();
-    const m=t.match(/^[-*\u2022]\s+(.*)$/);
-    if(m){bullets.push(chatInline(m[1],byId));return;}
-    flush();
-    html+='<p>'+chatInline(t,byId)+'</p>';
-  });
-  flush();
-  const shown=new Set();
-  (data.paragraphs||[]).join(' ').replace(/\[\[([a-z0-9]+)\]\]/gi,(m,id)=>{shown.add(id.toLowerCase());return m;});
-  const extra=(data.sources||[]).filter(r=>r&&r.url&&!shown.has(String(r.id).toLowerCase()));
-  if(extra.length){
-    html+='<div class="chat-card"><div class="chat-card-k">Also useful</div>'+
-      extra.slice(0,4).map(r=>'<a href="'+esc(r.url)+'" target="_blank" rel="noopener"><span>'+esc(r.name)+'</span><em>&#8599;</em></a>').join('')+'</div>';
-  }
-  return html||'<p>No answer came back for that.</p>';
-}
-
-function chatAsk(q){
-  const t=$('chatThread'); if(!t||chatBusy) return;
-  const question=String(q).trim().slice(0,300);
-  if(!question) return;
-  const empty=t.querySelector('.chat-empty'); if(empty)empty.remove();
-
-  const you=chatEl('msg you','<div class="bub">'+esc(question)+'</div>');
-  t.appendChild(you);
-
-  // Local directory matches land immediately; the model is opt-in from there,
-  // which keeps the common lookup instant and free.
-  const hits=askFind(question);
-  const bot=chatEl('msg bot');
-  if(hits.length){
-    bot.innerHTML='<div class="chat-card"><div class="chat-card-k">Matched instantly from the directory</div>'+
-      hits.slice(0,4).map(h=>'<a href="'+esc(h.url)+'" target="_blank" rel="noopener"><span>'+esc(h.label)+'</span><em>&#8599;</em></a>').join('')+'</div>';
-  }else{
-    bot.innerHTML='<div class="bub">Nothing in the directory matches that directly.</div>';
-  }
-  const deep=document.createElement('button');
-  deep.type='button';deep.className='chat-deep';
-  deep.innerHTML='<span><b>'+(hits.length?'Not what you needed?':'Search UT\u2019s site')+'</b><small>Reads UT\u2019s site &mdash; takes a few seconds</small></span>';
-  deep.onclick=()=>{deep.remove();chatDeep(question,bot);};
-  bot.appendChild(deep);
-  t.appendChild(bot);
-  chatScroll();
-}
-
-async function chatDeep(question,afterEl){
-  const t=$('chatThread'); if(!t) return;
-  chatBusy=true;
-  const send=$('chatSend'); if(send)send.disabled=true;
-  const wait=chatEl('msg bot','<div class="chat-wait"><i></i><i></i><i></i><span>Reading UT&rsquo;s site&hellip;</span></div>');
-  t.appendChild(wait); chatScroll();
-  const seq=++chatSeq;
-  try{
-    const res=await fetch(CHAT_API,{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({question:question,audience:'everyone',history:chatHistory.slice(-8),sessionId:CHAT_SID,seq:seq})
-    });
-    const type=res.headers.get('content-type')||'';
-    if(!type.includes('application/json'))throw new Error('The assistant is not available right now.');
-    const data=await res.json();
-    if(!res.ok)throw new Error(data.error||'The assistant is unavailable. Please try again.');
-    if(seq!==chatSeq){wait.remove();return;}
-    if(!Array.isArray(data.paragraphs))throw new Error('The answer came back malformed.');
-    wait.remove();
-    const ans=chatEl('msg bot','<div class="bub">'+chatAnswerHTML(data)+'</div>');
-    t.appendChild(ans);
-    chatHistory.push({role:'user',content:question},{role:'assistant',content:data.paragraphs.join('\n')});
-  }catch(err){
-    wait.remove();
-    t.appendChild(chatEl('msg bot','<div class="chat-err">'+esc(err.message||'Something went wrong.')+'</div>'));
-  }finally{
-    chatBusy=false;
-    if(send)send.disabled=false;
-    chatScroll();
-  }
-}
-
-function openChat(q){
-  const w=$('chatwrap'); if(!w) return;
-  chatOpener=document.activeElement;
-  if(!$('chatThread').children.length)chatReset();
-  w.classList.add('in');
-  requestAnimationFrame(()=>w.classList.add('show'));
-  document.body.style.overflow='hidden';
-  if(q)chatAsk(q); else setTimeout(()=>{const i=$('chatInput');if(i)i.focus();},60);
-}
-function closeChat(){
-  const w=$('chatwrap'); if(!w||!w.classList.contains('in')) return;
-  w.classList.remove('show');
-  document.body.style.overflow='';
-  setTimeout(()=>w.classList.remove('in'),220);
-  // Focus goes back where it came from, so keyboard users are not dropped at
-  // the top of the document.
-  if(chatOpener&&chatOpener.focus)try{chatOpener.focus();}catch(e){}
-}
-
-document.addEventListener('click',e=>{
-  if(e.target.closest('[data-chat-close]')){closeChat();return;}
-  const chip=e.target.closest('[data-chat-try]');
-  if(chip){chatAsk(chip.dataset.chatTry);return;}
-  if(e.target.closest('#chatNew')){chatReset();const i=$('chatInput');if(i)i.focus();}
-});
-document.addEventListener('keydown',e=>{
-  const w=$('chatwrap');
-  if(e.key==='Escape'&&w&&w.classList.contains('in')){closeChat();return;}
-  // Keep tabbing inside the dialog while it is open.
-  if(e.key==='Tab'&&w&&w.classList.contains('in')){
-    const f=w.querySelectorAll('button,textarea,a[href]');
-    if(!f.length)return;
-    const first=f[0],last=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-  }
-});
-(function(){
-  const form=$('chatForm'),input=$('chatInput');
-  if(!form||!input)return;
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const v=input.value.trim();
-    if(!v||chatBusy)return;
-    input.value='';input.style.height='auto';
-    chatAsk(v);
-  });
-  input.addEventListener('input',()=>{
-    input.style.height='auto';
-    input.style.height=Math.min(96,input.scrollHeight)+'px';
-  });
-  input.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}
-  });
-})();
-function openAskSheet(){
-  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
-  sheetUid=null;
-  if($('sheetKind'))$('sheetKind').textContent='Ask';
-  $('sheetTitle').textContent=askQ;
-  $('sheetSub').textContent=askA.length?'Best matches from every Longhorn Links page. Press + to pin one to Favorites.':'Nothing in Longhorn Links matches that yet. Try fewer words.';
-  $('sheetBody').innerHTML=askA.map(askRowHTML).join('');
-  s.hidden=false;sc.hidden=false;
-  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
+  const l=upcoming().slice(0,todayCount());
+  return l.length?l.map(evHTML).join(''):'<div class="t-foot">Nothing scheduled.</div>';
 }
 function tileHTML(t){
   if(t.type==='cal')return calHTML(t);
-  if(t.type==='pic'){
-    const p=PIC_BY[t.ref];
-    return '<article class="t pic" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+t.w+';grid-row:'+(t.row+1)+'/span '+t.h+'"'+(p?' aria-label="'+esc(p.label)+' picture"':'')+'>'+
-      (p?picSVG(p):'<img class="pic-i" src="'+esc(t.src)+'" alt="Your photo" draggable="false">')+
-      '<span class="tools"><button class="tool" data-a="del" aria-label="Remove picture" title="Remove picture">'+I.x+'</button></span>'+
-      '<div class="nib" data-size title="Drag to resize"><i></i></div></article>';
-  }
+  if(t.type==='pic')return picHTML(t);
+  if(t.type==='ask')return askTileHTML(t);
   const m=meta(t), n=capFor(t);
   const total=t.type==='section'?linksOf(t).length:t.type==='pins'?t.refs.length:0;
-  const hid=Math.max(0,total-n);
+  const hid=t.type==='section'?0:Math.max(0,total-n);   // sections say it in their own last row
   const tools='<span class="tools">'+
     '<button class="tool" data-a="tone" aria-label="Change tile colour" title="Change colour">'+I.tone+'</button>'+
     '<button class="tool" data-a="del" aria-label="Remove tile" title="Remove tile">'+I.x+'</button></span>';
@@ -1338,10 +1144,10 @@ function tileHTML(t){
     : '<h3>'+esc(m.h)+'</h3>';
   const sub=(m.s||hid)?'<div class="t-sub">'+esc(m.s)+(hid?' &middot; '+hid+' more':'')+'</div>':'';
   const pill=t.type==='today'&&DATA.events.some(isNow)?'<span class="pill">Live today</span>':'';
-  return '<article class="t '+t.tone+'" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+t.w+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
+  return '<article class="t '+t.tone+'" data-type="'+t.type+'" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+W(t)+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
     '<div class="t-h">'+iconFor(t)+'<div class="t-h-c">'+title+sub+'</div>'+tools+'</div>'+pill+
-    (t.type==='ask'?'<div class="t-body ask-b noscroll">'+askHTML(t)+'</div>':'<div class="t-body noscroll" style="grid-template-columns:repeat('+(WIDGET(t.type)?t.w:lcols(t))+',minmax(0,1fr))">'+bodyHTML(t,n)+'</div>')+
-    '<div class="nib" data-size title="Drag to resize"><i></i></div></article>';
+    '<div class="t-body noscroll" style="grid-template-columns:repeat('+(t.type==='today'?1:W(t))+',minmax(0,1fr))">'+bodyHTML(t,n)+'</div>'+
+    '</article>';
 }
 const MOTION=!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const EASE='cubic-bezier(.22,1,.36,1)';
@@ -1385,64 +1191,70 @@ function render(){
   const b=$('bento');if(!b)return;
   const prev=(MOTION&&!quiet)?snapTiles():null;
   const cols=columns();
+  b.style.setProperty('--cols',cols);
   settle();
-  // one open row is always left under the tiles, so there is somewhere to click for a picture
-  b.setAttribute('style','--cols:'+cols+(tiles.length?';min-height:'+((rowsUsed()+1)*ROW+rowsUsed()*GAP)+'px':''));
   b.innerHTML=tiles.length?tiles.map(tileHTML).join('')
     :'<div class="none"><h3>An empty board</h3><p>Add the resources you actually use, then arrange them however you like.</p><button class="b b-ink" data-open>Open the library</button></div>';
   if($('mTiles'))$('mTiles').textContent=tiles.length;
-  if($('mToday'))$('mToday').textContent=today.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  if($('mToday')){
+    // the same calendar square as Right now: month in red over the day
+    $('mToday').innerHTML='<small>'+esc(today.toLocaleDateString('en-US',{month:'short'}).toUpperCase())+'</small><b>'+today.getDate()+'</b>';
+    $('mToday').setAttribute('aria-label',today.toLocaleDateString('en-US',{month:'long',day:'numeric'}));
+  }
   const nx=upcoming()[0];
   if($('mNext'))$('mNext').textContent=nx?nx.month+' '+nx.day+' · '+nx.short:'Nothing ahead';
   save();
   if(prev)playTiles(prev,firstPaint);else flipFrom={};
   firstPaint=false;
+  renderCatalog();
+  askAfter();
 }
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{quiet=true;render();quiet=false;},160);});
 
 let tt;
 function toast(msg){const el=$('toast');if(!el)return;el.textContent=msg;el.classList.add('in');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('in'),1800);}
 
-/* first free cell, scanning left-to-right then down */
-function freeCell(w,h){
-  const cols=columns();
-  for(let r=0;r<MAXROWS;r++)for(let c=0;c<=cols-w;c++){
-    const box={col:c,row:r,w:w,h:h};
-    if(!tiles.some(t=>hits(box,t)))return {col:c,row:r};
-  }
-  return {col:0,row:rowsUsed()};
-}
+/* Every add makes a tile of its own - a single link included - at the end of
+   the board (or the first gap it fits). Favorites only changes through the star. */
 function add(type,ref,cell,from){
-  if(type==='ask'&&tiles.some(x=>x.type==='ask')){toast('Ask is already on your board');return;}
-  if(type==='cal'&&tiles.some(x=>x.type==='cal')){toast('The calendar is already on your board');return;}
-  if(type==='link'){
-    const p=pinsTile();
-    if(p){
-      if(p.refs.indexOf(ref)>=0){toast('Already pinned');return;}
-      p.refs.push(ref);render();renderLib();toast('Pinned');return;
-    }
-    const at=cell||freeCell(1,1),id=uid();
-    if(from)flipFrom[id]=from;
-    tiles.push({uid:id,type:'pins',refs:[ref],col:at.col,row:at.row,w:1,h:1,tone:'plain'});
-    render();renderLib();toast('Pinned');return;
-  }
-  if(type!=='pic'&&has(type,ref)){toast('Already on your board');return;}
-  const sz=type==='cal'?2:1,at=cell||freeCell(sz,sz),id=uid();
+  if(has(type,ref)){toast('Already on your dashboard');return;}
+  const id=uid();
   if(from)flipFrom[id]=from;
-  tiles.push({uid:id,type:type,ref:ref||null,col:at.col,row:at.row,w:sz,h:sz,tone:'plain'});
-  render();renderLib();toast('Added');
+  const sz=minS({type:type});
+  tiles.push({uid:id,type:type,ref:WIDGET(type)?null:(ref||null),col:0,row:0,w:sz,h:sz,tone:'plain'});
+  render();renderLib();toast('Added to your dashboard');
+}
+function removeTile(type,ref){
+  const t=findTile(type,ref);if(!t)return;
+  tiles.splice(tiles.indexOf(t),1);
+  render();renderLib();toast('Removed from your dashboard');
+}
+function toggleFav(ref){
+  let p=pinsTile();
+  if(p&&p.refs.indexOf(ref)>=0){
+    p.refs=p.refs.filter(r=>r!==ref);
+    render();renderLib();toast('Removed from Favorites');return;
+  }
+  if(!p){p={uid:uid(),type:'pins',refs:[],col:0,row:0,w:1,h:2,tone:'accent'};tiles.push(p);}
+  p.refs.push(ref);
+  render();renderLib();toast('Added to Favorites');
 }
 
 /* ============================================================================
    Drag and resize.
 
-   The board does not move at all while something is in hand. Earlier builds
-   reordered the grid on every pointer move, so each frame forced a full
-   layout, read every tile's box back, and animated the difference - that is
-   what made it lag. Now the grid's geometry is measured once when the drag
-   starts, each move is pure arithmetic against those numbers, and the only
-   thing that changes is a single outline moved by transform. The board
-   re-lays-out once, on release.
+   Tiles make room live. While something is in hand it holds a slot in a
+   working copy of the board's order; when the pointer moves over another tile
+   the slot moves before or after it, the list is re-packed, and every tile
+   that shifted glides to its new cell. Only the grid positions change - tile
+   contents are never rebuilt mid-drag - and the re-pack runs only when the
+   slot actually moves, not on every pointer event.
+
+   Moving between the two zones:
+     All sections -> dashboard : a slot opens where the pointer is
+     dashboard -> All sections : a section or single-link tile leaves the
+                                 board (the rest close the gap); widgets and
+                                 Favorites stay put and snap home
    ========================================================================== */
 let act=null;
 function geom(){
@@ -1451,28 +1263,30 @@ function geom(){
   const cols=columns();
   return {cols:cols, cw:(r.width-(cols-1)*GAP)/cols, left:r.left+window.scrollX, top:r.top+window.scrollY};
 }
-function paintCells(g,held){
-  const host=$('cells');if(!host)return;
-  const rows=Math.min(MAXROWS,rowsUsed()+1);
-  let html='';
-  for(let r=0;r<rows;r++)for(let c=0;c<g.cols;c++){
-    // only the open cells are shown, as soft slots; taken ones stay clean
-    if(tiles.some(t=>t!==held&&hits({col:c,row:r,w:1,h:1},t)))continue;
-    html+='<div class="cell" style="left:'+(c*(g.cw+GAP))+'px;top:'+(r*(ROW+GAP))+'px;width:'+g.cw+'px;height:'+ROW+'px"></div>';
-  }
-  host.innerHTML=html;
-}
 function showDrop(g,col,row,w,h){
   const d=$('drop');if(!d)return;
   d.style.width=(w*g.cw+(w-1)*GAP)+'px';
   d.style.height=(h*ROW+(h-1)*GAP)+'px';
   d.style.transform='translate3d('+(col*(g.cw+GAP))+'px,'+(row*(ROW+GAP))+'px,0)';
 }
-function cellFromPoint(g,pageX,pageY,w){
-  return {
-    col:clamp(Math.round((pageX-g.left)/(g.cw+GAP)),0,g.cols-w),
-    row:clamp(Math.round((pageY-g.top)/(ROW+GAP)),0,MAXROWS-1)
-  };
+/* Re-pack a list and move the tile elements to match, gliding each from where it was. */
+function applyLayout(list){
+  const b=$('bento');if(!b)return;
+  const els={},before={};
+  [].forEach.call(b.children,el=>{const id=el.dataset&&el.dataset.uid;if(!id)return;els[id]=el;before[id]=el.getBoundingClientRect();});
+  pack(list);
+  list.forEach(t=>{
+    const el=els[t.uid];if(!el)return;
+    el.getAnimations().forEach(an=>an.cancel());
+    el.style.gridColumn=(t.col+1)+'/span '+W(t);
+    el.style.gridRow=(t.row+1)+'/span '+t.h;
+  });
+  if(!MOTION)return;
+  list.forEach(t=>{
+    const el=els[t.uid],p=before[t.uid];if(!el||!p||!p.width)return;
+    const r=el.getBoundingClientRect(),dx=p.left-r.left,dy=p.top-r.top;
+    if(Math.abs(dx)>.5||Math.abs(dy)>.5)el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:280,easing:EASE});
+  });
 }
 let autoScroll=null;
 function edgeScroll(clientY){
@@ -1480,7 +1294,7 @@ function edgeScroll(clientY){
   const dir=clientY<margin?-1:clientY>window.innerHeight-margin?1:0;
   if(!dir){if(autoScroll){cancelAnimationFrame(autoScroll);autoScroll=null;}return;}
   if(autoScroll)return;
-  const step=()=>{if(!act){autoScroll=null;return;}window.scrollBy(0,dir*speed);autoScroll=requestAnimationFrame(step);};
+  const step=()=>{if(!act){autoScroll=null;return;}window.scrollBy(0,dir*speed);autoScroll=requestAnimationFrame(step);if(act&&act.kind==='drag'&&act.lx!=null)moveDrag(act.lx,act.ly);};
   autoScroll=requestAnimationFrame(step);
 }
 function stopScroll(){if(autoScroll){cancelAnimationFrame(autoScroll);autoScroll=null;}}
@@ -1488,9 +1302,8 @@ function stopScroll(){if(autoScroll){cancelAnimationFrame(autoScroll);autoScroll
 function startDrag(ev,spec){
   const b=$('bento');if(!b)return;
   const g=geom();
-  const src=spec.uid?b.querySelector('.t[data-uid="'+spec.uid+'"]'):null;
-  const t=spec.uid?tiles.filter(x=>x.uid===spec.uid)[0]:null;
-  const w=t?t.w:1,h=t?t.h:1;
+  const tile=spec.uid?tiles.filter(x=>x.uid===spec.uid)[0]:null;
+  const src=tile?b.querySelector('.t[data-uid="'+spec.uid+'"]'):(spec.el||null);
   let ghost,dx,dy;
   if(src){
     const r=src.getBoundingClientRect();
@@ -1501,64 +1314,138 @@ function startDrag(ev,spec){
   }else{
     ghost=document.createElement('article');
     ghost.className='t plain';
-    ghost.innerHTML='<div class="t-h">'+iconFor({type:spec.type==='link'?'pins':spec.type,ref:spec.ref})+'<div class="t-h-c"><h3>'+esc(spec.label||'Tile')+'</h3></div></div>';
+    ghost.innerHTML='<div class="t-h">'+iconFor({type:spec.type,ref:spec.ref})+'<div class="t-h-c"><h3>'+esc(spec.label||'Tile')+'</h3></div></div>';
     ghost.style.width=g.cw+'px';ghost.style.height=ROW+'px';
     dx=g.cw/2;dy=30;
   }
   ghost.classList.add('ghost');
   document.body.appendChild(ghost);
-  document.body.classList.add('busy','dragging');try{window.getSelection&&window.getSelection().removeAllRanges()}catch(e){};
-  paintCells(g,t);
-  act={kind:'drag',g:g,ghost:ghost,src:src,tile:t,dx:dx,dy:dy,w:w,h:h,spec:spec,col:t?t.col:0,row:t?t.row:0};
+  document.body.classList.add('busy','dragging');
+  // the slot this drag holds: the tile itself, or a placeholder for something new
+  let slot=tile,slotEl=src;
+  if(!tile){
+    slot={uid:'__slot',type:spec.type,ref:spec.ref,w:1,h:1,col:0,row:0};
+    slotEl=document.createElement('div');slotEl.className='t slot';slotEl.dataset.uid='__slot';
+  }
+  act={kind:'drag',g:g,ghost:ghost,src:src,tile:tile,slot:slot,slotEl:slotEl,spec:spec,dx:dx,dy:dy,
+       list:tiles.slice(),removable:/^(section|link)$/.test(tile?tile.type:spec.type)};
   moveDrag(ev.clientX,ev.clientY);
 }
+function slotIn(a){return a.list.indexOf(a.slot)>=0;}
 function moveDrag(cx,cy){
   if(!act)return;
-  act.gx=Math.round(cx-act.dx);act.gy=Math.round(cy-act.dy);
-  act.ghost.style.transform='translate3d('+act.gx+'px,'+act.gy+'px,0) rotate(-1.1deg) scale(1.03)';
-  const cell=cellFromPoint(act.g,cx-act.dx+window.scrollX,cy-act.dy+window.scrollY,act.w);
-  if(cell.col!==act.col||cell.row!==act.row){act.col=cell.col;act.row=cell.row;}
-  showDrop(act.g,act.col,act.row,act.w,act.h);
+  const a=act;a.lx=cx;a.ly=cy;
+  a.gx=Math.round(cx-a.dx);a.gy=Math.round(cy-a.dy);
+  a.ghost.style.transform='translate3d('+a.gx+'px,'+a.gy+'px,0) rotate(-1.1deg) scale(1.03)';
+  const cat=$('cat'),cr=cat?cat.getBoundingClientRect():null;
+  a.overCat=!!cr&&cy>=cr.top;
+  document.body.classList.toggle('overcat',a.overCat);
+  document.body.classList.toggle('catdrop',a.overCat&&!!a.tile&&a.removable);
+  if(a.overCat){
+    // widgets and Favorites cannot leave the dashboard: hold still, snap home on release
+    if(a.tile&&!a.removable)return;
+    if(slotIn(a)){
+      a.list.splice(a.list.indexOf(a.slot),1);
+      if(a.tile)a.slotEl.style.display='none';else a.slotEl.remove();
+      applyLayout(a.list);
+    }
+    return;
+  }
+  const g=a.g,x=cx+window.scrollX-g.left,y=cy+window.scrollY-g.top;
+  const col=clamp(Math.floor(x/(g.cw+GAP)),0,g.cols-1),row=Math.max(0,Math.floor(y/(ROW+GAP)));
+  const s=a.slot,inside=t=>col>=t.col&&col<t.col+W(t)&&row>=t.row&&row<t.row+t.h;
+  // over the slot itself: nothing to do (this is what keeps it from flickering back and forth)
+  if(slotIn(a)&&inside(s)){showDrop(g,s.col,s.row,W(s),s.h);return;}
+  const others=a.list.filter(t=>t!==s),cur=a.list.indexOf(s);
+  const over=others.filter(inside)[0];
+  let idx;
+  if(over){const oi=others.indexOf(over);idx=(cur>=0&&cur<=a.list.indexOf(over))?oi+1:oi;}
+  else idx=others.filter(t=>t.row<row||(t.row===row&&t.col<col)).length;
+  if(cur===idx&&slotIn(a)){showDrop(g,s.col,s.row,W(s),s.h);return;}
+  const next=others.slice();next.splice(idx,0,s);
+  if(!slotIn(a)){
+    if(a.tile)a.slotEl.style.display='';
+    else $('bento').appendChild(a.slotEl);
+  }
+  a.list=next;
+  applyLayout(a.list);
+  showDrop(g,s.col,s.row,W(s),s.h);
 }
-function startResize(ev,card,t){
-  const g=geom();
+/* Which edge or corner a point is on: 'n','s','e','w' or 'ne','nw','se','sw' - null in the middle.
+   The bands sit inside the tile's padding, so they never cover a link. */
+const EDGE=8,CORNER=14;
+function edgeZone(card,x,y){
   const r=card.getBoundingClientRect();
+  if(x<r.left||x>r.right||y<r.top||y>r.bottom)return null;
+  const dl=x-r.left,dr=r.right-x,dt=y-r.top,db=r.bottom-y;
+  const v=dt<=CORNER?'n':db<=CORNER?'s':'',h=dl<=CORNER?'w':dr<=CORNER?'e':'';
+  if(v&&h)return v+h;                       // a corner
+  if(dt<=EDGE)return 'n';if(db<=EDGE)return 's';
+  if(dl<=EDGE)return 'w';if(dr<=EDGE)return 'e';
+  return null;
+}
+function startResize(ev,card,t,zone){
+  const g=geom();
+  delete card.dataset.edge;
   document.body.classList.add('busy','sizing');
-  paintCells(g);
-  act={kind:'size',g:g,tile:t,card:card,originX:r.left+window.scrollX,originY:r.top+window.scrollY,w:t.w,h:t.h};
-  showDrop(g,t.col,t.row,t.w,t.h);
+  document.body.dataset.zone=zone||'se';
+  act={kind:'size',g:g,tile:t,card:card,zone:zone||'se',sx:ev.clientX,sy:ev.clientY+window.scrollY,w:t.w,h:t.h,w0:t.w,h0:t.h};
+  showDrop(g,t.col,t.row,W(t),t.h);
 }
 function moveResize(cx,cy){
   if(!act)return;
-  const g=act.g;
-  const w=clamp(Math.round((cx+window.scrollX-act.originX)/(g.cw+GAP)+.4),Math.min(minSpan(act.tile),g.cols-act.tile.col),Math.min(maxSpan(act.tile),g.cols-act.tile.col));
-  const h=clamp(Math.round((cy+window.scrollY-act.originY)/(ROW+GAP)+.4),minSpan(act.tile),maxSpan(act.tile));
-  if(w!==act.w||h!==act.h){act.w=w;act.h=h;showDrop(g,act.tile.col,act.tile.row,w,h);}
+  const g=act.g,t=act.tile;
+  // one unit per cell travelled: pulling an edge outward grows the tile, pushing it inward shrinks it
+  const z=act.zone,sx=z.indexOf('e')>=0?1:z.indexOf('w')>=0?-1:0,sy=z.indexOf('s')>=0?1:z.indexOf('n')>=0?-1:0;
+  const w=clamp(act.w0+sx*Math.round((cx-act.sx)/(g.cw+GAP)),Math.min(minS(t),g.cols),Math.min(MAXW,g.cols));
+  const h=clamp(act.h0+sy*Math.round((cy+window.scrollY-act.sy)/(ROW+GAP)),minS(t),MAXH);
+  if(w===act.w&&h===act.h)return;
+  act.w=w;act.h=h;t.w=w;t.h=h;
+  applyLayout(tiles);   // the neighbours make room as the corner is pulled
+  showDrop(g,t.col,t.row,W(t),t.h);
 }
+let swallowClick=false;
+// a drag that started on a link or button must not also open or press it
+window.addEventListener('click',e=>{if(swallowClick){e.preventDefault();e.stopPropagation();swallowClick=false;}},true);
 function finish(commit){
   if(!act)return;
   const a=act;act=null;
   stopScroll();
   if(a.ghost)a.ghost.remove();
   if(a.src)a.src.classList.remove('lifted');
-  document.body.classList.remove('busy','dragging','sizing');
-  const cells=$('cells');if(cells)cells.innerHTML='';
-  if(!commit){render();return;}
+  if(a.kind==='drag'&&!a.tile&&a.slotEl)a.slotEl.remove();
+  document.body.classList.remove('busy','dragging','sizing','overcat','catdrop');
+  delete document.body.dataset.zone;
   if(a.kind==='size'){
-    a.tile.w=a.w;a.tile.h=a.h;
-    settle(a.tile);render();return;
+    if(!commit){a.tile.w=a.w0;a.tile.h=a.h0;}
+    else if(a.tile.open){a.tile.open=false;delete a.tile.hPrev;}   // a manual size replaces the expanded one
+    render();return;
   }
-  const from=a.ghost&&a.gx!=null?{x:a.gx,y:a.gy,w:parseFloat(a.ghost.style.width),h:parseFloat(a.ghost.style.height)}:null;
+  if(!commit){render();return;}
+  if(a.overCat){
+    if(a.tile&&a.removable){
+      tiles.splice(tiles.indexOf(a.tile),1);
+      render();renderLib();toast('Moved back to All sections');return;
+    }
+    render();return;   // widgets and Favorites snap home, in their old order
+  }
+  if(!slotIn(a)){render();return;}   // let go off the board: nothing changes
+  const from=a.gx!=null?{x:a.gx,y:a.gy,w:parseFloat(a.ghost.style.width),h:parseFloat(a.ghost.style.height)}:null;
   if(a.tile){
-    a.tile.col=clamp(a.col,0,a.g.cols-a.tile.w);
-    a.tile.row=a.row;
+    tiles=a.list;
     if(from)flipFrom[a.tile.uid]=from;
-    settle(a.tile);render();
+    render();
   }else{
-    add(a.spec.type,a.spec.ref,{col:clamp(a.col,0,a.g.cols-1),row:a.row},from);
+    if(has(a.spec.type,a.spec.ref)){render();toast('Already on your dashboard');return;}
+    const sz=minS({type:a.spec.type}),t={uid:uid(),type:a.spec.type,ref:WIDGET(a.spec.type)?null:(a.spec.ref||null),col:0,row:0,w:sz,h:sz,tone:'plain'};
+    a.list[a.list.indexOf(a.slot)]=t;
+    tiles=a.list;
+    if(from)flipFrom[t.uid]=from;
+    render();renderLib();toast('Added to your dashboard');
   }
 }
-/* A press becomes a drag only after ~5px, so clicks are never swallowed. */
+/* A press becomes a drag only after ~5px, so a plain click still opens the link
+   or presses the button it landed on - only a real drag swallows the click. */
 function arm(ev,spec){
   const sx=ev.clientX,sy=ev.clientY;
   let live=false;
@@ -1572,102 +1459,8 @@ function arm(ev,spec){
     edgeScroll(e.clientY);
   }
   function off(){window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel);}
-  function up(){off();if(live)finish(true);}
+  function up(){off();if(live){swallowClick=true;setTimeout(()=>{swallowClick=false;},400);finish(true);}}
   function cancel(){off();if(live)finish(false);}
-  window.addEventListener('pointermove',move,{passive:false});
-  window.addEventListener('pointerup',up);
-  window.addEventListener('pointercancel',cancel);
-}
-
-/* ---------- reordering links inside a tile ----------
-   Rows are links, so a press only becomes a drag after a few pixels; a plain
-   click still opens the link. Tile dragging already ignores anchors, so the
-   two never contend for the same gesture. */
-let rowDrag=null;
-function rowsOf(bodyEl){return [].slice.call(bodyEl.querySelectorAll('.r.pin[data-row]'));}
-function clearRowMarks(){
-  document.querySelectorAll('.r.pin.before,.r.pin.after').forEach(el=>el.classList.remove('before','after'));
-}
-function armRowDrag(ev,row){
-  const body=row.closest('.t-body'),card=row.closest('.t');
-  if(!body||!card)return;
-  const tile=tiles.filter(t=>t.uid===card.dataset.uid)[0];
-  if(!tile||(tile.type!=='section'&&tile.type!=='pins'))return;
-  const sx=ev.clientX,sy=ev.clientY;
-  let live=false,ghost=null,target=null,where='before';
-  function start(){
-    const r=row.getBoundingClientRect();
-    ghost=row.cloneNode(true);
-    ghost.classList.add('rowghost');
-    ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';
-    document.body.appendChild(ghost);
-    document.body.classList.add('rowdrag');
-    row.classList.add('lift');
-    rowDrag={dx:sx-r.left,dy:sy-r.top};
-  }
-  /* Row geometry is measured once. Nothing in the tile reflows during a row
-     drag - the source row only changes opacity - so the rects stay valid,
-     and re-measuring every row on every pointermove was forcing a layout per
-     frame. Only the body's own scroll can shift them, so that is tracked. */
-  let rects=[],scroll0=0,queued=false,px=0,py=0;
-  function measure(){
-    scroll0=body.scrollTop;
-    rects=rowsOf(body).filter(el=>el!==row).map(el=>{
-      const b=el.getBoundingClientRect();
-      return {el:el,left:b.left,right:b.right,top:b.top,bottom:b.bottom,mid:b.top+b.height/2};
-    });
-  }
-  function paint(){
-    queued=false;
-    if(!live)return;
-    ghost.style.transform='translate3d('+Math.round(px-rowDrag.dx)+'px,'+Math.round(py-rowDrag.dy)+'px,0)';
-    const shift=scroll0-body.scrollTop;
-    let next=null,side='before';
-    for(let i=0;i<rects.length;i++){
-      const r=rects[i],top=r.top+shift,bot=r.bottom+shift;
-      if(px>=r.left&&px<=r.right&&py>=top&&py<=bot){
-        next=r.el;side=py<r.mid+shift?'before':'after';break;
-      }
-    }
-    if(next!==target||side!==where){
-      clearRowMarks();
-      target=next;where=side;
-      if(target)target.classList.add(where);
-    }
-  }
-  function move(e){
-    if(!live){
-      if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<6)return;
-      live=true;start();measure();
-    }
-    e.preventDefault();
-    px=e.clientX;py=e.clientY;
-    if(!queued){queued=true;requestAnimationFrame(paint);}
-  }
-  function done(commit){
-    window.removeEventListener('pointermove',move);
-    window.removeEventListener('pointerup',up);
-    window.removeEventListener('pointercancel',cancel);
-    if(!live)return;
-    if(ghost)ghost.remove();
-    row.classList.remove('lift');
-    document.body.classList.remove('rowdrag');
-    clearRowMarks();
-    rowDrag=null;
-    if(!commit||!target)return;
-    const keys=rowsOf(body).map(el=>el.dataset.row);
-    const from=keys.indexOf(row.dataset.row);
-    let to=keys.indexOf(target.dataset.row);
-    if(from<0||to<0)return;
-    keys.splice(from,1);
-    to=keys.indexOf(target.dataset.row)+(where==='after'?1:0);
-    keys.splice(to,0,row.dataset.row);
-    if(tile.type==='pins')tile.refs=keys;
-    else tile.order=keys.concat(orderOf(tile).filter(l=>keys.indexOf(l)<0));
-    render();
-  }
-  function up(){done(true);}
-  function cancel(){done(false);}
   window.addEventListener('pointermove',move,{passive:false});
   window.addEventListener('pointerup',up);
   window.addEventListener('pointercancel',cancel);
@@ -1677,25 +1470,42 @@ const bento=$('bento');
 if(bento){
   bento.addEventListener('pointerdown',ev=>{
     if(ev.button!==0&&ev.pointerType==='mouse')return;
-    const row=ev.target.closest('.r.pin[data-row]');
-    if(row&&!ev.target.closest('button')){armRowDrag(ev,row);return;}
     const card=ev.target.closest('.t');if(!card)return;
+    if(ev.target.closest('input'))return;   // typing in the chat is not a drag
     const t=tiles.filter(x=>x.uid===card.dataset.uid)[0];if(!t)return;
-    if(ev.target.closest('[data-size]')){
+    // a press on any edge or corner resizes; anywhere else moves (buttons keep their own click)
+    const zone=ev.target.closest('button')?null:edgeZone(card,ev.clientX,ev.clientY);
+    if(zone){
       ev.preventDefault();
-      startResize(ev,card,t);
-      const move=e=>{e.preventDefault();moveResize(e.clientX,e.clientY);edgeScroll(e.clientY);};
+      const sx=ev.clientX,sy=ev.clientY;let live=false;
+      const move=e=>{
+        if(!live){if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<4)return;live=true;startResize({clientX:sx,clientY:sy},card,t,zone);}
+        e.preventDefault();moveResize(e.clientX,e.clientY);edgeScroll(e.clientY);
+      };
       const off=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cxl);};
-      const up=()=>{off();finish(true);};
-      const cxl=()=>{off();finish(false);};
+      const up=()=>{off();if(live){swallowClick=true;setTimeout(()=>{swallowClick=false;},400);finish(true);}};
+      const cxl=()=>{off();if(live)finish(false);};
       window.addEventListener('pointermove',move,{passive:false});
       window.addEventListener('pointerup',up);
       window.addEventListener('pointercancel',cxl);
       return;
     }
-    if(ev.target.closest('a,button,input'))return;
+    // links and buttons start a drag too; a plain click on them still works
     arm(ev,{uid:card.dataset.uid});
   });
+  // hovering an edge or corner shows it: a matching resize cursor and a burnt-orange line
+  let hovered=null;
+  const clearEdge=()=>{if(hovered){delete hovered.dataset.edge;hovered=null;}};
+  bento.addEventListener('pointermove',ev=>{
+    if(act||ev.buttons)return;
+    const card=ev.target.closest('.t');
+    if(card!==hovered)clearEdge();
+    if(!card||card.classList.contains('slot'))return;
+    const z=ev.target.closest('button')?null:edgeZone(card,ev.clientX,ev.clientY);
+    if(z){card.dataset.edge=z;hovered=card;}else{delete card.dataset.edge;hovered=null;}
+  });
+  bento.addEventListener('pointerleave',clearEdge);
+  bento.addEventListener('dragstart',ev=>ev.preventDefault());
   bento.addEventListener('click',ev=>{
     if(ev.target.closest('[data-open]')){openLib();return;}
     const btn=ev.target.closest('button[data-a]');if(!btn)return;
@@ -1704,13 +1514,10 @@ if(bento){
     const a=btn.dataset.a;
     if(a==='calprev'||a==='calnext'||a==='caltoday'){calOff=a==='caltoday'?0:calOff+(a==='calprev'?-1:1);quiet=true;render();quiet=false;return;}
     if(a==='calday'){openDaySheet(btn.dataset.d);return;}
-    if(a==='try'){askGo(btn.dataset.q,tiles[i]);return;}
-    if(a==='pinask'){add('link',btn.dataset.ref);return;}
     if(a==='unpin'){
       const t=tiles[i];
       t.refs=t.refs.filter(r=>r!==btn.dataset.ref);
-      if(!t.refs.length)tiles.splice(i,1);
-      render();renderLib();toast('Unpinned');
+      render();renderLib();toast('Removed from Favorites');
     }
     else if(a==='del'){
       const id=card.dataset.uid;
@@ -1718,18 +1525,12 @@ if(bento){
       if(MOTION)card.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.96)'}],{duration:170,easing:'ease',fill:'forwards'}).onfinish=go;else go();
     }
     else if(a==='tone'){tiles[i].tone=TONES[(TONES.indexOf(tiles[i].tone)+1)%TONES.length];render();}
+    else if(a==='more'){toggleTileOpen(tiles[i]);}
     else if(a==='open'){openSheet(tiles[i].ref,tiles[i].uid);}
     else if(a==='hide'){
       const t=tiles[i];t.hidden=hiddenOf(t).concat([btn.dataset.label]);
       render();toast('Removed from this tile');
     }
-  });
-
-  bento.addEventListener('submit',ev=>{
-    const f=ev.target.closest('form[data-ask]');if(!f)return;
-    ev.preventDefault();
-    const card=f.closest('.t'),t=tiles.filter(x=>x.uid===card.dataset.uid)[0];
-    askGo(f.elements.q.value,t);
   });
 }
 
@@ -1746,7 +1547,6 @@ function openSheet(title,uid){
   const sec=BY_TITLE[title];if(!sec)return;
   const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
   sheetUid=uid||null;
-  if($('sheetKind'))$('sheetKind').textContent=sec.page?sec.page+' section':'Section';
   if($('sheetTitle'))$('sheetTitle').textContent=sec.title;
   if($('sheetSub'))$('sheetSub').textContent=sec.subtitle||((sec.items||[]).length+' links in this section');
   if($('sheetBody'))$('sheetBody').innerHTML=sheetRows(sec);
@@ -1763,7 +1563,6 @@ function closeSheet(){
 $('closeSheet')&&$('closeSheet').addEventListener('click',closeSheet);
 $('sheetBody')&&$('sheetBody').addEventListener('click',ev=>{
   const btn=ev.target.closest('button[data-a]');if(!btn)return;
-  if(btn.dataset.a==='pinask'){add('link',btn.dataset.ref);return;}
   const t=tiles.filter(x=>x.uid===sheetUid)[0];if(!t)return;
   if(btn.dataset.a==='hide')t.hidden=hiddenOf(t).concat([btn.dataset.label]);
   else if(btn.dataset.a==='show')t.hidden=hiddenOf(t).filter(l=>l!==btn.dataset.label);
@@ -1771,93 +1570,373 @@ $('sheetBody')&&$('sheetBody').addEventListener('click',ev=>{
   $('sheetBody').innerHTML=sheetRows(BY_TITLE[t.ref]);
 });
 
-/* ---------- pictures: click an open cell to fill it ---------- */
-let picCell=null;
-const freeAt=(c,r)=>!tiles.some(t=>hits({col:c,row:r,w:1,h:1},t));
-function openCellAt(ev){
-  if(!tiles.length)return null;
-  const g=geom(),x=ev.pageX-g.left,y=ev.pageY-g.top;
-  const col=Math.floor(x/(g.cw+GAP)),row=Math.floor(y/(ROW+GAP));
-  if(col<0||col>=g.cols||row<0||row>=MAXROWS)return null;
-  if(x-col*(g.cw+GAP)>g.cw||y-row*(ROW+GAP)>ROW)return null;
-  return freeAt(col,row)?{col:col,row:row,g:g}:null;
+/* ---------- All sections: the generic default set, below the dashboard ----------
+   A section already on the dashboard stays listed but dimmed, so the full set
+   is always visible; dragging the tile back down (or its &times;) removes it. */
+function catOrder(){
+  return DATA.sections.filter(s=>s.page===curPage).map(s=>s.title);
 }
-function hideSlot(){const s=$('slot');if(s)s.classList.remove('on');if(bento)bento.style.cursor='';}
-if(bento){
-  bento.addEventListener('pointermove',ev=>{
-    const s=$('slot');if(!s)return;
-    const c=(!act&&ev.target===bento&&ev.pointerType!=='touch')?openCellAt(ev):null;
-    if(!c){hideSlot();return;}
-    s.style.width=c.g.cw+'px';s.style.height=ROW+'px';
-    s.style.transform='translate3d('+(c.col*(c.g.cw+GAP))+'px,'+(c.row*(ROW+GAP))+'px,0)';
-    s.classList.add('on');bento.style.cursor='pointer';
+/* The last row of a section that has more links than it shows. It looks like any other link row.
+   Collapsed: "⌄ N more". Opened: "⌃ Collapse". Shared by All sections cards and dashboard tiles. */
+function moreRowHTML(open,k){
+  return '<button type="button" class="r more" data-a="more" aria-expanded="'+open+'">'+
+    (open?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>Collapse</span>'
+         :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>'+k+' more</span>')+'</button>';
+}
+/* On the dashboard, opening a section grows the tile just tall enough for every link (up to 4 units,
+   then it scrolls); the tiles below make room. Collapse returns it to the size it had. */
+function toggleTileOpen(t){
+  if(t.open){t.open=false;t.h=t.hPrev||t.h;delete t.hPrev;render();return;}
+  const lines=Math.ceil(linksOf(t).length/W(t))+1;   // every link, plus a full line for Collapse
+  t.hPrev=t.h;t.open=true;
+  for(let h=t.h;h<=MAXH;h++){t.h=h;if(capFor(t)/W(t)>=lines)break;}
+  render();
+}
+/* Cards show their first two links; a last row that looks like any other link opens the rest
+   ("⌄ 4 more") and closes them again ("⌃ Collapse"). No subtitle. */
+const CAT_SHOW=2,catOpen={};
+function catCardHTML(title){
+  const items=BY_TITLE[title].items||[],on=has('section',title),open=!!catOpen[title],extra=items.length-CAT_SHOW;
+  const more=extra>0?moreRowHTML(open,extra):'';
+  return '<article class="t plain cat-card'+(on?' on':'')+(open?' open':'')+'" data-sec="'+esc(title)+'"'+(on?' title="On your dashboard"':'')+'>'+
+    '<div class="t-h">'+iconFor({type:'section',ref:title})+'<div class="t-h-c">'+
+      '<button class="t-open" data-a="open" aria-label="See all links in '+esc(title)+'"><h3>'+esc(title)+'</h3><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICONS['@chev'].p+'</svg></span></button>'+
+    '</div></div>'+
+    '<div class="t-body noscroll">'+(open?items:items.slice(0,CAT_SHOW)).map(i=>rowHTML(i.label,i.url)).join('')+more+'</div></article>';
+}
+function renderCatalog(){
+  const g=$('catGrid');if(!g)return;
+  g.style.setProperty('--cols',columns());
+  g.innerHTML=catOrder().map(catCardHTML).join('');
+}
+const catGrid=$('catGrid');
+if(catGrid){
+  catGrid.addEventListener('click',ev=>{
+    const btn=ev.target.closest('button[data-a]');if(!btn)return;
+    const title=btn.closest('.cat-card').dataset.sec;
+    if(btn.dataset.a==='open')openSheet(title,null);
+    else if(btn.dataset.a==='more'){catOpen[title]=!catOpen[title];renderCatalog();
+      const b=$('catGrid').querySelector('.cat-card[data-sec="'+title.replace(/"/g,'\\"')+'"] .more');if(b)b.focus();}
   });
-  bento.addEventListener('pointerleave',hideSlot);
-  bento.addEventListener('click',ev=>{
-    if(ev.target!==bento)return;
-    const c=openCellAt(ev);if(c){hideSlot();picCell=c;openLib();}
+  catGrid.addEventListener('pointerdown',ev=>{
+    if(ev.button!==0&&ev.pointerType==='mouse')return;
+    const card=ev.target.closest('.cat-card');
+    if(!card||card.classList.contains('on'))return;
+    arm(ev,{type:'section',ref:card.dataset.sec,label:card.dataset.sec,el:card});
   });
+  // keep the browser's own link-drag from hijacking a drag that starts on a link row
+  catGrid.addEventListener('dragstart',ev=>ev.preventDefault());
 }
-function addPic(o){
-  const at=(picCell&&freeAt(picCell.col,picCell.row))?picCell:freeCell(1,1);
-  const t={uid:uid(),type:'pic',ref:o.ref||null,col:at.col,row:at.row,w:1,h:1,tone:'plain'};
-  if(o.src)t.src=o.src;
-  tiles.push(t);picCell=null;
-  render();renderLib();closeSheet();toast('Picture added');
+
+/* ---------- how it works: the animated demo, loaded only when asked for ---------- */
+let demoReady=null;
+function loadDemo(){
+  if(demoReady)return demoReady;
+  // The tutorial is built into this page (window.MSTCDemo, below), so there is nothing to fetch.
+  demoReady=window.MSTCDemo?Promise.resolve():Promise.reject(new Error('tutorial missing'));
+  return demoReady;
 }
-document.addEventListener('change',ev=>{
-  if(ev.target.id!=='picFile')return;
-  const f=ev.target.files&&ev.target.files[0];if(!f)return;
-  const url=URL.createObjectURL(f),im=new Image();
+function openDemo(){
+  const s=$('demoSheet'),sc=$('scrim');if(!s||!sc)return;
+  s.hidden=false;sc.hidden=false;
+  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
+  loadDemo().then(()=>{if(!s.hidden&&window.MSTCDemo)window.MSTCDemo.mount($('demoMount'));})
+    .catch(()=>{demoReady=null;$('demoMount').textContent='';toast('The demo could not load');});
+}
+function closeDemo(){
+  const s=$('demoSheet'),sc=$('scrim');if(!s||!sc||s.hidden)return;
+  s.classList.remove('in');
+  const other=($('dw')&&!$('dw').hidden)||($('sheet')&&!$('sheet').hidden);
+  if(!other)sc.classList.remove('in');
+  setTimeout(()=>{s.hidden=true;if(!other)sc.hidden=true;if(window.MSTCDemo)window.MSTCDemo.unmount();},220);
+}
+$('howBtn')&&$('howBtn').addEventListener('click',openDemo);
+$('howBtn2')&&$('howBtn2').addEventListener('click',openDemo);
+$('closeDemo')&&$('closeDemo').addEventListener('click',closeDemo);
+
+/* ---------- month calendar ----------
+   A month at a glance. Small (2x2) it marks the days that have something on;
+   pulled out to 3x3 or 4x4 the day cells are big enough to name the events. */
+let calOff=0;
+const calMonth=()=>new Date(today.getFullYear(),today.getMonth()+calOff,1);
+const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function eventsOn(d){return DATA.events.filter(e=>{const s=evStart(e),x=evEnd(e);return !!s&&s<=d&&x>=d;});}
+function calHTML(t){
+  const m=calMonth(),y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1-m.getDay());
+  const weeks=Math.ceil((m.getDay()+new Date(y,mo+1,0).getDate())/7);
+  const inner=t.h*ROW+(t.h-1)*GAP,cellH=(inner-78)/weeks,roomy=W(t)>=3&&cellH>=44;
+  const chips=roomy?Math.max(1,Math.floor((cellH-26)/26)):0,tk=dayKey(mid(today));
+  let cells='SMTWTFS'.split('').map(c=>'<div class="cal-w">'+c+'</div>').join('');
+  for(let i=0;i<weeks*7;i++){
+    const d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+i),ev=eventsOn(d);
+    const out=d.getMonth()!==mo,cls='cal-d'+(out?' out':'')+(dayKey(d)===tk?' now':'')+(i>=(weeks-1)*7?' last':'');
+    if(out){cells+='<div class="'+cls+'"></div>';continue;}
+    let inside='<span class="cal-n">'+d.getDate()+'</span>';
+    if(ev.length&&roomy){
+      const show=ev.length>chips?Math.max(1,chips-1):ev.length;
+      inside+=ev.slice(0,show).map(e=>'<span class="cal-e'+(ev.length===1&&cellH>=74?' wrap':'')+'">'+esc(e.short||e.title)+'</span>').join('')+
+        (ev.length>show?'<span class="cal-m">+'+(ev.length-show)+' more</span>':'');
+    }else if(ev.length)inside+='<span class="cal-dot"></span>';
+    cells+=ev.length
+      ? '<button type="button" class="'+cls+'" data-a="calday" data-d="'+d.getTime()+'" aria-label="'+esc(d.toLocaleDateString('en-US',{month:'long',day:'numeric'}))+', '+ev.length+(ev.length===1?' event':' events')+'">'+inside+'</button>'
+      : '<div class="'+cls+'">'+inside+'</div>';
+  }
+  const arrow=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'m15 18-6-6 6-6':'m9 18 6-6-6-6')+'"/></svg>';
+  return '<article class="t cal '+t.tone+(roomy?' roomy':'')+'" data-type="cal" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+W(t)+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
+    '<div class="t-h">'+iconFor(t)+'<div class="t-h-c"><div class="cal-h"><h3>'+esc(m.toLocaleDateString('en-US',{month:'long',year:'numeric'}))+'</h3>'+
+    '<button class="cal-nav" data-a="calprev" aria-label="Previous month">'+arrow(-1)+'</button>'+
+    '<button class="cal-nav" data-a="calnext" aria-label="Next month">'+arrow(1)+'</button>'+
+    (calOff?'<button class="cal-nav txt" data-a="caltoday">Today</button>':'')+'</div></div>'+
+    '<span class="tools"><button class="tool" data-a="tone" aria-label="Change tile colour" title="Change colour">'+I.tone+'</button>'+
+    '<button class="tool" data-a="del" aria-label="Remove tile" title="Remove tile">'+I.x+'</button></span></div>'+
+    '<div class="cal-b">'+cells+'</div></article>';
+}
+function openDaySheet(ms){
+  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
+  const d=new Date(Number(ms)),ev=eventsOn(d);
+  sheetUid=null;
+  if($('sheetKind'))$('sheetKind').textContent='Calendar';
+  $('sheetTitle').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  $('sheetSub').textContent=ev.length+(ev.length===1?' thing on':' things on');
+  $('sheetBody').innerHTML=ev.map(evHTML).join('');
+  s.hidden=false;sc.hidden=false;
+  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
+}
+
+/* ---------- pictures ---------- */
+function picHTML(t){
+  const p=PIC_BY[t.ref];
+  return '<article class="t pic" data-type="pic" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+W(t)+';grid-row:'+(t.row+1)+'/span '+t.h+'"'+(p?' aria-label="'+esc(p.label)+' picture"':'')+'>'+
+    (p?picSVG(p):'<img class="pic-i" src="'+esc(t.src)+'" alt="Your photo" draggable="false">')+
+    '<span class="tools"><button class="tool" data-a="del" aria-label="Remove picture" title="Remove picture">'+I.x+'</button></span></article>';
+}
+function addOwnPhoto(file){
+  const url=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{
     // shrunk before it is kept, so a phone photo does not fill the browser's storage
     const k=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');
     c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     URL.revokeObjectURL(url);
-    try{addPic({src:c.toDataURL('image/jpeg',.82)});}catch(e){toast('That photo could not be added');}
+    try{tiles.push({uid:uid(),type:'pic',ref:'own-'+Date.now().toString(36),src:c.toDataURL('image/jpeg',.82),col:0,row:0,w:1,h:1,tone:'plain'});render();renderLib();toast('Picture added');}
+    catch(e){toast('That photo could not be added');}
   };
   im.onerror=()=>{URL.revokeObjectURL(url);toast('That photo could not be added');};
   im.src=url;
+}
+$('ownPic')&&$('ownPic').addEventListener('change',ev=>{const f=ev.target.files&&ev.target.files[0];if(f)addOwnPhoto(f);ev.target.value='';});
+
+/* ---------- which Longhorn Links page All sections and the library show ---------- */
+function renderPages(){
+  ['catPages','libPages'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.innerHTML=PAGES.map(p=>'<button type="button" role="tab" data-page="'+p+'" aria-selected="'+(p===curPage)+'"'+(p===curPage?' class="on"':'')+'>'+p+'</button>').join('');
+  });
+}
+['catPages','libPages'].forEach(id=>{
+  $(id)&&$(id).addEventListener('click',ev=>{
+    const b=ev.target.closest('button[data-page]');if(!b)return;
+    curPage=b.dataset.page;if($('libq'))$('libq').value='';
+    renderPages();renderCatalog();renderLib();
+  });
+});
+
+/* ---------- Ask: a chat panel opened from the top bar ----------
+   In this prototype a question is matched against the link catalog on this
+   page. The production assistant (/api/lhl-chat) plugs in at askFind(). */
+const ASK_TRY=['Where do I pay tuition?','Register for classes','Book a study room','Football tickets'];
+const ASK_STOP={the:1,a:1,an:1,for:1,to:1,me:1,my:1,i:1,of:1,in:1,on:1,do:1,how:1,where:1,what:1,is:1,can:1,ut:1,find:1,get:1,and:1,or:1,at:1,with:1,need:1,want:1,there:1,are:1,it:1,when:1,who:1,does:1};
+const ASK_SYN={pay:['tuition','owe','payment'],bill:['tuition','owe','billing'],money:['tuition','aid'],loan:['financial aid'],fafsa:['financial aid'],dorm:['housing','residence'],food:['dining'],eat:['dining'],
+  class:['course','register'],classes:['course','register'],enroll:['register'],grades:['grade','canvas'],homework:['canvas'],gym:['recsports'],shots:['immunization'],vaccine:['immunization'],doctor:['health'],
+  therapy:['counseling'],club:['org'],clubs:['org'],job:['jobs','career'],jobs:['career'],internship:['career'],login:['eid','duo'],password:['eid'],wifi:['vpn','it@ut'],bus:['shuttle'],car:['parking'],
+  lawyer:['legal'],room:['reservation','libraries'],veteran:['gi bill','military'],startup:['entrepreneur','venture'],abroad:['global','exchange'],advisor:['advising'],tickets:['ticket'],game:['football','sports']};
+function askFind(q){
+  const ws=String(q).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>1&&!ASK_STOP[w]);
+  if(!ws.length)return [];
+  const seen={},out=[];
+  INDEX.forEach(i=>{
+    const lab=i.label.toLowerCase(),sec=i.section.toLowerCase();let s=0;
+    ws.forEach(w=>{
+      const st=w.length>4?w.replace(/(ing|es|s)$/,''):w;
+      [st].concat(ASK_SYN[w]||[]).forEach((a,k)=>{if(lab.indexOf(a)>=0)s+=k?2:3;else if(sec.indexOf(a)>=0)s+=1;});
+    });
+    if(s>0&&!seen[i.url]){seen[i.url]=1;out.push({s:s,i:i});}
+  });
+  return out.sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.i);
+}
+let askLog=[];
+const CHAT_API='/api/lhl-chat';
+const ASK_AV='<span class="ask-av" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICONS['@ask'].p+'</svg></span>';
+function askRow(i){
+  const fav=isFav(i.ref);
+  return '<div class="ri"><a class="ri-c" href="'+esc(i.url)+'" target="_blank" rel="noopener"><b>'+esc(i.label)+'</b><small>'+esc(i.page)+' &middot; '+esc(i.section)+'</small></a>'+
+    '<button class="ri-a fav'+(fav?' on':'')+'" data-fav="'+esc(i.ref)+'" aria-pressed="'+fav+'" aria-label="'+(fav?'Remove from':'Save to')+' Favorites">'+(fav?'&#9733;':'&#9734;')+'</button></div>';
+}
+function askLogHTML(){
+  let h='<div class="ask-bot">'+ASK_AV+'<div class="ask-ans"><p>Ask me where something is at UT and I’ll point you to the right link.</p>'+
+    (askLog.length?'':'<div class="ask-chips">'+ASK_TRY.map(q=>'<button type="button" data-q="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div>')+'</div></div>';
+  askLog.forEach((m,k)=>{
+    h+='<div class="ask-me">'+esc(m.q)+'</div><div class="ask-bot">'+ASK_AV+'<div class="ask-ans">'+
+      (m.a.length?'<p>Here’s where to go. Star one to keep it in Favorites.</p>'+m.a.map(askRow).join('')
+                 :'<p>I couldn’t find that in Longhorn Links yet.'+(CHAT_API?'':' Try fewer words, or search the bar above.')+'</p>')+
+      (m.deep==='wait'?'<p class="ask-wait">Reading UT’s site…</p>'
+       :m.deep&&m.deep.html?'<div class="ask-deep">'+m.deep.html+'</div>'
+       :m.deep&&m.deep.err?'<p class="ask-err">'+esc(m.deep.err)+'</p>'
+       :CHAT_API?'<button type="button" class="ask-more" data-deep="'+k+'">'+(m.a.length?'Not what you needed? ':'')+'Search UT’s site</button>':'')+
+      '</div></div>';
+  });
+  return h;
+}
+function renderAsk(){
+  const log=$('askLog');if(!log)return;
+  log.innerHTML=askLogHTML();log.scrollTop=log.scrollHeight;
+}
+/* the same chat as a tile on the dashboard */
+const ASK_SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+function askTileHTML(t){
+  return '<article class="t ask-t '+t.tone+'" data-type="ask" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+W(t)+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
+    '<div class="t-h">'+iconFor(t)+'<div class="t-h-c"><h3>Ask</h3><div class="t-sub">Answers from every Longhorn Links page</div></div>'+
+    '<span class="tools"><button class="tool" data-a="tone" aria-label="Change tile colour" title="Change colour">'+I.tone+'</button>'+
+    '<button class="tool" data-a="del" aria-label="Remove tile" title="Remove tile">'+I.x+'</button></span></div>'+
+    '<div class="ask-log noscroll" data-asklog aria-live="polite">'+askLogHTML()+'</div>'+
+    '<form class="ask-f" data-askform><input type="text" name="q" placeholder="Ask anything about UT" aria-label="Ask a question" autocomplete="off" maxlength="300">'+
+    '<button type="submit" aria-label="Send">'+ASK_SEND+'</button></form></article>';
+}
+let askFocus=false;
+function askAfter(){
+  const b=$('bento');if(!b)return;
+  [].forEach.call(b.querySelectorAll('[data-asklog]'),el=>{el.scrollTop=el.scrollHeight;});
+  if(askFocus){askFocus=false;const i=b.querySelector('[data-askform] input');if(i)i.focus({preventScroll:true});}
+}
+function askRefresh(){
+  renderAsk();
+  if(tiles.some(t=>t.type==='ask')){quiet=true;render();quiet=false;}
+}
+/* The assistant proper: the same /api/lhl-chat call the live page makes, asked for only
+   when the instant directory matches were not enough. Paragraphs come back as light
+   markdown with [[id]] citations; everything is escaped first, then only those marks return. */
+let chatHistory=[],chatSeq=0;
+const CHAT_SID=(function(){
+  try{let v=sessionStorage.getItem('lhl-sid');
+    if(!v){v=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now()));sessionStorage.setItem('lhl-sid',v);}
+    return v;}catch(e){return null;}
+})();
+function chatInline(text,byId){
+  let h=esc(text);
+  h=h.replace(/\[\[([a-z0-9]+)\]\]/gi,(x,id)=>{const r=byId[id.toLowerCase()];
+    return r?'<a class="cite" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>':'';});
+  return h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+}
+function chatAnswerHTML(data){
+  const byId={};(data.sources||[]).forEach(r=>{if(r&&r.id)byId[String(r.id).toLowerCase()]=r;});
+  let html=data.heading?'<p><strong>'+esc(data.heading)+'</strong></p>':'',bullets=[];
+  const flush=()=>{if(bullets.length){html+='<ul>'+bullets.map(b=>'<li>'+b+'</li>').join('')+'</ul>';bullets=[];}};
+  (data.paragraphs||[]).filter(p=>typeof p==='string'&&p.trim()).forEach(p=>{
+    const t=p.trim(),m=t.match(/^[-*•]\s+(.*)$/);
+    if(m){bullets.push(chatInline(m[1],byId));return;}
+    flush();html+='<p>'+chatInline(t,byId)+'</p>';
+  });
+  flush();
+  const shown={};(data.paragraphs||[]).join(' ').replace(/\[\[([a-z0-9]+)\]\]/gi,(x,id)=>{shown[id.toLowerCase()]=1;return x;});
+  const extra=(data.sources||[]).filter(r=>r&&r.url&&!shown[String(r.id).toLowerCase()]).slice(0,4);
+  if(extra.length)html+='<p class="ask-k">Also useful</p>'+extra.map(r=>'<a class="ri" href="'+esc(r.url)+'" target="_blank" rel="noopener"><span class="ri-c"><b>'+esc(r.name)+'</b></span></a>').join('');
+  return html||'<p>No answer came back for that.</p>';
+}
+async function askDeep(k){
+  const m=askLog[k];if(!m||!CHAT_API||m.deep)return;
+  m.deep='wait';askRefresh();
+  const seq=++chatSeq;
+  try{
+    const res=await fetch(CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:m.q,audience:'everyone',history:chatHistory.slice(-8),sessionId:CHAT_SID,seq:seq})});
+    if(!(res.headers.get('content-type')||'').includes('application/json'))throw new Error('The assistant is not available right now.');
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error||'The assistant is unavailable. Please try again.');
+    if(!Array.isArray(data.paragraphs))throw new Error('The answer came back malformed.');
+    m.deep={html:chatAnswerHTML(data)};
+    chatHistory.push({role:'user',content:m.q},{role:'assistant',content:data.paragraphs.join('\n')});
+  }catch(err){m.deep={err:err.message||'Something went wrong.'};}
+  askRefresh();
+}
+function askSend(q,fromTile){
+  q=String(q).trim().slice(0,300);if(!q)return;
+  askLog.push({q:q,a:askFind(q)});renderAsk();
+  if(tiles.some(t=>t.type==='ask')){askFocus=!!fromTile;quiet=true;render();quiet=false;}
+}
+if(bento){
+  bento.addEventListener('submit',ev=>{
+    const f=ev.target.closest('form[data-askform]');if(!f)return;
+    ev.preventDefault();askSend(f.elements.q.value,true);
+  });
+  bento.addEventListener('click',ev=>{
+    if(!ev.target.closest('[data-asklog]'))return;
+    const c=ev.target.closest('button[data-q]');if(c){askSend(c.dataset.q,true);return;}
+    const d=ev.target.closest('button[data-deep]');if(d){askDeep(Number(d.dataset.deep));return;}
+    const f=ev.target.closest('button[data-fav]');if(f)toggleFav(f.dataset.fav);
+  });
+}
+function openAsk(){
+  const d=$('askDw'),s=$('scrim');if(!d||!s)return;
+  renderAsk();d.hidden=false;s.hidden=false;
+  requestAnimationFrame(()=>{d.classList.add('in');s.classList.add('in');});
+  if($('askQ'))$('askQ').focus();
+}
+function closeAsk(){
+  const d=$('askDw'),s=$('scrim');if(!d||!s||d.hidden)return;
+  d.classList.remove('in');
+  const other=($('dw')&&!$('dw').hidden)||($('sheet')&&!$('sheet').hidden);
+  if(!other)s.classList.remove('in');
+  setTimeout(()=>{d.hidden=true;if(!other)s.hidden=true;},280);
+}
+$('askBtn')&&$('askBtn').addEventListener('click',openAsk);
+$('closeAsk')&&$('closeAsk').addEventListener('click',closeAsk);
+$('askForm')&&$('askForm').addEventListener('submit',ev=>{ev.preventDefault();askSend($('askQ').value);$('askQ').value='';});
+$('askLog')&&$('askLog').addEventListener('click',ev=>{
+  const c=ev.target.closest('button[data-q]');if(c){askSend(c.dataset.q);return;}
+  const d=ev.target.closest('button[data-deep]');if(d){askDeep(Number(d.dataset.deep));return;}
+  const f=ev.target.closest('button[data-fav]');if(f){toggleFav(f.dataset.fav);renderAsk();}
 });
 
 /* ---------- library ---------- */
-let libPage='General';
 function groups(filter){
   const f=String(filter||'').trim().toLowerCase(),hit=s=>!f||String(s).toLowerCase().indexOf(f)>=0;
   const out=[];
-  const w=[{t:'cal',r:'',l:'Month calendar'},{t:'ask',r:'',l:'Ask'},{t:'events',r:'',l:'Upcoming events'}].filter(i=>hit(i.l));
+  const w=[{t:'today',r:'',l:'Right now'},{t:'ask',r:'',l:'Ask'},{t:'events',r:'',l:'Upcoming events'}].filter(i=>hit(i.l));
   if(w.length)out.push({name:'Widgets',items:w});
+  const pc=PICS.filter(p=>hit(p.label)||hit('pictures')).map(p=>({t:'pic',r:p.id,l:p.label}));
+  if(pc.length)out.push({name:'Pictures',own:true,items:pc});
   DATA.sections.forEach(sec=>{
-    if(!f&&sec.page!==libPage)return;
+    if(!f&&sec.page!==curPage)return;
     const links=(sec.items||[]).filter(i=>hit(i.label)||hit(sec.title)).map(i=>({t:'link',r:sec.title+'||'+i.label,l:i.label}));
     if(hit(sec.title)||links.length)out.push({name:sec.title,section:sec.title,items:links});
   });
-  // Pictures go last: they are the least-reached-for thing in here, so they
-  // should not sit between the student and the links.
-  const pc=PICS.filter(p=>hit(p.label)||hit('pictures')).map(p=>({t:'pic',r:p.id,l:p.label}));
-  if(hit('your own photo')||hit('upload'))pc.push({t:'own',r:'',l:'Your own photo'});
-  if(pc.length)out.push({name:'Pictures',items:pc});
   return out;
 }
 function renderLib(){
   const body=$('libBody');if(!body)return;
   const f=$('libq')?$('libq').value:'';
-  if($('libPages'))$('libPages').innerHTML=PAGES.map(p=>'<button type="button" role="tab" data-page="'+p+'" aria-selected="'+(p===libPage&&!f.trim())+'"'+(p===libPage&&!f.trim()?' class="on"':'')+'>'+p+'</button>').join('');
   const gs=groups(f);
   if(!gs.length){body.innerHTML='<p class="dw-none">Nothing matches that.</p>';return;}
+  // keep whichever groups the student has open across re-renders
+  const had=body.querySelector('details.g'),openNow={};
+  [].forEach.call(body.querySelectorAll('details.g[open]'),d=>openNow[d.dataset.g]=1);
   body.innerHTML=gs.map((g,gi)=>{
-    const open=(f||gi<2)?' open':'';
+    const open=(f||(had?openNow[g.name]:gi<2))?' open':'';
     const items=g.items.map(it=>{
-      const on=!WIDGET(it.t)&&it.t!=='pic'&&has(it.t,it.r);
-      return '<div class="li'+(on?' on':'')+'" data-t="'+esc(it.t)+'" data-r="'+esc(it.r)+'" data-l="'+esc(it.l)+'">'+
-        '<span>'+esc(it.l)+'</span><button type="button" aria-label="Add '+esc(it.l)+'">'+(on?'&#10003;':'+')+'</button></div>';
+      const on=has(it.t,it.r),fav=it.t==='link'&&isFav(it.r),l=esc(it.l);
+      const favBtn=it.t==='link'
+        ? '<button type="button" class="fav'+(fav?' on':'')+'" data-act="fav" aria-pressed="'+fav+'" aria-label="'+(fav?'Remove '+l+' from':'Add '+l+' to')+' Favorites" title="'+(fav?'Remove from Favorites':'Save to Favorites')+'">'+(fav?'&#9733;':'&#9734;')+'</button>'
+        : '';
+      const tileBtn='<button type="button" class="'+(on?'on':'')+'" data-act="tile" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+l+' from':'Add '+l+' to')+' your dashboard" title="'+(on?'Remove tile':'Add as its own tile')+'">'+(on?'&#10003;':'+')+'</button>';
+      return '<div class="li" data-t="'+esc(it.t)+'" data-r="'+esc(it.r)+'" data-l="'+l+'">'+
+        '<span>'+l+'</span>'+favBtn+tileBtn+'</div>';
     }).join('');
+    const sOn=!!g.section&&has('section',g.section);
     const secBtn=g.section
-      ? '<button class="addsec" type="button" data-sec="'+esc(g.section)+'"'+(has('section',g.section)?' disabled':'')+'>'+
-        (has('section',g.section)?'&#10003; Added':'+ Whole section')+'</button>'
-      : '';
-    return '<details class="g"'+open+'><summary><span class="a">&#9656;</span>'+esc(g.name)+
+      ? '<button class="addsec'+(sOn?' on':'')+'" type="button" data-sec="'+esc(g.section)+'" title="'+(sOn?'Remove this section from your dashboard':'Add the whole section as one tile')+'">'+
+        (sOn?'&#10003; Added':'Add Section')+'</button>'
+      : g.own?'<button class="addsec" type="button" data-own title="Add a photo from your device">+ Your photo</button>':'';
+    return '<details class="g" data-g="'+esc(g.name)+'"'+open+'><summary><span class="a">&#9656;</span>'+esc(g.name)+
       '<span class="c">'+g.items.length+'</span>'+secBtn+'</summary><div class="g-i">'+items+'</div></details>';
   }).join('');
 }
@@ -1876,29 +1955,27 @@ function closeLib(){
 }
 $('openLib')&&$('openLib').addEventListener('click',openLib);
 $('closeLib')&&$('closeLib').addEventListener('click',closeLib);
-$('scrim')&&$('scrim').addEventListener('click',()=>{closeSheet();closeLib();});
+$('scrim')&&$('scrim').addEventListener('click',()=>{closeDemo();closeSheet();closeLib();closeAsk();});
 $('libq')&&$('libq').addEventListener('input',renderLib);
-$('libPages')&&$('libPages').addEventListener('click',ev=>{
-  const b=ev.target.closest('button[data-page]');if(!b)return;
-  libPage=b.dataset.page;if($('libq'))$('libq').value='';renderLib();
-});
 $('libBody')&&$('libBody').addEventListener('click',ev=>{
-  // If the drawer was opened by clicking an open cell, the new tile goes
-  // there rather than wherever the next gap happens to be.
-  const aim=()=>{const c=picCell&&freeAt(picCell.col,picCell.row)?picCell:null;picCell=null;return c;};
   const sec=ev.target.closest('.addsec');
-  if(sec){ev.preventDefault();ev.stopPropagation();add('section',sec.dataset.sec,aim());return;}
-  const li=ev.target.closest('.li');
-  if(li&&ev.target.closest('button')){
-    if(li.dataset.t==='own'){picCell=picCell&&freeAt(picCell.col,picCell.row)?picCell:null;$('picFile')&&$('picFile').click();return;}
-    add(li.dataset.t,li.dataset.r,aim());
+  if(sec){
+    ev.preventDefault();ev.stopPropagation();
+    if(sec.hasAttribute('data-own')){$('ownPic')&&$('ownPic').click();return;}
+    has('section',sec.dataset.sec)?removeTile('section',sec.dataset.sec):add('section',sec.dataset.sec);
+    return;
   }
+  const btn=ev.target.closest('.li button');if(!btn)return;
+  const li=btn.closest('.li'),t=li.dataset.t,r=li.dataset.r;
+  if(btn.dataset.act==='fav')toggleFav(r);
+  else if(has(t,r))removeTile(t,r);
+  else add(t,r);
 });
 $('libBody')&&$('libBody').addEventListener('pointerdown',ev=>{
   if(ev.button!==0&&ev.pointerType==='mouse')return;
   if(ev.target.closest('button'))return;
   const li=ev.target.closest('.li');
-  if(!li||li.classList.contains('on'))return;
+  if(!li||has(li.dataset.t,li.dataset.r))return;
   arm(ev,{type:li.dataset.t,ref:li.dataset.r,label:li.dataset.l});
 });
 
@@ -1912,12 +1989,14 @@ function renderRes(q){
   const links=INDEX.filter(i=>hit(i.label)||hit(i.section)).slice(0,12);
   const evs=DATA.events.filter(e=>hit(e.title)||hit(e.where)||hit(e.desc)).slice(0,6);
   let h='';
-  if(secs.length)h+='<div class="res-k mono">Sections</div>'+secs.map(x=>
-    '<div class="ri"><span class="ri-c"><b>'+esc(x.title)+'</b><small>'+esc(x.page)+' &middot; '+(x.items||[]).length+' links</small></span>'+
-    '<button class="ri-a" data-t="section" data-r="'+esc(x.title)+'" aria-label="Add section">+</button></div>').join('');
-  if(links.length)h+='<div class="res-k mono">Resources</div>'+links.map(i=>
-    '<div class="ri"><a class="ri-c" href="'+esc(i.url)+'" target="_blank" rel="noopener"><b>'+esc(i.label)+'</b><small>'+esc(i.page)+' &middot; '+esc(i.section)+'</small></a>'+
-    '<button class="ri-a" data-t="link" data-r="'+esc(i.ref)+'" aria-label="Pin resource">+</button></div>').join('');
+  if(secs.length)h+='<div class="res-k mono">Sections</div>'+secs.map(x=>{
+    const on=has('section',x.title);
+    return '<div class="ri"><span class="ri-c"><b>'+esc(x.title)+'</b><small>'+esc(x.page)+' &middot; '+(x.items||[]).length+' links</small></span>'+
+    '<button class="ri-a'+(on?' on':'')+'" data-act="sec" data-r="'+esc(x.title)+'" aria-label="'+(on?'Remove section from':'Add section to')+' your dashboard">'+(on?'&#10003;':'+')+'</button></div>';}).join('');
+  if(links.length)h+='<div class="res-k mono">Resources</div>'+links.map(i=>{
+    const fav=isFav(i.ref);
+    return '<div class="ri"><a class="ri-c" href="'+esc(i.url)+'" target="_blank" rel="noopener"><b>'+esc(i.label)+'</b><small>'+esc(i.page)+' &middot; '+esc(i.section)+'</small></a>'+
+    '<button class="ri-a fav'+(fav?' on':'')+'" data-act="fav" data-r="'+esc(i.ref)+'" aria-pressed="'+fav+'" aria-label="'+(fav?'Remove from':'Save to')+' Favorites">'+(fav?'&#9733;':'&#9734;')+'</button></div>';}).join('');
   if(evs.length)h+='<div class="res-k mono">Events</div>'+evs.map(e=>
     '<a class="ri" href="'+esc(e.url||'#')+'"'+(e.url?' target="_blank" rel="noopener"':'')+'><span class="ri-c"><b>'+esc(e.title)+'</b><small>'+esc(e.date)+(e.time?' &middot; '+esc(e.time):'')+'</small></span></a>').join('');
   box.innerHTML=h||'<p class="res-0">Nothing matches that. Try &ldquo;registration&rdquo;, &ldquo;housing&rdquo; or &ldquo;career&rdquo;.</p>';
@@ -1925,8 +2004,10 @@ function renderRes(q){
 }
 $('q')&&$('q').addEventListener('input',e=>renderRes(e.target.value));
 $('res')&&$('res').addEventListener('click',ev=>{
-  const a=ev.target.closest('.ri-a');
-  if(a)add(a.dataset.t,a.dataset.r);
+  const a=ev.target.closest('.ri-a');if(!a)return;
+  if(a.dataset.act==='fav')toggleFav(a.dataset.r);
+  else has('section',a.dataset.r)?removeTile('section',a.dataset.r):add('section',a.dataset.r);
+  renderRes($('q').value);
 });
 
 /* ---------- backdrop picker ---------- */
@@ -1954,6 +2035,8 @@ document.addEventListener('keydown',ev=>{
   if(ev.key==='/'&&!/^(INPUT|TEXTAREA)$/.test(tag)){ev.preventDefault();$('q')&&$('q').focus();}
   if(ev.key==='Escape'){
     const p=$('bgPop');if(p&&!p.hidden){closePop();return;}
+    if($('demoSheet')&&!$('demoSheet').hidden){closeDemo();return;}
+    if($('askDw')&&!$('askDw').hidden){closeAsk();return;}
     const box=$('res');
     if(box&&!box.hidden){box.hidden=true;$('q')&&$('q').blur();return;}
     if($('sheet')&&!$('sheet').hidden){closeSheet();return;}
@@ -1973,21 +2056,9 @@ $('themeBtn')&&$('themeBtn').addEventListener('click',()=>{
 $('resetBtn')&&$('resetBtn').addEventListener('click',()=>{
   tiles=STARTER.map(t=>Object.assign({},t,t.refs?{refs:t.refs.slice()}:{}));render();renderLib();toast('Starter layout restored');
 });
-$('hintHow')&&$('hintHow').addEventListener('click',()=>{
-  // Reuses the existing sheet rather than introducing a second overlay.
-  if($('sheetKind'))$('sheetKind').textContent='Your board';
-  if($('sheetTitle'))$('sheetTitle').textContent='How it works';
-  if($('sheetSub'))$('sheetSub').textContent='Everything here is yours to rearrange. It saves to this browser.';
-  if($('sheetBody'))$('sheetBody').innerHTML=
-    '<div class="how-list">'+
-    '<p><b>Move a tile.</b> Drag it from anywhere that is not a link. Open cells light up as you go.</p>'+
-    '<p><b>Resize it.</b> Drag the corner handle. Tiles run from 1&times;1 up to 2&times;2.</p>'+
-    '<p><b>Fill a gap.</b> Tap an empty cell to add a tile, a pinned link, or a picture.</p>'+
-    '<p><b>Recolour a tile.</b> Use the circle button in its header.</p>'+
-    '<p><b>Ask a question.</b> The Ask tile answers from the directory instantly, and can search UT&rsquo;s site when you need more.</p>'+
-    '<p><b>Start over.</b> The reset button in the header restores the starter layout.</p></div>';
-  const sh=$('sheet'),sc=$('scrim');
-  if(sh&&sc){sh.hidden=false;sc.hidden=false;requestAnimationFrame(()=>{sh.classList.add('in');sc.classList.add('in');});}
+if(store.get(HINT_KEY)==='off'&&$('hint'))$('hint').hidden=true;
+$('hintX')&&$('hintX').addEventListener('click',()=>{
+  if($('hint'))$('hint').hidden=true;store.set(HINT_KEY,'off');
 });
 
 /* ---------- first-run drop hint ---------- */
@@ -2006,27 +2077,19 @@ $('hintHow')&&$('hintHow').addEventListener('click',()=>{
   setTimeout(()=>{dz.classList.remove('show','out');},inDone+1300+label.length*step+500);
 })();
 
-function hello(){
+(function(){
   const h=today.getHours(),el=$('hello');
   if(!el)return;
-  const nm=(store.get(NAME_KEY)||'').trim();
-  el.innerHTML=esc((h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm?', '+nm:''))+'<br><em>'+esc(today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</em>';
-}
-hello();
-if($('nameIn')){
-  $('nameIn').value=store.get(NAME_KEY)||'';
-  $('nameIn').addEventListener('input',e=>{store.set(NAME_KEY,e.target.value.slice(0,24));hello();});
-}
+  el.innerHTML=esc(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+'<br><em>Your Longhorn Links</em>';  // the date lives in the calendar square opposite
+})();
 
-/* First visit only: the drawer opens itself so the board is obviously
-   something you add to. Once someone has a saved board they have already
-   found it, and having it reopen every time would just be in the way. */
-if(!store.get(KEY))setTimeout(openLib,620);
-
-pullShared();
-applyBackdrop(store.get(BG_KEY)||'orange');
+applyBackdrop(store.get(BG_KEY)||'white');
 renderBackdrops();
+renderPages();
+pullShared();
 render();
+// a star added or removed on the general page in another tab shows up here without a reload
+window.addEventListener('storage',e=>{if(e.key===SHARED_FAV){pullShared();quiet=true;render();quiet=false;renderLib();}});
 // Same live layer mstc.html uses: events from the forwarded-email sweep, added
 // after first paint so a slow or failed request never blocks the board.
 fetch('/api/mstc-events').then(r=>r.ok?r.json():[]).then(list=>{
@@ -2038,38 +2101,178 @@ fetch('/api/mstc-events').then(r=>r.ok?r.json():[]).then(list=>{
   DATA.events=DATA.events.concat(fresh).sort((a,b)=>key(a)-key(b));
   quiet=true;render();quiet=false;
 }).catch(()=>{});
-
+// The library no longer opens by itself: "All sections" below the dashboard
+// now shows what can be added, and the drawer would cover it on first load.
 </script>
-<div class="chatwrap" id="chatwrap">
-  <div class="chat-scrim" data-chat-close></div>
-  <div class="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
-    <div class="chat-bar">
-      <span class="dot" aria-hidden="true"></span>
-      <b id="chatTitle">Assistant</b>
-      <button type="button" class="chat-icon" id="chatNew" aria-label="Start a new conversation" title="New conversation">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
-      <button type="button" class="chat-icon" data-chat-close aria-label="Close assistant">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="chat-thread" id="chatThread" role="log" aria-live="polite" aria-relevant="additions text"></div>
-    <div class="chat-foot">
-      <form class="chat-form" id="chatForm">
-        <label for="chatInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask a question</label>
-        <textarea id="chatInput" rows="1" placeholder="Ask about UT resources..." autocomplete="off"></textarea>
-        <button type="submit" class="chat-send" id="chatSend" aria-label="Send question">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </form>
-      <p class="chat-note">AI can make mistakes. Check the linked source for current details.</p>
-    </div>
-  </div>
-</div>
-<!-- First-visit intro for this board. Lazily pulls its own animation
-     only when the pop-up opens, so normal loads are unaffected. It takes
-     over the ? button in the capture phase, which is why the sheet
-     handler below it no longer fires for that button. -->
-<script src="/me-first-visit/first-visit.js" defer></script>
+<script>
+/* ============================================================================
+   Tutorial: a self-playing miniature of the board, built into the page.
+   Four steps loop - add a section, move a tile, resize it, send it back -
+   with a fake cursor doing what the student would do. The dots jump to a step.
+   ========================================================================== */
+window.MSTCDemo=(function(){
+  const SPEC={
+    rn:{t:'Right now',c:'#FF9500',tone:'ink',w:2,h:1},
+    up:{t:'Upcoming',c:'#FF3B30',w:1,h:2},
+    fav:{t:'Favorites',c:'#FFB800',tone:'accent',w:1,h:2},
+    acad:{t:'Academics',c:'#5856D6',w:1,h:1},
+    slot:{slot:true,w:1,h:1}
+  };
+  const CAT=[['acad','Academics','#5856D6'],['admin','Admin','#8E8E93'],['campus','Campus life','#34C759'],['adv','Advising','#007AFF']];
+  const STEPS=[
+    {cap:'Drag a section from <b>All sections</b> up to your dashboard.',run:addStep},
+    {cap:'Drag any tile to move it. The other tiles slide out of the way.',run:moveStep},
+    {cap:'Drag any edge or corner of a tile to resize it: outward to grow, inward to shrink.',run:sizeStep},
+    {cap:'Drag a section back down to <b>All sections</b> to remove it.',run:removeStep}
+  ];
+  let root=null,stage,cursor,capEl,dots=[],G,els={},cats={},catRect={},sz={},P={},token=null;
+
+  function geo(){
+    const W=stage.clientWidth,gap=8,cw=(W-3*gap)/4,rh=56,y0=24,dashH=3*rh+2*gap;
+    return {W:W,gap:gap,cw:cw,rh:rh,y0:y0,catY:y0+dashH+36};
+  }
+  function cell(c,r,w,h){return {x:c*(G.cw+G.gap),y:G.y0+r*(G.rh+G.gap),w:w*G.cw+(w-1)*G.gap,h:h*G.rh+(h-1)*G.gap};}
+  // the same first-fit packing as the real board, four units wide
+  function pack(order){
+    const occ=[],out={};
+    const free=(c,r,w,h)=>{for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++)if(occ[y]&&occ[y][x])return false;return true;};
+    order.forEach(id=>{
+      const s=sz[id];
+      for(let r=0;;r++){
+        let c=0;for(;c<=4-s.w;c++)if(free(c,r,s.w,s.h))break;
+        if(c<=4-s.w){for(let y=r;y<r+s.h;y++){occ[y]=occ[y]||[];for(let x=c;x<c+s.w;x++)occ[y][x]=1;}out[id]=cell(c,r,s.w,s.h);break;}
+      }
+    });
+    return out;
+  }
+  function tileEl(id,cls){
+    const s=SPEC[id]||{},e=document.createElement('div');
+    e.className='dm-t'+(s.tone?' '+s.tone:'')+(s.slot?' slot':'')+(cls?' '+cls:'');
+    if(!s.slot)e.innerHTML='<i style="background:'+s.c+'"></i><b>'+s.t+'</b><span></span><span></span>';
+    stage.appendChild(e);return e;
+  }
+  function place(e,r,ms){
+    e.style.transitionDuration=(ms||0)+'ms';
+    e.style.left=r.x+'px';e.style.top=r.y+'px';e.style.width=r.w+'px';e.style.height=r.h+'px';
+  }
+  // lay the board out in this order; 'skip' is the tile in hand, which follows the cursor instead
+  function apply(order,ms,skip){
+    P=pack(order);
+    order.forEach(id=>{if(id===skip)return;if(!els[id])els[id]=tileEl(id);place(els[id],P[id],ms);});
+    Object.keys(els).forEach(id=>{if(order.indexOf(id)<0&&id!==skip){els[id].remove();delete els[id];}});
+  }
+  function reset(order,sizes,dim){
+    Object.keys(els).forEach(id=>els[id].remove());els={};
+    sz={};Object.keys(SPEC).forEach(id=>sz[id]={w:SPEC[id].w,h:SPEC[id].h});
+    Object.keys(sizes||{}).forEach(id=>sz[id]=sizes[id]);
+    apply(order,0);
+    cats.acad.classList.toggle('dim',!!dim);
+    press(false);
+  }
+  function cur(x,y,ms){cursor.style.transitionDuration=ms+'ms';cursor.style.left=x+'px';cursor.style.top=y+'px';}
+  function press(on){cursor.classList.toggle('down',on);}
+  function carry(e,ox,oy,x,y,ms){cur(x,y,ms);e.style.transitionDuration=ms+'ms';e.style.left=(x-ox)+'px';e.style.top=(y-oy)+'px';}
+  function sleep(ms,tk){return new Promise((res,rej)=>{tk.timers.push(setTimeout(()=>tk.dead?rej(0):res(),ms));});}
+
+  async function addStep(tk){
+    reset(['rn','up','fav'],null,false);
+    cur(G.W*0.6,G.catY+G.rh+4,0);
+    await sleep(600,tk);
+    const cr=catRect.acad,ox=cr.w*0.45,oy=cr.h*0.55;
+    cur(cr.x+ox,cr.y+oy,700);await sleep(850,tk);
+    press(true);
+    const g=tileEl('acad','lift');place(g,cr,0);els.acad=g;cats.acad.classList.add('dim');
+    const t=cell(2,0,1,1);
+    carry(g,ox,oy,t.x+ox,t.y+oy,1000);
+    await sleep(450,tk);apply(['rn','slot','up','fav'],420,'acad');
+    await sleep(650,tk);
+    press(false);g.classList.remove('lift');apply(['rn','acad','up','fav'],260);
+    await sleep(1300,tk);
+  }
+  async function moveStep(tk){
+    reset(['rn','acad','up','fav'],null,true);
+    cur(G.W*0.6,G.catY+G.rh+4,0);
+    await sleep(500,tk);
+    const r=P.fav,ox=r.w/2,oy=22,g=els.fav;
+    cur(r.x+ox,r.y+oy,700);await sleep(850,tk);
+    press(true);g.classList.add('lift');
+    const t=cell(0,0,1,2);
+    carry(g,ox,oy,t.x+ox,t.y+oy,1000);
+    await sleep(450,tk);apply(['fav','rn','acad','up'],420,'fav');
+    await sleep(650,tk);
+    press(false);g.classList.remove('lift');apply(['fav','rn','acad','up'],260);
+    await sleep(1300,tk);
+  }
+  async function sizeStep(tk){
+    const order=['fav','rn','acad','up'];
+    reset(order,null,true);
+    cur(G.W*0.6,G.catY+G.rh+4,0);
+    await sleep(500,tk);
+    const r=P.acad,ix=r.x+r.w/2,iy=r.y+r.h-3,g=els.acad;   // the bottom edge
+    cur(ix,iy,700);await sleep(850,tk);
+    g.classList.add('hot');press(true);
+    cur(ix,iy+G.rh+G.gap,800);
+    await sleep(380,tk);sz.acad={w:1,h:2};apply(order,420);
+    await sleep(650,tk);
+    press(false);g.classList.remove('hot');
+    await sleep(1300,tk);
+  }
+  async function removeStep(tk){
+    reset(['fav','rn','acad','up'],{acad:{w:1,h:2}},true);
+    cur(G.W*0.6,G.catY+G.rh+4,0);
+    await sleep(500,tk);
+    const r=P.acad,ox=r.w/2,oy=22,g=els.acad;
+    cur(r.x+ox,r.y+oy,700);await sleep(850,tk);
+    press(true);g.classList.add('lift');
+    const c=catRect.acad;
+    carry(g,ox,oy,c.x+ox,c.y+oy,1000);
+    await sleep(450,tk);apply(['fav','rn','up'],420,'acad');
+    await sleep(650,tk);
+    press(false);g.classList.remove('lift');place(g,c,280);g.style.opacity='0';cats.acad.classList.remove('dim');
+    await sleep(320,tk);g.remove();delete els.acad;
+    await sleep(1300,tk);
+  }
+
+  function setStep(i){
+    capEl.innerHTML='<span>'+(i+1)+' of '+STEPS.length+'</span>'+STEPS[i].cap;
+    dots.forEach((d,j)=>d.setAttribute('aria-current',String(j===i)));
+  }
+  function stop(){if(token){token.dead=true;token.timers.forEach(clearTimeout);token=null;}}
+  async function loop(from){
+    stop();
+    const tk={dead:false,timers:[]};token=tk;
+    let i=from;
+    try{for(;;){setStep(i);await STEPS[i].run(tk);i=(i+1)%STEPS.length;}}catch(e){}
+  }
+  return {
+    mount(host){
+      this.unmount();
+      root=document.createElement('div');root.className='dm';
+      root.innerHTML='<div class="dm-stage" aria-hidden="true"><div class="dm-lab">Your dashboard</div><div class="dm-lab dm-lab-cat">All sections</div>'+
+        '<svg class="dm-cur" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.7-4.4 3 6.6 3.1-1.4-3-6.5 6.4-.3Z" fill="#1D1D1F" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>'+
+        '<div class="dm-foot"><p class="dm-cap" aria-live="polite"></p><div class="dm-dots" role="group" aria-label="Tutorial steps"></div></div>';
+      host.appendChild(root);
+      stage=root.querySelector('.dm-stage');cursor=root.querySelector('.dm-cur');capEl=root.querySelector('.dm-cap');
+      G=geo();
+      stage.style.height=(G.catY+G.rh+12)+'px';
+      root.querySelector('.dm-lab-cat').style.top=(G.catY-24)+'px';
+      els={};cats={};catRect={};
+      CAT.forEach((c,i)=>{
+        const e=document.createElement('div');e.className='dm-t cat';
+        e.innerHTML='<i style="background:'+c[2]+'"></i><b>'+c[1]+'</b><span></span><span></span>';
+        const r={x:i*(G.cw+G.gap),y:G.catY,w:G.cw,h:G.rh};
+        place(e,r,0);stage.appendChild(e);cats[c[0]]=e;catRect[c[0]]=r;
+      });
+      const dw=root.querySelector('.dm-dots');
+      dots=STEPS.map((s,i)=>{
+        const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Step '+(i+1));
+        b.addEventListener('click',()=>loop(i));dw.appendChild(b);return b;
+      });
+      loop(0);
+    },
+    unmount(){stop();if(root)root.remove();root=null;}
+  };
+})();
+</script>
 </body>
 </html>
