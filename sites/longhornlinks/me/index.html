@@ -943,11 +943,10 @@ function renderBackdrops(){
 }
 
 /* ---------- state ---------- */
-// The student's dashboard starts with the three personal widgets only;
+// The student's dashboard starts with Favorites alone, far left;
 // every section waits in "All sections" below until it is dragged up.
 const STARTER=[
-  {uid:'a',type:'ask',  ref:null,col:0,row:0,w:2,h:2,tone:'plain'},
-  {uid:'c',type:'pins', refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & “What I Owe”','UT Essentials||UT Email (Office 365)'],col:2,row:0,w:2,h:2,tone:'accent'}
+  {uid:'c',type:'pins', refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & “What I Owe”','UT Essentials||UT Email (Office 365)'],col:0,row:0,w:1,h:2,tone:'accent'}
 ];
 // The order "All sections" shows: the everyday six first, then the rest as the data lists them.
 const CAT_FIRST=[];
