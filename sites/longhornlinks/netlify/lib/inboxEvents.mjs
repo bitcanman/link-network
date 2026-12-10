@@ -33,51 +33,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-11-30"
  },
  {
-  "id": "inbox-b299c57074",
-  "program": "general",
-  "title": "Austin Startup Connections",
-  "date": "2026-12-09",
-  "endDate": null,
-  "dateLabel": "Wednesday, December 9, 2026",
-  "time": "6:00pm - 9:00pm",
-  "where": "",
-  "desc": "Meet people across Austin’s technology and startup community through structured, one-on-one conversations based on shared interests. Students exploring startup careers are welcome, you don’t need to be a founder to participate.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-12-08"
- },
- {
-  "id": "inbox-58f639a621",
-  "program": "mstc",
-  "title": "Military-Connected Monthly Mentorship Meetup",
-  "date": "2026-12-09",
-  "endDate": null,
-  "dateLabel": "Wednesday, December 9, 2026",
-  "time": "6:00 PM",
-  "where": "STATION Austin, 701 Brazos St., Austin, TX",
-  "desc": "Connect with Austin's military-connected entrepreneurial community through a monthly meetup focused on mentorship, professional development, and networking.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-12-09"
- },
- {
-  "id": "inbox-b791ab4713",
-  "program": "general",
-  "title": "Student Ticket Purchase for CFP First Round Home Game",
-  "date": "2026-12-09",
-  "endDate": null,
-  "dateLabel": "Wednesday, December 9, 2026",
-  "time": "12:00 PM",
-  "where": "",
-  "desc": "Access to purchase student tickets for the CFP First Round Home Game begins.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-12-09"
- },
- {
   "id": "inbox-a5e8176f56",
   "program": "mstc",
   "title": "AI for Creatives & Entrepreneurs: Annual Review & Future Proofing for 2027",
@@ -226,6 +181,21 @@ export const inboxEvents = [
   "kind": "Event",
   "sourceUrl": "",
   "verifiedAt": "2026-12-09"
+ },
+ {
+  "id": "inbox-e53f222d69",
+  "program": "general",
+  "title": "GSLI: Energy, Water, and Technology: Previewing the 2027 Texas Legislative Session",
+  "date": "2027-01-08",
+  "endDate": null,
+  "dateLabel": "Friday, January 8, 2027",
+  "time": "",
+  "where": "",
+  "desc": "This event will discuss challenges related to energy, water, and technology with experts from various fields.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-10"
  },
  {
   "id": "inbox-97d6fcfc0e",
