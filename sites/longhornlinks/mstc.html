@@ -665,6 +665,23 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 .t.ink .cal-d,.t.accent .cal-d{border-color:color-mix(in srgb,currentColor 16%,transparent)}
 .cal-m{padding:0 3px;font-size:10px;color:var(--ink-3)}
 .cal.roomy .cal-d{padding:6px 6px;gap:4px}
+/* narrow day cells: one-line abbreviations instead of dots */
+.cal-d .cal-e.sm{padding:1px 4px;border-radius:4px;font-size:9.5px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.cal-d .cal-m.sm{padding:0 2px;font-size:9px;line-height:1.2}
+.cal.compact .cal-d{gap:2px;padding:3px 3px}
+/* header controls: remote filter and sync */
+.cal-sp{flex:1 1 0;min-width:4px}
+.cal-nav.flt{width:auto;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.cal-nav.flt.on{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.sync-o{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:var(--r-sm);background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.sync-o:hover{background:var(--fill)}
+.sync-o b{display:block;font-size:14.5px;font-weight:600}
+.sync-o small{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-3);line-height:1.4}
+.sync-o em{margin-left:auto;font-style:normal;color:var(--ink-3)}
+.sync-seg{display:flex;gap:4px;margin:2px 10px 10px;padding:3px;border-radius:999px;background:var(--fill);width:max-content}
+.sync-seg button{border:0;border-radius:999px;padding:5px 12px;background:none;color:var(--ink-2);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.sync-seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.sync-note{margin:12px 12px 0;font-size:12px;color:var(--ink-3);line-height:1.5}
 /* ---------- Me page additions on top of the MSTC dashboard: page switcher, calendar, pictures, Ask ---------- */
 .seg{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:var(--fill)}
 .seg button{display:inline-flex;align-items:center;height:28px;padding:0 13px;border:0;border-radius:7px;background:transparent;font:500 13px var(--sans);color:var(--ink-2);cursor:pointer}
@@ -811,7 +828,7 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-h">
-    <div style="flex:1"><span class="mono" style="color:var(--ink-3)">Section</span>
+    <div style="flex:1"><span class="mono" id="sheetKind" style="color:var(--ink-3)">Section</span>
       <h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
     <button class="b b-sq" id="closeSheet" aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -1528,6 +1545,11 @@ if(bento){
     const a=btn.dataset.a;
     if(a==='calprev'||a==='calnext'||a==='caltoday'){calOff=a==='caltoday'?0:calOff+(a==='calprev'?-1:1);quiet=true;render();quiet=false;return;}
     if(a==='calday'){openDaySheet(btn.dataset.d);return;}
+    if(a==='calfilter'){
+      calFilter=CAL_FILTERS[(CAL_FILTERS.indexOf(calFilter)+1)%CAL_FILTERS.length];store.set('lhl-mstc-cal-filter',calFilter);
+      quiet=true;render();quiet=false;toast(calFilter==='all'?'Showing all events':'Showing '+CAL_FILTER_LABEL[calFilter].toLowerCase()+' events');return;
+    }
+    if(a==='calsync'){openSyncSheet();return;}
     if(a==='unpin'){
       const t=tiles[i];
       t.refs=t.refs.filter(r=>r!==btn.dataset.ref);
@@ -1561,6 +1583,7 @@ function openSheet(title,uid){
   const sec=BY_TITLE[title];if(!sec)return;
   const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
   sheetUid=uid||null;
+  if($('sheetKind'))$('sheetKind').textContent='Section';
   if($('sheetTitle'))$('sheetTitle').textContent=sec.title;
   if($('sheetSub'))$('sheetSub').textContent=sec.subtitle||((sec.items||[]).length+' links in this section');
   if($('sheetBody'))$('sheetBody').innerHTML=sheetRows(sec);
@@ -1576,6 +1599,13 @@ function closeSheet(){
 }
 $('closeSheet')&&$('closeSheet').addEventListener('click',closeSheet);
 $('sheetBody')&&$('sheetBody').addEventListener('click',ev=>{
+  const m=ev.target.closest('button[data-sync-mode]');
+  if(m){syncMode=m.dataset.syncMode;$('sheetBody').innerHTML=syncBody();return;}
+  if(ev.target.closest('button[data-sync-copy]')){
+    const u=feedUrl(),done=()=>toast('Feed link copied');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>toast(u));else toast(u);
+    return;
+  }
   const btn=ev.target.closest('button[data-a]');if(!btn)return;
   const t=tiles.filter(x=>x.uid===sheetUid)[0];if(!t)return;
   if(btn.dataset.a==='hide')t.hidden=hiddenOf(t).concat([btn.dataset.label]);
@@ -1674,36 +1704,73 @@ $('closeDemo')&&$('closeDemo').addEventListener('click',closeDemo);
 let calOff=0;
 const calMonth=()=>new Date(today.getFullYear(),today.getMonth()+calOff,1);
 const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-function eventsOn(d){return DATA.events.filter(e=>{const s=evStart(e),x=evEnd(e);return !!s&&s<=d&&x>=d;});}
+// Remote vs in person, read from the location text (events have no field for it).
+// Online with optional in-person viewing counts as both. Same rule as the
+// /api/mstc-calendar.ics feed.
+const isRemote=e=>/\b(online|virtual|zoom|remote|webinar|livestream)\b/i.test(e.where||'');
+const isInPerson=e=>!isRemote(e)||/\bin[- ]person\b/i.test(e.where||'');
+const CAL_FILTERS=['all','inperson','remote'],CAL_FILTER_LABEL={all:'All',inperson:'In person',remote:'Remote'};
+let calFilter=CAL_FILTERS.indexOf(store.get('lhl-mstc-cal-filter'))>=0?store.get('lhl-mstc-cal-filter'):'all';
+const calPass=e=>calFilter==='remote'?isRemote(e):calFilter==='inperson'?isInPerson(e):true;
+function eventsOn(d){return DATA.events.filter(e=>{const s=evStart(e),x=evEnd(e);return !!s&&s<=d&&x>=d&&calPass(e);});}
 function calHTML(t){
   const m=calMonth(),y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1-m.getDay());
   const weeks=Math.ceil((m.getDay()+new Date(y,mo+1,0).getDate())/7);
   const inner=t.h*ROW+(t.h-1)*GAP,cellH=(inner-78)/weeks,roomy=W(t)>=3&&cellH>=44;
-  const chips=roomy?Math.max(1,Math.floor((cellH-26)/26)):0,tk=dayKey(mid(today));
+  // Too narrow for full chips but tall enough for a line: small one-line abbreviations.
+  const compact=!roomy&&cellH>=40;
+  const chips=roomy?Math.max(1,Math.floor((cellH-26)/26)):compact?Math.max(1,Math.floor((cellH-22)/16)):0,tk=dayKey(mid(today));
   let cells='SMTWTFS'.split('').map(c=>'<div class="cal-w">'+c+'</div>').join('');
   for(let i=0;i<weeks*7;i++){
     const d=new Date(first.getFullYear(),first.getMonth(),first.getDate()+i),ev=eventsOn(d);
     const out=d.getMonth()!==mo,cls='cal-d'+(out?' out':'')+(dayKey(d)===tk?' now':'')+(i>=(weeks-1)*7?' last':'');
     if(out){cells+='<div class="'+cls+'"></div>';continue;}
     let inside='<span class="cal-n">'+d.getDate()+'</span>';
-    if(ev.length&&roomy){
-      const show=ev.length>chips?Math.max(1,chips-1):ev.length;
-      inside+=ev.slice(0,show).map(e=>'<span class="cal-e'+(ev.length===1&&cellH>=74?' wrap':'')+'">'+esc(e.short||e.title)+'</span>').join('')+
-        (ev.length>show?'<span class="cal-m">+'+(ev.length-show)+' more</span>':'');
+    if(ev.length&&(roomy||compact)){
+      const show=ev.length>chips?Math.max(1,chips-1):ev.length,sm=compact?' sm':'';
+      inside+=ev.slice(0,show).map(e=>'<span class="cal-e'+sm+(roomy&&ev.length===1&&cellH>=74?' wrap':'')+'" title="'+esc(e.title)+'">'+esc(e.short||e.title)+'</span>').join('')+
+        (ev.length>show?'<span class="cal-m'+sm+'">+'+(ev.length-show)+(compact?'':' more')+'</span>':'');
     }else if(ev.length)inside+='<span class="cal-dot"></span>';
     cells+=ev.length
       ? '<button type="button" class="'+cls+'" data-a="calday" data-d="'+d.getTime()+'" aria-label="'+esc(d.toLocaleDateString('en-US',{month:'long',day:'numeric'}))+', '+ev.length+(ev.length===1?' event':' events')+'">'+inside+'</button>'
       : '<div class="'+cls+'">'+inside+'</div>';
   }
   const arrow=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'m15 18-6-6 6-6':'m9 18 6-6-6-6')+'"/></svg>';
-  return '<article class="t cal '+t.tone+(roomy?' roomy':'')+'" data-type="cal" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+W(t)+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
+  return '<article class="t cal '+t.tone+(roomy?' roomy':compact?' compact':'')+'" data-type="cal" data-uid="'+t.uid+'" style="grid-column:'+(t.col+1)+'/span '+W(t)+';grid-row:'+(t.row+1)+'/span '+t.h+'">'+
     '<div class="t-h">'+iconFor(t)+'<div class="t-h-c"><div class="cal-h"><h3>'+esc(m.toLocaleDateString('en-US',{month:'long',year:'numeric'}))+'</h3>'+
     '<button class="cal-nav" data-a="calprev" aria-label="Previous month">'+arrow(-1)+'</button>'+
     '<button class="cal-nav" data-a="calnext" aria-label="Next month">'+arrow(1)+'</button>'+
-    (calOff?'<button class="cal-nav txt" data-a="caltoday">Today</button>':'')+'</div></div>'+
+    (calOff?'<button class="cal-nav txt" data-a="caltoday">Today</button>':'')+'<span class="cal-sp"></span>'+
+    '<button class="cal-nav flt'+(calFilter!=='all'?' on':'')+'" data-a="calfilter" title="Show all, in-person or remote events" aria-label="Filter: '+CAL_FILTER_LABEL[calFilter]+'">'+CAL_FILTER_LABEL[calFilter]+'</button>'+
+    '<button class="cal-nav" data-a="calsync" title="Sync to your calendar app" aria-label="Sync to your calendar app">'+syncIcon+'</button></div></div>'+
     '<span class="tools"><button class="tool" data-a="tone" aria-label="Change tile colour" title="Change colour">'+I.tone+'</button>'+
     '<button class="tool" data-a="del" aria-label="Remove tile" title="Remove tile">'+I.x+'</button></span></div>'+
     '<div class="cal-b">'+cells+'</div></article>';
+}
+const syncIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg>';
+/* Sync: subscribe to /api/mstc-calendar.ics, which carries every MSTC event
+   (forwarded-email ones included) and refreshes in the student's calendar app. */
+const FEED='https://longhornlinks.com/api/mstc-calendar.ics';
+let syncMode='all';
+const feedUrl=()=>FEED+(syncMode==='all'?'':'?mode='+syncMode);
+function syncBody(){
+  const web=feedUrl().replace(/^https:/,'webcal:');
+  const seg='<div class="sync-seg" role="group" aria-label="Which events">'+CAL_FILTERS.map(f=>'<button type="button" data-sync-mode="'+f+'" aria-pressed="'+(f===syncMode)+'">'+CAL_FILTER_LABEL[f]+'</button>').join('')+'</div>';
+  return seg+
+    '<a class="sync-o" href="'+esc(web)+'"><span><b>Apple Calendar or Outlook</b><small>Opens your calendar app to subscribe</small></span><em>&#8599;</em></a>'+
+    '<a class="sync-o" href="https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web)+'" target="_blank" rel="noopener"><span><b>Google Calendar</b><small>Adds it under Other calendars</small></span><em>&#8599;</em></a>'+
+    '<button type="button" class="sync-o" data-sync-copy><span><b>Copy the feed link</b><small>'+esc(feedUrl())+'</small></span></button>'+
+    '<p class="sync-note">Subscribing keeps it up to date: new MSTC events, including ones that arrive by email, show up when your calendar app next refreshes (usually within a few hours).</p>';
+}
+function openSyncSheet(){
+  const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
+  sheetUid=null;syncMode=calFilter;
+  if($('sheetKind'))$('sheetKind').textContent='Calendar';
+  $('sheetTitle').textContent='Sync MSTC events';
+  $('sheetSub').textContent='Subscribe once and they stay in your own calendar.';
+  $('sheetBody').innerHTML=syncBody();
+  s.hidden=false;sc.hidden=false;
+  requestAnimationFrame(()=>{s.classList.add('in');sc.classList.add('in');});
 }
 function openDaySheet(ms){
   const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
