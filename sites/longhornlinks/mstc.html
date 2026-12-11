@@ -872,6 +872,9 @@ const TONES=['plain','accent','ink'];
 const ROW=128, GAP=14, MAXW=4, MAXH=4, MAXROWS=60;
 // the chat (and the calendar, when it returns) cannot go below 2x2
 const minS=t=>t&&(t.type==='cal'||t.type==='ask')?2:1;
+// New tiles start at their minimum, except the calendar: it arrives full width and
+// tall enough to name each day's events (see calHTML's roomy mode).
+const startSize=type=>type==='cal'?{w:MAXW,h:MAXH}:{w:minS({type:type}),h:minS({type:type})};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
@@ -1231,8 +1234,8 @@ function add(type,ref,cell,from){
   if(has(type,ref)){toast('Already on your dashboard');return;}
   const id=uid();
   if(from)flipFrom[id]=from;
-  const sz=minS({type:type});
-  tiles.push({uid:id,type:type,ref:WIDGET(type)?null:(ref||null),col:0,row:0,w:sz,h:sz,tone:'plain'});
+  const sz=startSize(type);
+  tiles.push({uid:id,type:type,ref:WIDGET(type)?null:(ref||null),col:0,row:0,w:sz.w,h:sz.h,tone:'plain'});
   render();renderLib();toast('Added to your dashboard');
 }
 function removeTile(type,ref){
@@ -1448,7 +1451,7 @@ function finish(commit){
     render();
   }else{
     if(has(a.spec.type,a.spec.ref)){render();toast('Already on your dashboard');return;}
-    const sz=minS({type:a.spec.type}),t={uid:uid(),type:a.spec.type,ref:WIDGET(a.spec.type)?null:(a.spec.ref||null),col:0,row:0,w:sz,h:sz,tone:'plain'};
+    const sz=startSize(a.spec.type),t={uid:uid(),type:a.spec.type,ref:WIDGET(a.spec.type)?null:(a.spec.ref||null),col:0,row:0,w:sz.w,h:sz.h,tone:'plain'};
     a.list[a.list.indexOf(a.slot)]=t;
     tiles=a.list;
     if(from)flipFrom[t.uid]=from;
@@ -1912,10 +1915,9 @@ $('askLog')&&$('askLog').addEventListener('click',ev=>{
 function groups(filter){
   const f=String(filter||'').trim().toLowerCase(),hit=s=>!f||String(s).toLowerCase().indexOf(f)>=0;
   const out=[];
-  const w=[{t:'today',r:'',l:'Right now'},{t:'ask',r:'',l:'Ask'},{t:'events',r:'',l:'Upcoming events'}].filter(i=>hit(i.l));
+  const w=[{t:'today',r:'',l:'Right now'},{t:'ask',r:'',l:'Ask'},{t:'events',r:'',l:'Upcoming events'},{t:'cal',r:'',l:'Calendar'}].filter(i=>hit(i.l));
   if(w.length)out.push({name:'Widgets',items:w});
-  const pc=PICS.filter(p=>hit(p.label)||hit('pictures')).map(p=>({t:'pic',r:p.id,l:p.label}));
-  if(pc.length)out.push({name:'Pictures',own:true,items:pc});
+  // No Pictures group on /mstc: the board is for program links and events.
   DATA.sections.forEach(sec=>{
     if(!f&&sec.page!==curPage)return;
     const links=(sec.items||[]).filter(i=>hit(i.label)||hit(sec.title)).map(i=>({t:'link',r:sec.title+'||'+i.label,l:i.label}));
