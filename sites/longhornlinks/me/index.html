@@ -56,7 +56,13 @@
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);background-color:var(--bg);background-repeat:repeat;background-attachment:fixed;
   font-family:var(--sans);-webkit-font-smoothing:antialiased}
-body.busy{user-select:none}
+body.busy{user-select:none;-webkit-user-select:none}
+/* Touch: tiles and catalog cards are drag handles, so a long press must not
+   start iOS text selection or the link preview / copy callout. */
+@media (pointer:coarse){
+  .bento,.cat-grid,#libBody{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .bento .t,.cat-card{-webkit-tap-highlight-color:transparent}
+}
 body.busy.dragging{cursor:grabbing}
 body.busy.sizing{cursor:nwse-resize}
 a{color:inherit}
@@ -1445,27 +1451,47 @@ function finish(commit){
     render();renderLib();toast('Added to your dashboard');
   }
 }
-/* A press becomes a drag only after ~5px, so a plain click still opens the link
-   or presses the button it landed on - only a real drag swallows the click. */
-function arm(ev,spec){
+/* One press-to-drag gesture for moving and resizing.
+   Mouse: a press becomes a drag after a few px, so a plain click still opens
+   the link or presses the button it landed on - only a real drag swallows it.
+   Touch: a swipe has to stay a scroll, so a tile lifts only after a short hold
+   (HOLD_MS) without moving; moving first lets the page scroll as normal. While
+   a drag is live, touchmove is cancelled so the page cannot scroll under it. */
+const HOLD_MS=320,HOLD_SLOP=10;
+function gesture(ev,threshold,begin,onMove){
+  const touch=ev.pointerType==='touch'||ev.pointerType==='pen';
   const sx=ev.clientX,sy=ev.clientY;
-  let live=false;
+  let live=false,timer=0;
+  const go=()=>{
+    live=true;
+    try{const sel=window.getSelection&&window.getSelection();if(sel&&sel.removeAllRanges)sel.removeAllRanges();}catch(e){}
+    begin({clientX:sx,clientY:sy});
+    if(touch&&navigator.vibrate)try{navigator.vibrate(8);}catch(e){}
+  };
+  if(touch)timer=setTimeout(go,HOLD_MS);
   function move(e){
     if(!live){
-      if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<5)return;
-      live=true;startDrag({clientX:sx,clientY:sy},spec);
+      const d=Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy);
+      if(touch){if(d>HOLD_SLOP)off();return;}   // moved before the hold: it's a scroll
+      if(d<threshold)return;
+      go();
     }
     e.preventDefault();
-    moveDrag(e.clientX,e.clientY);
+    onMove(e.clientX,e.clientY);
     edgeScroll(e.clientY);
   }
-  function off(){window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel);}
+  function off(){clearTimeout(timer);window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel);}
   function up(){off();if(live){swallowClick=true;setTimeout(()=>{swallowClick=false;},400);finish(true);}}
   function cancel(){off();if(live)finish(false);}
   window.addEventListener('pointermove',move,{passive:false});
   window.addEventListener('pointerup',up);
   window.addEventListener('pointercancel',cancel);
 }
+function arm(ev,spec){gesture(ev,5,p=>startDrag(p,spec),moveDrag);}
+// iOS Safari only stops a scroll from touchmove itself, not from pointer events.
+document.addEventListener('touchmove',e=>{if(act)e.preventDefault();},{passive:false});
+// A long press on a link would otherwise open the system menu mid-drag.
+document.addEventListener('contextmenu',e=>{if(act||(e.target.closest&&e.target.closest('.bento,.cat-grid,#libBody')&&matchMedia('(pointer:coarse)').matches))e.preventDefault();});
 
 const bento=$('bento');
 if(bento){
@@ -1477,18 +1503,8 @@ if(bento){
     // a press on any edge or corner resizes; anywhere else moves (buttons keep their own click)
     const zone=ev.target.closest('button')?null:edgeZone(card,ev.clientX,ev.clientY);
     if(zone){
-      ev.preventDefault();
-      const sx=ev.clientX,sy=ev.clientY;let live=false;
-      const move=e=>{
-        if(!live){if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)<4)return;live=true;startResize({clientX:sx,clientY:sy},card,t,zone);}
-        e.preventDefault();moveResize(e.clientX,e.clientY);edgeScroll(e.clientY);
-      };
-      const off=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cxl);};
-      const up=()=>{off();if(live){swallowClick=true;setTimeout(()=>{swallowClick=false;},400);finish(true);}};
-      const cxl=()=>{off();if(live)finish(false);};
-      window.addEventListener('pointermove',move,{passive:false});
-      window.addEventListener('pointerup',up);
-      window.addEventListener('pointercancel',cxl);
+      if(ev.pointerType==='mouse')ev.preventDefault();
+      gesture(ev,4,p=>startResize(p,card,t,zone),moveResize);
       return;
     }
     // links and buttons start a drag too; a plain click on them still works
