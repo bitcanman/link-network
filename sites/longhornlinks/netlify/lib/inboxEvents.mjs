@@ -18,36 +18,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-02"
  },
  {
-  "id": "inbox-2433ed1a69",
-  "program": "general",
-  "title": "How to Decide Between an Academic and Nonacademic Career",
-  "date": "2026-12-07",
-  "endDate": "2026-12-10",
-  "dateLabel": "Monday, December 7, 2026",
-  "time": "11-11:45 a.m.",
-  "where": "Virtual",
-  "desc": "Participate in the Beyond the Professoriate Series to explore career options beyond academia.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-11-30"
- },
- {
-  "id": "inbox-a5e8176f56",
-  "program": "mstc",
-  "title": "AI for Creatives & Entrepreneurs: Annual Review & Future Proofing for 2027",
-  "date": "2026-12-10",
-  "endDate": null,
-  "dateLabel": "Thursday, December 10, 2026",
-  "time": "6:30 PM",
-  "where": "STATION Austin, 701 Brazos St., Austin, TX",
-  "desc": "Join Austin's AI for Creatives & Entrepreneurs community for a year-end discussion about artificial intelligence and preparing for the opportunities ahead in 2027.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-12-09"
- },
- {
   "id": "inbox-177a8874b3",
   "program": "mstc",
   "title": "Fall 2026 Texas Venture Labs Investment Competition",
