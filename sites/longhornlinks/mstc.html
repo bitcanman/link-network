@@ -59,6 +59,8 @@ body.busy{user-select:none;-webkit-user-select:none}
 /* Touch: tiles and catalog cards are drag handles, so a long press must not
    start iOS text selection or the link preview / copy callout. */
 @media (pointer:coarse){
+  /* iOS zooms the page into any field under 16px when it is focused */
+  input,textarea,select{font-size:16px!important}
   .bento,.cat-grid,#libBody{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .bento .t,.cat-card{-webkit-tap-highlight-color:transparent}
 }
@@ -1972,18 +1974,34 @@ if(bento){
     const f=ev.target.closest('button[data-fav]');if(f)toggleFav(f.dataset.fav);
   });
 }
+/* On a phone the keyboard shrinks the visual viewport but not the layout one,
+   so a full-height drawer ends up half under the keyboard and iOS scrolls the
+   page to compensate. Open drawers are fitted to the visible area instead, so
+   the chat box sits right above the keyboard and nothing behind it moves. */
+let askScrollY=null;
+function fitDrawers(){
+  const vv=window.visualViewport,touch=matchMedia('(pointer:coarse)').matches;
+  document.querySelectorAll('.dw').forEach(d=>{
+    if(!vv||!touch||d.hidden){d.style.top=d.style.height=d.style.bottom='';return;}
+    d.style.top=vv.offsetTop+'px';d.style.height=vv.height+'px';d.style.bottom='auto';
+  });
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',fitDrawers);visualViewport.addEventListener('scroll',fitDrawers);}
 function openAsk(){
   const d=$('askDw'),s=$('scrim');if(!d||!s)return;
-  renderAsk();d.hidden=false;s.hidden=false;
+  if(d.hidden)askScrollY=window.scrollY;
+  renderAsk();d.hidden=false;s.hidden=false;fitDrawers();
   requestAnimationFrame(()=>{d.classList.add('in');s.classList.add('in');});
-  if($('askQ'))$('askQ').focus();
+  if($('askQ'))$('askQ').focus({preventScroll:true});
 }
 function closeAsk(){
   const d=$('askDw'),s=$('scrim');if(!d||!s||d.hidden)return;
+  if(askScrollY!=null&&Math.abs(window.scrollY-askScrollY)>1)window.scrollTo({top:askScrollY,behavior:'instant'});
+  askScrollY=null;
   d.classList.remove('in');
   const other=($('dw')&&!$('dw').hidden)||($('sheet')&&!$('sheet').hidden);
   if(!other)s.classList.remove('in');
-  setTimeout(()=>{d.hidden=true;if(!other)s.hidden=true;},280);
+  setTimeout(()=>{d.hidden=true;if(!other)s.hidden=true;fitDrawers();},280);
 }
 $('askBtn')&&$('askBtn').addEventListener('click',openAsk);
 $('closeAsk')&&$('closeAsk').addEventListener('click',closeAsk);
@@ -2038,9 +2056,9 @@ function renderLib(){
 }
 function openLib(){
   const d=$('dw'),s=$('scrim');if(!d||!s)return;
-  renderLib();d.hidden=false;s.hidden=false;
+  renderLib();d.hidden=false;s.hidden=false;fitDrawers();
   requestAnimationFrame(()=>{d.classList.add('in');s.classList.add('in');});
-  if($('libq'))$('libq').focus();
+  if($('libq'))$('libq').focus({preventScroll:true});
 }
 function closeLib(){
   const d=$('dw'),s=$('scrim');if(!d||!s)return;
