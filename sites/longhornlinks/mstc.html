@@ -973,11 +973,11 @@ function renderBackdrops(){
 }
 
 /* ---------- state ---------- */
-// The student's dashboard starts with the month calendar, Favorites beside it;
+// The student's dashboard starts with Favorites on the left, the month calendar beside it;
 // every section waits in "All sections" below until it is dragged up.
 const STARTER=[
-  {uid:'k',type:'cal',  ref:null,col:0,row:0,w:2,h:3,tone:'plain'},
-  {uid:'c',type:'pins', refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & “What I Owe”','UT Essentials||UT Email (Office 365)'],col:2,row:0,w:1,h:2,tone:'accent'}
+  {uid:'c',type:'pins', refs:['Academics & Classes||Canvas (LMS)','Registration & Records||MyUT Student Portal','Registration & Records||Register for Classes','Tuition & Financial Aid||Tuition & “What I Owe”','UT Essentials||UT Email (Office 365)'],col:0,row:0,w:1,h:2,tone:'accent'},
+  {uid:'k',type:'cal',  ref:null,col:1,row:0,w:2,h:3,tone:'plain'}
 ];
 // The order "All sections" shows: the everyday six first, then the rest as the data lists them.
 const CAT_FIRST=[];
