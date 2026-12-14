@@ -123,6 +123,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-09"
  },
  {
+  "id": "inbox-ffd36e9db5",
+  "program": "general",
+  "title": "Texas Longhorns vs. Boise State Broncos",
+  "date": "2026-12-19",
+  "endDate": null,
+  "dateLabel": "Saturday, December 19, 2026",
+  "time": "",
+  "where": "Darrell K Royal-Texas Memorial Stadium",
+  "desc": "The University is set to host another exciting chapter in the Longhorns' College Football Playoff journey as they prepare to take the field against Boise State. This matchup is crucial for Texas and the University community.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-14"
+ },
+ {
   "id": "inbox-637802d7d2",
   "program": "general",
   "title": "Drop-in Office Hours with Matthew Strebe",
