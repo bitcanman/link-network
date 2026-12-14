@@ -93,6 +93,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-09"
  },
  {
+  "id": "inbox-cb388c53f5",
+  "program": "general",
+  "title": "FedTech's Crucible Ignitor Program Info Session",
+  "date": "2026-12-16",
+  "endDate": null,
+  "dateLabel": "Wednesday, December 16, 2026",
+  "time": "12:00 PM",
+  "where": "Zoom",
+  "desc": "An info session for a program that matches entrepreneurs with patented lab technologies to help build companies.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-14"
+ },
+ {
   "id": "inbox-2cecfbb3df",
   "program": "general",
   "title": "CFP First Round Home Game vs. Boise State",
@@ -106,6 +121,36 @@ export const inboxEvents = [
   "kind": "Event",
   "sourceUrl": "",
   "verifiedAt": "2026-12-09"
+ },
+ {
+  "id": "inbox-637802d7d2",
+  "program": "general",
+  "title": "Drop-in Office Hours with Matthew Strebe",
+  "date": "2026-12-22",
+  "endDate": null,
+  "dateLabel": "Tuesday, December 22, 2026",
+  "time": "11:00 AM-1:00 PM",
+  "where": "Zoom",
+  "desc": "Drop-in hours to meet with Matthew Strebe for career advising.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-14"
+ },
+ {
+  "id": "inbox-1c04c960d8",
+  "program": "general",
+  "title": "Drop-in Office Hours with Matthew Strebe",
+  "date": "2026-12-29",
+  "endDate": null,
+  "dateLabel": "Tuesday, December 29, 2026",
+  "time": "6:00-8:00 PM",
+  "where": "Zoom",
+  "desc": "Additional drop-in hours with Matthew Strebe for career advising.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-14"
  },
  {
   "id": "inbox-e53f222d69",
