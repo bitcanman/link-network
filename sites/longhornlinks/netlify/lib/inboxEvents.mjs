@@ -18,36 +18,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-02"
  },
  {
-  "id": "inbox-35ffb6a548",
-  "program": "mstc",
-  "title": "Claude Code Community Meetup",
-  "date": "2026-12-14",
-  "endDate": null,
-  "dateLabel": "Monday, December 14, 2026",
-  "time": "6:00 PM",
-  "where": "STATION Austin, 701 Brazos St., Austin, TX",
-  "desc": "Explore how developers and technology professionals are using AI-powered coding tools to build products and improve software development workflows.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-12-09"
- },
- {
-  "id": "inbox-dbe9121628",
-  "program": "mstc",
-  "title": "Healthcare Innovation Meetup",
-  "date": "2026-12-14",
-  "endDate": null,
-  "dateLabel": "Monday, December 14, 2026",
-  "time": "6:00 PM",
-  "where": "STATION Austin, 701 Brazos St., Austin, TX",
-  "desc": "Connect with Austin's healthcare innovation community and meet professionals working across healthcare technology, entrepreneurship, and emerging solutions.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-12-09"
- },
- {
   "id": "inbox-6c5bd58402",
   "program": "mstc",
   "title": "Austin International Founders Meetup",
