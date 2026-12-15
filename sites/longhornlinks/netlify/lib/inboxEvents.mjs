@@ -108,6 +108,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-14"
  },
  {
+  "id": "inbox-49397e3149",
+  "program": "general",
+  "title": "The Band Perry",
+  "date": "2026-12-19",
+  "endDate": null,
+  "dateLabel": "Saturday, December 19, 2026",
+  "time": "",
+  "where": "LBJ Lawn",
+  "desc": "The Band Perry will perform with special guest Mason Lively prior to the Texas Football game against Boise State. Free admission!",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-15"
+ },
+ {
   "id": "inbox-637802d7d2",
   "program": "general",
   "title": "Drop-in Office Hours with Matthew Strebe",
