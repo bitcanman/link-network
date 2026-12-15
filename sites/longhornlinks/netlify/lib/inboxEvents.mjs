@@ -123,6 +123,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-14"
  },
  {
+  "id": "inbox-d27d5803eb",
+  "program": "mba",
+  "title": "Career Consulting Availability",
+  "date": "2026-12-23",
+  "endDate": "2027-01-03",
+  "dateLabel": "Wednesday, December 23, 2026",
+  "time": "",
+  "where": "Zoom",
+  "desc": "Career Team will be on winter holiday from Dec 23 to Jan 3. Drop-ins are on hiatus and will resume on January 12, 2027.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "https://longhornlinks.com/mba",
+  "verifiedAt": "2026-12-15"
+ },
+ {
   "id": "inbox-1c04c960d8",
   "program": "general",
   "title": "Drop-in Office Hours with Matthew Strebe",
