@@ -18,36 +18,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-02"
  },
  {
-  "id": "inbox-6c5bd58402",
-  "program": "mstc",
-  "title": "Austin International Founders Meetup",
-  "date": "2026-12-15",
-  "endDate": null,
-  "dateLabel": "Tuesday, December 15, 2026",
-  "time": "6:30 PM",
-  "where": "STATION Austin, 701 Brazos St., Austin, TX",
-  "desc": "Connect with international entrepreneurs, investors, and professionals navigating the global startup ecosystem.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-12-09"
- },
- {
-  "id": "inbox-0ede3649a0",
-  "program": "mstc",
-  "title": "FIESTA Austin Startup Pitch & Networking Night",
-  "date": "2026-12-15",
-  "endDate": null,
-  "dateLabel": "Tuesday, December 15, 2026",
-  "time": "5:30 PM – 8:30 PM",
-  "where": "STATION Austin, 701 Brazos St., Austin, TX",
-  "desc": "An evening of startup pitches and networking, bringing together founders and investors.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-11-25"
- },
- {
   "id": "inbox-65abe23b9d",
   "program": "mstc",
   "title": "Austin Forum's Infectious Generosity Book Discussion",
