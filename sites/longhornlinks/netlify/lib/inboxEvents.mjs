@@ -18,6 +18,21 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-02"
  },
  {
+  "id": "inbox-a7fc66d84b",
+  "program": "general",
+  "title": "#2 Men’s Basketball vs. Memphis",
+  "date": "2026-12-16",
+  "endDate": null,
+  "dateLabel": "Wednesday, December 16, 2026",
+  "time": "8:00 PM",
+  "where": "The Frank Erwin Center",
+  "desc": "Support the Longhorns at this exciting basketball match.",
+  "url": null,
+  "kind": "Event",
+  "sourceUrl": "",
+  "verifiedAt": "2026-12-16"
+ },
+ {
   "id": "inbox-65abe23b9d",
   "program": "mstc",
   "title": "Austin Forum's Infectious Generosity Book Discussion",
