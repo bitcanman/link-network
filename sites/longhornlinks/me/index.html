@@ -495,6 +495,17 @@ body{background-attachment:fixed}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 /* ---------- two zones: the student's dashboard on top, every section below ---------- */
 .zone-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+/* first visit only: one clear next step, gone after the first star or added tile */
+.welcome{position:relative;display:flex;gap:16px;align-items:center;margin:0 0 22px;padding:20px 52px 20px 22px;border-radius:var(--r);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
+.welcome-c{min-width:0}
+.welcome h2{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.welcome p{margin:0 0 14px;max-width:58ch;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.welcome-a{display:flex;flex-wrap:wrap;gap:8px}
+.welcome .b svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.welcome .b:not(.b-ink){background:var(--card);color:var(--ink)}
+.welcome-x{position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--ink-3);font-size:20px;line-height:1;cursor:pointer}
+.welcome-x:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+@media (max-width:600px){.welcome{padding:16px 42px 16px 16px;margin-bottom:18px}.welcome h2{font-size:17px}.welcome p{font-size:13.5px;margin-bottom:12px}.welcome-a .b{flex:1 1 0}}
 .zone-h h2{margin:0;font-size:17px;font-weight:650;letter-spacing:-.015em;color:var(--ink)}
 .zone-h p{margin:0;font-size:12.5px;color:var(--ink-3)}
 .cat{padding:8px 0 48px;border-radius:var(--r);transition:background .16s,box-shadow .16s}
@@ -787,6 +798,18 @@ button.cal-d:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}
     </div>
   </div>
 
+  <section class="welcome" id="welcome" aria-labelledby="welcomeH" hidden>
+    <div class="welcome-c">
+      <h2 id="welcomeH">Make this yours.</h2>
+      <p>Star the links you use and add the sections you need. It saves on this device, no account needed.</p>
+      <div class="welcome-a">
+        <button class="b b-ink" type="button" id="welcomeAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add tiles</button>
+        <button class="b" type="button" id="welcomeTour">Take the tour</button>
+      </div>
+    </div>
+    <button class="welcome-x" type="button" id="welcomeX" aria-label="Dismiss">&times;</button>
+  </section>
+
   <div class="zone-h"><h2>Your dashboard</h2></div>
   <div class="board">
     <div class="bento" id="bento"></div>
@@ -1002,6 +1025,8 @@ function normalize(t){
   if(t.type==='section')t.hidden=Array.isArray(t.hidden)?t.hidden.filter(x=>typeof x==='string'):[];
   return t;
 }
+// a first visit is one with no saved board yet; the welcome card shows only then
+const FIRST_VISIT=!store.get(KEY);
 function load(){
   try{
     const raw=store.get(KEY);
@@ -1110,12 +1135,13 @@ function meta(t){
 }
 const hiddenOf=t=>Array.isArray(t.hidden)?t.hidden:[];
 const linksOf=t=>(BY_TITLE[t.ref].items||[]).filter(i=>hiddenOf(t).indexOf(i.label)<0);
-function secRowHTML(i,sec){
+// keep: no × (catalog cards and sheets opened from them have no tile to remove a link from)
+function secRowHTML(i,sec,keep){
   const ref=sec+'||'+i.label,on=isFav(ref);
   return '<div class="r pin"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
     '<span>'+esc(i.label)+'</span><em>&#8599;</em></a>'+
     '<button class="star'+(on?' on':'')+'" data-a="star" data-ref="'+esc(ref)+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+esc(i.label)+' from':'Add '+esc(i.label)+' to')+' Favorites" title="'+(on?'In Favorites':'Add to Favorites')+'">'+(on?'&#9733;':'&#9734;')+'</button>'+
-    '<button class="unpin" data-a="hide" data-label="'+esc(i.label)+'" aria-label="Remove '+esc(i.label)+' from this tile" title="Remove from this tile">&times;</button></div>';
+    (keep?'':'<button class="unpin" data-a="hide" data-label="'+esc(i.label)+'" aria-label="Remove '+esc(i.label)+' from this tile" title="Remove from this tile">&times;</button>')+'</div>';
 }
 function rowHTML(label,url){
   return '<a class="r" href="'+esc(url)+'" target="_blank" rel="noopener"><span>'+esc(label)+'</span><em>&#8599;</em></a>';
@@ -1245,7 +1271,7 @@ function add(type,ref,cell,from){
   if(from)flipFrom[id]=from;
   const sz=minS({type:type});
   tiles.push({uid:id,type:type,ref:WIDGET(type)?null:(ref||null),col:0,row:0,w:sz,h:sz,tone:'plain'});
-  render();renderLib();toast('Added to your dashboard');
+  welcomeDone();render();renderLib();toast('Added to your dashboard');
 }
 function removeTile(type,ref){
   const t=findTile(type,ref);if(!t)return;
@@ -1260,7 +1286,7 @@ function toggleFav(ref){
   }
   if(!p){p={uid:uid(),type:'pins',refs:[],col:0,row:0,w:1,h:2,tone:'accent'};tiles.push(p);}
   p.refs.push(ref);
-  render();renderLib();toast('Added to Favorites');
+  render();renderLib();welcomeDone();toast('Added to Favorites');
 }
 
 /* ============================================================================
@@ -1464,7 +1490,7 @@ function finish(commit){
     a.list[a.list.indexOf(a.slot)]=t;
     tiles=a.list;
     if(from)flipFrom[t.uid]=from;
-    render();renderLib();toast('Added to your dashboard');
+    welcomeDone();render();renderLib();toast('Added to your dashboard');
   }
 }
 /* One press-to-drag gesture for moving and resizing.
@@ -1569,18 +1595,18 @@ if(bento){
 }
 
 /* ---------- section sheet ---------- */
-let sheetUid=null;
+let sheetUid=null,sheetSec=null;
 function sheetRows(sec){
   const t=tiles.filter(x=>x.uid===sheetUid)[0],hid=t?hiddenOf(t):[];
   const keep=(sec.items||[]).filter(i=>hid.indexOf(i.label)<0),gone=(sec.items||[]).filter(i=>hid.indexOf(i.label)>=0);
-  return keep.map(i=>t?secRowHTML(i,sec.title):rowHTML(i.label,i.url)).join('')+
+  return keep.map(i=>secRowHTML(i,sec.title,!t)).join('')+
     (gone.length?'<div class="res-k mono">Removed from this tile</div>'+gone.map(i=>
       '<div class="r gone"><span>'+esc(i.label)+'</span><button class="back" data-a="show" data-label="'+esc(i.label)+'">Add back</button></div>').join(''):'');
 }
 function openSheet(title,uid){
   const sec=BY_TITLE[title];if(!sec)return;
   const s=$('sheet'),sc=$('scrim');if(!s||!sc)return;
-  sheetUid=uid||null;
+  sheetUid=uid||null;sheetSec=title;
   if($('sheetTitle'))$('sheetTitle').textContent=sec.title;
   if($('sheetSub'))$('sheetSub').textContent=sec.subtitle||((sec.items||[]).length+' links in this section');
   if($('sheetBody'))$('sheetBody').innerHTML=sheetRows(sec);
@@ -1597,8 +1623,8 @@ function closeSheet(){
 $('closeSheet')&&$('closeSheet').addEventListener('click',closeSheet);
 $('sheetBody')&&$('sheetBody').addEventListener('click',ev=>{
   const btn=ev.target.closest('button[data-a]');if(!btn)return;
+  if(btn.dataset.a==='star'){toggleFav(btn.dataset.ref);if(BY_TITLE[sheetSec])$('sheetBody').innerHTML=sheetRows(BY_TITLE[sheetSec]);return;}
   const t=tiles.filter(x=>x.uid===sheetUid)[0];if(!t)return;
-  if(btn.dataset.a==='star'){toggleFav(btn.dataset.ref);$('sheetBody').innerHTML=sheetRows(BY_TITLE[t.ref]);return;}
   if(btn.dataset.a==='hide')t.hidden=hiddenOf(t).concat([btn.dataset.label]);
   else if(btn.dataset.a==='show')t.hidden=hiddenOf(t).filter(l=>l!==btn.dataset.label);
   render();
@@ -1637,7 +1663,7 @@ function catCardHTML(title){
     '<div class="t-h">'+iconFor({type:'section',ref:title})+'<div class="t-h-c">'+
       '<button class="t-open" data-a="open" aria-label="See all links in '+esc(title)+'"><h3>'+esc(title)+'</h3><span class="cv" aria-hidden="true"><svg viewBox="0 0 24 24">'+ICONS['@chev'].p+'</svg></span></button>'+
     '</div></div>'+
-    '<div class="t-body noscroll">'+(open?items:items.slice(0,CAT_SHOW)).map(i=>rowHTML(i.label,i.url)).join('')+more+'</div></article>';
+    '<div class="t-body noscroll">'+(open?items:items.slice(0,CAT_SHOW)).map(i=>secRowHTML(i,title,true)).join('')+more+'</div></article>';
 }
 function renderCatalog(){
   const g=$('catGrid');if(!g)return;
@@ -1650,6 +1676,7 @@ if(catGrid){
     const btn=ev.target.closest('button[data-a]');if(!btn)return;
     const title=btn.closest('.cat-card').dataset.sec;
     if(btn.dataset.a==='open')openSheet(title,null);
+    else if(btn.dataset.a==='star')toggleFav(btn.dataset.ref);
     else if(btn.dataset.a==='more'){catOpen[title]=!catOpen[title];renderCatalog();
       const b=$('catGrid').querySelector('.cat-card[data-sec="'+title.replace(/"/g,'\\"')+'"] .more');if(b)b.focus();}
   });
@@ -1686,6 +1713,21 @@ function closeDemo(){
   setTimeout(()=>{s.hidden=true;if(!other)sc.hidden=true;if(window.MSTCDemo)window.MSTCDemo.unmount();},220);
 }
 $('howBtn')&&$('howBtn').addEventListener('click',openDemo);
+
+/* ---------- welcome card ---------- */
+const WELCOME_KEY='lhl-me-welcome-done';
+function welcomeDone(){
+  store.set(WELCOME_KEY,'1');
+  const w=$('welcome');if(!w||w.hidden)return;
+  if(MOTION)w.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:200,easing:'ease',fill:'forwards'}).onfinish=()=>{w.hidden=true;};
+  else w.hidden=true;
+}
+// shown from a first visit until the first star, added tile or ✕; boards saved before this card existed never see it
+if(FIRST_VISIT&&store.get(WELCOME_KEY)!=='1')store.set(WELCOME_KEY,'pending');
+if($('welcome')&&(store.get(WELCOME_KEY)==='pending'||/[?&]welcome\b/.test(location.search)))$('welcome').hidden=false;
+$('welcomeX')&&$('welcomeX').addEventListener('click',welcomeDone);
+$('welcomeTour')&&$('welcomeTour').addEventListener('click',openDemo);
+$('welcomeAdd')&&$('welcomeAdd').addEventListener('click',()=>openLib());
 $('howBtn2')&&$('howBtn2').addEventListener('click',openDemo);
 $('closeDemo')&&$('closeDemo').addEventListener('click',closeDemo);
 
