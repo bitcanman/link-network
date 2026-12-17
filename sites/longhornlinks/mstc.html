@@ -32,6 +32,7 @@
    whatever order the tiles happen to flow in.
    ========================================================================= */
 :root{
+  --canvas:#FFFFFF;
   --bg:#F5F5F7; --card:#FFFFFF; --card-2:#F2F2F7;
   --ink:#1D1D1F; --ink-2:#424245; --ink-3:#86868B;
   --line:#E5E5EA; --line-2:#C7C7CC;
@@ -44,7 +45,7 @@
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
 }
 :root[data-theme="dark"]{
-  --bg:#000000; --card:#1C1C1E; --card-2:#2C2C2E;
+  --canvas:#000000; --bg:#000000; --card:#1C1C1E; --card-2:#2C2C2E;
   --ink:#F5F5F7; --ink-2:#C7C7CC; --ink-3:#8E8E93;
   --line:#2C2C2E; --line-2:#48484A;
   --accent:#E0701F; --accent-ink:#FFFFFF; --accent-soft:#3A2312;  /* burnt orange, lifted for dark backgrounds */
@@ -187,6 +188,13 @@ button.t-open:hover .cv{transform:translateX(3px);color:var(--accent)}
 .r.pin:hover .unpin{opacity:1}
 .unpin:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
 @media(hover:none){.unpin{opacity:.6}}
+/* the star beside each link in a section tile saves it to Favorites; a starred one stays lit */
+.star{flex:none;width:23px;height:23px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--ink-3);font-size:14px;line-height:1;padding:0;opacity:0;transition:opacity .14s,background .14s,color .14s}
+.r.pin:hover .star,.star.on{opacity:1}
+.star.on{color:#E0A100}
+.star:hover{background:color-mix(in srgb,#FFB800 26%,transparent);color:#E0A100}
+.t.ink .star.on{color:#FFD24D}
+@media(hover:none){.star{opacity:.6}.star.on{opacity:1}}
 
 .ev{display:flex;gap:10px;padding:8px 9px;border-radius:var(--r-sm);text-decoration:none;color:inherit;transition:background .13s;min-width:0}
 .ev:hover{background:var(--card-2)}
@@ -451,6 +459,8 @@ footer{border-top:.5px solid var(--line-2)}
 .sheet-b .r.pin{height:auto;min-height:40px;padding:6px 6px 6px 10px}
 .sheet-b .r.pin .pin-a span{font-size:14.5px;white-space:normal}
 .sheet-b .unpin{opacity:.55}
+.sheet-b .star{opacity:.7}
+.sheet-b .star.on{opacity:1}
 .r.gone{height:auto;min-height:40px;padding:6px 6px 6px 10px}
 .r.gone span{color:var(--ink-3);font-size:14.5px;white-space:normal}
 .r.gone:hover{background:transparent}
@@ -941,7 +951,8 @@ function linkByRef(ref){
 // tone says what sits on the canvas itself (greeting, footer): 'dark' = light text, 'light' = dark text, none = follow the theme
 const BACKDROPS=[
   // ring: the swatch's outline in the picker; sw: the swatch fill, when the page fill would barely show in a small circle
-  {id:'white', label:'White',  color:'#FFFFFF', img:'none', size:'auto', tone:'light', ring:'#BF5700'},
+  // White is the plain canvas and follows the theme: white in light mode, black in dark (where it drops its tone)
+  {id:'white', label:'White',  color:'var(--canvas)', img:'none', size:'auto', tone:'light', follow:true, ring:'#BF5700', sw:'#FFFFFF'},
   {id:'black', label:'Black',  color:'#000000', img:'none', size:'auto', tone:'dark',  ring:'#FFFFFF'},
   {id:'orange',label:'Orange', color:'', img:"linear-gradient(176deg,color-mix(in srgb,#BF5700 26%,var(--bg)) 0%,var(--bg) 46%)", size:'cover', ring:'#000000',
    sw:"linear-gradient(176deg,color-mix(in srgb,#BF5700 40%,#fff) 0%,#fff 100%)"},
@@ -958,7 +969,8 @@ function applyBackdrop(id){
   // the reset button wears the backdrop: its fill, with the swatch's ring colour for border and icon
   document.documentElement.style.setProperty('--app-bg',b.sw||b.color||'#FFFFFF');
   document.documentElement.style.setProperty('--app-ring',b.ring||'#BF5700');
-  if(b.tone)document.documentElement.setAttribute('data-bgtone',b.tone);else document.documentElement.removeAttribute('data-bgtone');
+  const tone=b.follow&&document.documentElement.getAttribute('data-theme')==='dark'?'':b.tone;
+  if(tone)document.documentElement.setAttribute('data-bgtone',tone);else document.documentElement.removeAttribute('data-bgtone');
   store.set(BG_KEY,b.id);
   const host=$('bgs');
   if(host)[].slice.call(host.children).forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.bg===b.id)));
@@ -1129,9 +1141,11 @@ function meta(t){
 }
 const hiddenOf=t=>Array.isArray(t.hidden)?t.hidden:[];
 const linksOf=t=>(BY_TITLE[t.ref].items||[]).filter(i=>hiddenOf(t).indexOf(i.label)<0);
-function secRowHTML(i){
+function secRowHTML(i,sec){
+  const ref=sec+'||'+i.label,on=isFav(ref);
   return '<div class="r pin"><a class="pin-a" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+
     '<span>'+esc(i.label)+'</span><em>&#8599;</em></a>'+
+    '<button class="star'+(on?' on':'')+'" data-a="star" data-ref="'+esc(ref)+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove '+esc(i.label)+' from':'Add '+esc(i.label)+' to')+' Favorites" title="'+(on?'In Favorites':'Add to Favorites')+'">'+(on?'&#9733;':'&#9734;')+'</button>'+
     '<button class="unpin" data-a="hide" data-label="'+esc(i.label)+'" aria-label="Remove '+esc(i.label)+' from this tile" title="Remove from this tile">&times;</button></div>';
 }
 function rowHTML(label,url){
@@ -1154,11 +1168,11 @@ function bodyHTML(t,n){
   if(t.type==='section'){
     const l=linksOf(t);
     if(!l.length)return '<div class="t-foot">Every link is removed. Open the title to add them back.</div>';
-    if(t.open)return l.map(secRowHTML).join('')+moreRowHTML(true,0);
-    if(l.length<=n)return l.map(secRowHTML).join('');
+    if(t.open)return l.map(i=>secRowHTML(i,t.ref)).join('')+moreRowHTML(true,0);
+    if(l.length<=n)return l.map(i=>secRowHTML(i,t.ref)).join('');
     const per=Math.max(1,Math.floor(n/W(t)));             // link lines that fit
     const show=Math.max(1,(per-1)*W(t));                  // keep the last full line for the more row
-    return l.slice(0,show).map(secRowHTML).join('')+moreRowHTML(false,l.length-show);
+    return l.slice(0,show).map(i=>secRowHTML(i,t.ref)).join('')+moreRowHTML(false,l.length-show);
   }
   if(t.type==='pins')return t.refs.length?t.refs.slice(0,n).map(pinRowHTML).join(''):'<div class="t-foot">Star a link in Add tiles or search to save it here.</div>';
   if(t.type==='link'){const l=linkByRef(t.ref);return rowHTML('Open link',l.url);}
@@ -1582,6 +1596,7 @@ if(bento){
     else if(a==='tone'){tiles[i].tone=TONES[(TONES.indexOf(tiles[i].tone)+1)%TONES.length];render();}
     else if(a==='more'){toggleTileOpen(tiles[i]);}
     else if(a==='open'){openSheet(tiles[i].ref,tiles[i].uid);}
+    else if(a==='star'){toggleFav(btn.dataset.ref);}
     else if(a==='hide'){
       const t=tiles[i];t.hidden=hiddenOf(t).concat([btn.dataset.label]);
       render();toast('Removed from this tile');
@@ -1594,7 +1609,7 @@ let sheetUid=null;
 function sheetRows(sec){
   const t=tiles.filter(x=>x.uid===sheetUid)[0],hid=t?hiddenOf(t):[];
   const keep=(sec.items||[]).filter(i=>hid.indexOf(i.label)<0),gone=(sec.items||[]).filter(i=>hid.indexOf(i.label)>=0);
-  return keep.map(i=>t?secRowHTML(i):rowHTML(i.label,i.url)).join('')+
+  return keep.map(i=>t?secRowHTML(i,sec.title):rowHTML(i.label,i.url)).join('')+
     (gone.length?'<div class="res-k mono">Removed from this tile</div>'+gone.map(i=>
       '<div class="r gone"><span>'+esc(i.label)+'</span><button class="back" data-a="show" data-label="'+esc(i.label)+'">Add back</button></div>').join(''):'');
 }
@@ -1627,6 +1642,7 @@ $('sheetBody')&&$('sheetBody').addEventListener('click',ev=>{
   }
   const btn=ev.target.closest('button[data-a]');if(!btn)return;
   const t=tiles.filter(x=>x.uid===sheetUid)[0];if(!t)return;
+  if(btn.dataset.a==='star'){toggleFav(btn.dataset.ref);$('sheetBody').innerHTML=sheetRows(BY_TITLE[t.ref]);return;}
   if(btn.dataset.a==='hide')t.hidden=hiddenOf(t).concat([btn.dataset.label]);
   else if(btn.dataset.a==='show')t.hidden=hiddenOf(t).filter(l=>l!==btn.dataset.label);
   render();
@@ -2163,7 +2179,12 @@ document.addEventListener('keydown',ev=>{
    Light is the default on purpose. The OS preference is deliberately not
    consulted, so opening this on a machine set to dark does not hand back a
    dark dashboard; the toggle is still there for anyone who wants it. */
-function theme(t){document.documentElement.setAttribute('data-theme',t);store.set(THEME_KEY,t);}
+function theme(t){
+  document.documentElement.setAttribute('data-theme',t);store.set(THEME_KEY,t);
+  // the phone's status bar and browser chrome follow along
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#000000':'#F5F5F7');
+  if(typeof applyBackdrop==='function')applyBackdrop(store.get(BG_KEY)||'white');
+}
 theme(store.get(THEME_KEY)==='dark'?'dark':'light');
 $('themeBtn')&&$('themeBtn').addEventListener('click',()=>{
   theme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
