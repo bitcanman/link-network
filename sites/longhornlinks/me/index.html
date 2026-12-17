@@ -2044,7 +2044,8 @@ function openLib(){
   const d=$('dw'),s=$('scrim');if(!d||!s)return;
   renderLib();d.hidden=false;s.hidden=false;fitDrawers();
   requestAnimationFrame(()=>{d.classList.add('in');s.classList.add('in');});
-  if($('libq'))$('libq').focus({preventScroll:true});
+  // phones: no keyboard over the list on open; the search box is a tap away
+  if($('libq')&&!matchMedia('(pointer:coarse)').matches)$('libq').focus({preventScroll:true});
 }
 function closeLib(){
   const d=$('dw'),s=$('scrim');if(!d||!s)return;
