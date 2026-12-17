@@ -496,6 +496,7 @@ body{background-attachment:fixed}
 .zone-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
 /* first visit only: one clear next step, gone after the first star or added tile */
 .welcome{position:relative;display:flex;gap:16px;align-items:center;margin:0 0 22px;padding:20px 52px 20px 22px;border-radius:var(--r);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
+.welcome[hidden]{display:none}   /* .welcome's display:flex would otherwise beat the hidden attribute */
 .welcome-c{min-width:0}
 .welcome h2{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em}
 .welcome p{margin:0 0 14px;max-width:58ch;font-size:14px;line-height:1.45;color:var(--ink-2)}
@@ -1763,8 +1764,14 @@ const WELCOME_KEY='lhl-mstc-welcome-done';
 function welcomeDone(){
   store.set(WELCOME_KEY,'1');
   const w=$('welcome');if(!w||w.hidden)return;
-  if(MOTION)w.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:200,easing:'ease',fill:'forwards'}).onfinish=()=>{w.hidden=true;};
-  else w.hidden=true;
+  // fade, then fold its height and margin away so the dashboard slides up into the space
+  if(MOTION){
+    const h=w.offsetHeight,mb=getComputedStyle(w).marginBottom;
+    w.style.overflow='hidden';
+    w.animate([{opacity:1,height:h+'px',marginBottom:mb,paddingTop:getComputedStyle(w).paddingTop,paddingBottom:getComputedStyle(w).paddingBottom},
+               {opacity:0,height:'0px',marginBottom:'0px',paddingTop:'0px',paddingBottom:'0px'}],{duration:320,easing:EASE,fill:'forwards'})
+     .onfinish=()=>{w.hidden=true;w.style.overflow='';w.getAnimations().forEach(a=>a.cancel());};
+  }else w.hidden=true;
 }
 // shown from a first visit until the first star, added tile or ✕; boards saved before this card existed never see it
 if(FIRST_VISIT&&store.get(WELCOME_KEY)!=='1')store.set(WELCOME_KEY,'pending');
