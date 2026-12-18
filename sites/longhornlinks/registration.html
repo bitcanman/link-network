@@ -18,9 +18,9 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<!-- Same type as the Me page: League Gothic titles, Libre Franklin text (both SIL OFL, Fontsource on jsDelivr) -->
+<!-- Barlow Condensed titles, Libre Franklin text (both SIL OFL, Fontsource on jsDelivr) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/league-gothic@5.3.1/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@5.3.1/index.css">
 <style>
 /* ===========================================================================
@@ -38,7 +38,7 @@
   --r:10px;
   --sh:0 0 0 .5px rgba(0,0,0,.09),0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07);
   --sans:"Libre Franklin Variable","Libre Franklin",-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  --display:"League Gothic","Oswald",Impact,"Arial Narrow",sans-serif;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
 }
 :root[data-theme="dark"]{
@@ -96,12 +96,13 @@ a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .t{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;min-width:0}
 .t-h{padding:14px 14px 0;display:flex;align-items:flex-start;gap:10px}
-.t-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;margin-top:3px;border-radius:9px;background:var(--brand);color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.3)}
+.t-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.3)}
 .t-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .t-h-c{flex:1;min-width:0}
-.t-h h3{margin:0;padding-top:2px;font-family:var(--display);font-weight:400;font-size:23px;line-height:1;letter-spacing:-.005em;text-transform:uppercase}
-.t-sub{margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
-.t-step{flex:none;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);padding-top:6px}
+/* the title line is as tall as the icon, so the title sits on the icon's middle */
+.t-h h3{margin:0;font-family:var(--display);font-weight:600;font-size:21px;line-height:34px;letter-spacing:.02em;text-transform:uppercase}
+.t-sub{margin-top:-4px;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.t-step{flex:none;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);line-height:34px}
 .t-body{padding:9px 9px 10px;display:grid;gap:1px}
 .r{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 6px;border-radius:7px;text-decoration:none;transition:background .12s}
 .r:hover{background:var(--fill)}
@@ -115,10 +116,10 @@ a{color:inherit}
 .now{background:var(--accent-soft);box-shadow:none;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);padding:18px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .now .big{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;height:72px;padding:0 10px;border-radius:12px;background:var(--card);box-shadow:var(--sh)}
 .now .big small{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--red);text-transform:uppercase}
-.now .big b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
+.now .big b{font-family:var(--display);font-weight:600;font-size:30px;line-height:1;letter-spacing:.01em}
 .now-c{flex:1 1 260px;min-width:0}
 .now-c .mono{color:var(--accent);font-weight:700}
-.now-c h2{margin:3px 0 3px;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:-.005em;text-transform:uppercase}
+.now-c h2{margin:3px 0 3px;font-family:var(--display);font-weight:600;font-size:27px;line-height:1.05;letter-spacing:.02em;text-transform:uppercase}
 .now-c p{margin:0;color:var(--ink-2);font-size:14px;max-width:62ch}
 .now-a{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;text-decoration:none;font-size:13.5px;font-weight:600;white-space:nowrap;background:var(--card);color:var(--ink);box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
@@ -156,8 +157,8 @@ footer b{color:var(--ink-2)}
   .mast{align-items:flex-start}
   .now{padding:16px}
   .now .big{min-width:64px;height:62px}
-  .now .big b{font-size:28px}
-  .now-c h2{font-size:26px}
+  .now .big b{font-size:25px}
+  .now-c h2{font-size:24px}
   .now-a{width:100%}.now-a .btn{flex:1 1 0;justify-content:center}
   .tl .t-h{flex-wrap:wrap}
   .tl .t-h .seg{margin-left:0;width:100%}.tl .t-h .seg button{flex:1;justify-content:center}
