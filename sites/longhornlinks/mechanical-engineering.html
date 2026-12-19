@@ -821,5 +821,256 @@ if(!storageOK)notify('Saved links are unavailable in this browser.');
   deco();
 })();
 </script>
+<!-- Ask: a small floating button, bottom right, that opens the Longhorn Links assistant
+     (/api/lhl-chat, the same one the Me page uses). The × hides it on every page for good
+     (localStorage lhl-askfab-off); the assistant is still on the Me page. -->
+<style id="askfab-css">
+.lafab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:4px;font-family:"Libre Franklin Variable","Libre Franklin",-apple-system,system-ui,sans-serif}
+.lafab[hidden],.lafab-p[hidden]{display:none!important}
+.lafab-b{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 17px 0 14px;border:0;border-radius:999px;background:#BF5700;color:#fff;font-family:inherit;font-weight:600;font-size:14.5px;cursor:pointer;box-shadow:0 6px 18px rgba(191,87,0,.32),0 1px 3px rgba(0,0,0,.18);transition:transform .15s,background .15s}
+.lafab-b:hover{background:#A84C00}
+.lafab-b:active{transform:scale(.96)}
+.lafab-b svg{width:16px;height:16px;fill:currentColor}
+.lafab-x{display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:50%;background:rgba(29,29,31,.72);color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0;align-self:flex-start;margin-top:-6px;opacity:.85}
+.lafab-x:hover{opacity:1;background:#1D1D1F}
+.lafab-p{position:fixed;z-index:61;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(380px,calc(100vw - 32px));height:min(540px,calc(100vh - 100px));display:flex;flex-direction:column;background:#fff;color:#1D1D1F;border-radius:16px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 18px 50px rgba(0,0,0,.22);overflow:hidden;font-family:"Libre Franklin Variable","Libre Franklin",-apple-system,system-ui,sans-serif;font-size:14px;line-height:1.45;transform-origin:bottom right;animation:lafab-in .2s cubic-bezier(.22,1,.36,1)}
+@keyframes lafab-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.lafab-h{display:flex;align-items:center;gap:10px;padding:13px 12px 12px 14px;border-bottom:.5px solid #D1D1D6}
+.lafab-h i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#BF5700;color:#fff;flex:none}
+.lafab-h i svg{width:16px;height:16px;fill:currentColor}
+.lafab-h b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:19px;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.lafab-h small{display:block;color:#86868B;font-size:12px;margin-top:2px}
+.lafab-h>div{flex:1;min-width:0}
+.lafab-c{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:rgba(118,118,128,.12);color:#424245;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.lafab-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.lafab-hi{color:#6E6E73;font-size:13.5px;margin:0 0 10px}
+.lafab-sug{display:flex;flex-wrap:wrap;gap:6px}
+.lafab-sug button,.lafab-fu button{border:0;border-radius:999px;background:rgba(118,118,128,.12);color:#1D1D1F;font-family:inherit;font-weight:500;font-size:13px;padding:6px 11px;cursor:pointer;text-align:left}
+.lafab-sug button:hover,.lafab-fu button:hover{background:#BF5700;color:#fff}
+.lafab-q{margin:14px 0 8px auto;max-width:85%;width:fit-content;background:#BF5700;color:#fff;padding:8px 12px;border-radius:14px 14px 4px 14px;font-size:14px}
+.lafab-a{max-width:94%;background:#F2F2F7;padding:10px 12px;border-radius:14px 14px 14px 4px;font-size:13.5px}
+.lafab-a p{margin:0 0 7px}.lafab-a p:last-child{margin:0}
+.lafab-a ul{margin:0 0 7px;padding-left:18px}
+.lafab-a a{color:#BF5700;font-weight:600;text-decoration:none}
+.lafab-a a:hover{text-decoration:underline}
+.lafab-a .k{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#86868B;margin:9px 0 3px}
+.lafab-a .src{display:block;padding:3px 0;font-weight:500}
+.lafab-a.err{background:#FFF1F0;color:#B3261E}
+.lafab-ri{display:flex;align-items:center;gap:4px;margin:2px -6px;border-radius:9px}
+.lafab-ri:hover{background:rgba(118,118,128,.12)}
+.lafab-ri a{flex:1;min-width:0;display:block;padding:6px 6px;text-decoration:none!important;color:inherit!important;font-weight:400!important}
+.lafab-ri b{display:block;font-weight:600;font-size:13.5px;color:inherit}
+.lafab-ri small{display:block;font-size:11.5px;color:#86868B}
+.lafab-star{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:none;color:#AEAEB2;font-size:16px;cursor:pointer;padding:0}
+.lafab-star.on{color:#E0A100}
+.lafab-star:hover{background:rgba(255,184,0,.18);color:#E0A100}
+.lafab-more{margin-top:8px;border:0;border-radius:999px;background:#fff;color:#BF5700;font-family:inherit;font-weight:600;font-size:13px;padding:7px 12px;cursor:pointer;box-shadow:0 0 0 1px rgba(191,87,0,.35)}
+.lafab-more:hover{background:#BF5700;color:#fff}
+.lafab-deep{margin-top:4px}
+.lafab-ans{margin-top:8px;padding-top:8px;border-top:.5px solid #D1D1D6}
+.lafab-wait{color:#86868B;font-style:italic;margin:8px 0 0}
+.lafab-errt{color:#B3261E;margin:8px 0 0}
+:root[data-theme="dark"] .lafab-more{background:#1C1C1E}
+.lafab-dots{display:inline-flex;gap:4px;padding:4px 0}
+.lafab-dots span{width:6px;height:6px;border-radius:50%;background:#AEAEB2;animation:lafab-d 1s infinite}
+.lafab-dots span:nth-child(2){animation-delay:.15s}.lafab-dots span:nth-child(3){animation-delay:.3s}
+@keyframes lafab-d{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.lafab-fu{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lafab-f{display:flex;gap:8px;padding:10px 12px;border-top:.5px solid #D1D1D6;background:#fff}
+.lafab-f input{flex:1;min-width:0;height:40px;border:0;border-radius:10px;background:rgba(118,118,128,.12);padding:0 12px;font-family:inherit;font-weight:400;font-size:15px;color:#1D1D1F;outline:none}
+.lafab-f input:focus{background:#fff;box-shadow:0 0 0 2px #BF5700}
+.lafab-f button{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:#BF5700;color:#fff;cursor:pointer;display:grid;place-items:center}
+.lafab-f button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lafab-f button:disabled{opacity:.45;cursor:default}
+.lafab-note{padding:0 14px 9px;color:#AEAEB2;font-size:11px;background:#fff}
+@media (max-width:600px){
+  .lafab-b{height:44px}
+  .lafab-p{left:0;right:0;bottom:0;width:auto;height:min(78vh,620px);border-radius:16px 16px 0 0;transform-origin:bottom center}
+}
+@media (pointer:coarse){.lafab-f input{font-size:16px}}
+:root[data-theme="dark"] .lafab-p{background:#1C1C1E;color:#F5F5F7}
+:root[data-theme="dark"] .lafab-h,:root[data-theme="dark"] .lafab-f{border-color:#38383A;background:#1C1C1E}
+:root[data-theme="dark"] .lafab-note{background:#1C1C1E}
+:root[data-theme="dark"] .lafab-a{background:#2C2C2E}
+:root[data-theme="dark"] .lafab-f input,:root[data-theme="dark"] .lafab-sug button,:root[data-theme="dark"] .lafab-fu button{color:#F5F5F7;background:rgba(118,118,128,.24)}
+:root[data-theme="dark"] .lafab-f input:focus{background:#000}
+:root[data-theme="dark"] .lafab-c{color:#F5F5F7;background:rgba(118,118,128,.24)}
+@media (prefers-reduced-motion:reduce){.lafab-p{animation:none}}
+</style>
+<div class="lafab" id="lafab" hidden>
+  <button class="lafab-b" id="lafabOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg>Ask</button>
+  <button class="lafab-x" id="lafabX" type="button" aria-label="Hide the Ask button" title="Hide">&times;</button>
+</div>
+<section class="lafab-p" id="lafabPanel" role="dialog" aria-label="Ask Longhorn Links" hidden>
+  <div class="lafab-h">
+    <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg></i>
+    <div><b>Ask</b><small>Answers from every Longhorn Links page</small></div>
+    <button class="lafab-c" id="lafabClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="lafab-log" id="lafabLog" aria-live="polite"></div>
+  <form class="lafab-f" id="lafabForm" autocomplete="off">
+    <input id="lafabQ" name="q" type="text" maxlength="300" placeholder="Ask anything about UT" aria-label="Your question">
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <div class="lafab-note">Unofficial. Check answers on the linked UT page.</div>
+</section>
+<script>
+(function(){
+  var AUDIENCE="engineering", SUGGEST=["How do I get laser cutter training?", "Which design teams can I join?", "How do I book ME advising?"], API='/api/lhl-chat', OFF='lhl-askfab-off';
+  var $=function(id){return document.getElementById(id);};
+  var st={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+  var fab=$('lafab'),panel=$('lafabPanel'),log=$('lafabLog'),form=$('lafabForm'),inp=$('lafabQ');
+  if(!fab||!panel)return;
+  if(st.get(OFF)!=='1')fab.hidden=false;
+  var sid=(function(){try{var v=sessionStorage.getItem('lhl-sid');if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;if(v)sessionStorage.setItem('lhl-sid',v);}return v;}catch(e){return null;}})();
+  var history=[],seq=0,busy=false,scrollY0=0;
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  function intro(){
+    log.innerHTML='<p class="lafab-hi">Ask me where something is at UT and I\u2019ll point you to the right link.</p><div class="lafab-sug">'+
+      SUGGEST.map(function(s){return '<button type="button" data-q="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div>';
+  }
+  intro();
+  function inline(t,byId){
+    var h=esc(t).replace(/\[\[([a-z0-9]+)\]\]/gi,function(x,id){var r=byId[id.toLowerCase()];return r?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a>':'';});
+    return h.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  }
+  function answerHTML(d){
+    var byId={};(d.sources||[]).forEach(function(r){if(r&&r.id)byId[String(r.id).toLowerCase()]=r;});
+    var html=d.heading?'<p><strong>'+esc(d.heading)+'</strong></p>':'',bl=[];
+    var flush=function(){if(bl.length){html+='<ul>'+bl.map(function(b){return '<li>'+b+'</li>';}).join('')+'</ul>';bl=[];}};
+    (d.paragraphs||[]).forEach(function(p){if(typeof p!=='string'||!p.trim())return;var t=p.trim(),m=t.match(/^[-*•]\s+(.*)$/);if(m){bl.push(inline(m[1],byId));return;}flush();html+='<p>'+inline(t,byId)+'</p>';});
+    flush();
+    var shown={};(d.paragraphs||[]).join(' ').replace(/\[\[([a-z0-9]+)\]\]/gi,function(x,id){shown[id.toLowerCase()]=1;return x;});
+    var extra=(d.sources||[]).filter(function(r){return r&&r.url&&!shown[String(r.id).toLowerCase()];}).slice(0,3);
+    if(extra.length)html+='<p class="k">Also useful</p>'+extra.map(function(r){return '<a class="src" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.name)+' &#8599;</a>';}).join('');
+    return html||'<p>No answer came back for that.</p>';
+  }
+  function add(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  // Easter egg: playoff / Boise State questions get a football answer instead of the assistant.
+  // Deliberately no scores, dates or results, so it never goes stale or wrong.
+  var FOOTBALL=/\b(cfp|college football playoffs?|playoffs?|boise( state)?|broncos)\b/i;
+  var TAKES=[
+    ['Hook \u2019em, obviously',["My official analysis, as a link directory with zero football credentials: the Longhorns score more points than the other team. Bold, I know.","The Boise State blue turf is very impressive. Burnt orange is also a color. I rest my case."]],
+    ['Film study complete',["I watched every snap and my scouting report is: run the ball, throw the ball, and under no circumstances let the punter attempt a trick play.","Confidence level: the same as every September when someone says \u201cTexas is back.\u201d"]],
+    ['Breaking news from the press box',["Sources confirm the band will play \u201cThe Eyes of Texas\u201d at least once, the horns will go up, and somebody\u2019s uncle will say the refs are biased.","For everything that actually matters (kickoff, channel, tickets) see the links below."]]
+  ];
+  var takeN=0;
+  function footballAnswer(){
+    var t=TAKES[takeN++%TAKES.length];
+    return {heading:t[0],paragraphs:t[1].concat(['- I\u2019m a link directory, not a sportsbook, so please don\u2019t bet your tuition on this']),
+      sources:[{id:'fb',name:'Football schedule, kickoff times & TV',url:'https://texaslonghorns.com/sports/football/schedule'},
+               {id:'bt',name:'The Big Ticket (student tickets)',url:'https://texaslonghorns.com/sports/2026/4/6/the-big-ticket-the-ticket-option-for-ut-students'}],
+      followUps:[{label:'Another hot take',message:'Give me another CFP playoff take'},{label:'Back to school stuff',message:'When is tuition due?'}]};
+  }
+  /* Same flow as the Me page's Ask: match the question against every Longhorn Links page
+     instantly, then offer "Search UT's site" (the assistant) underneath. The link list is
+     the Me page's own, read from /me/ the first time Ask opens. */
+  var INDEX=null,indexLoad=null;
+  function loadIndex(){
+    if(indexLoad)return indexLoad;
+    indexLoad=fetch('/me/').then(function(r){return r.ok?r.text():'';}).then(function(t){
+      var m=t.match(/const DATA = (\{[\s\S]*?\});\n/);if(!m)return;
+      var d=JSON.parse(m[1]);INDEX=[];
+      (d.sections||[]).forEach(function(sec){(sec.items||[]).forEach(function(i){INDEX.push({section:sec.title,page:sec.page,label:i.label,url:i.url});});});
+    }).catch(function(){});
+    return indexLoad;
+  }
+  var STOP={the:1,a:1,an:1,for:1,to:1,me:1,my:1,i:1,of:1,in:1,on:1,do:1,how:1,where:1,what:1,is:1,can:1,ut:1,find:1,get:1,and:1,or:1,at:1,with:1,need:1,want:1,there:1,are:1,it:1,when:1,who:1,does:1};
+  var SYN={pay:['tuition','owe','payment'],bill:['tuition','owe','billing'],money:['tuition','aid'],loan:['financial aid'],fafsa:['financial aid'],dorm:['housing','residence'],food:['dining'],eat:['dining'],
+    class:['course','register'],classes:['course','register'],enroll:['register'],grades:['grade','canvas'],homework:['canvas'],gym:['recsports'],shots:['immunization'],vaccine:['immunization'],doctor:['health'],
+    therapy:['counseling'],club:['org'],clubs:['org'],job:['jobs','career'],jobs:['career'],internship:['career'],login:['eid','duo'],password:['eid'],wifi:['vpn','it@ut'],bus:['shuttle'],car:['parking'],
+    lawyer:['legal'],room:['reservation','libraries'],veteran:['gi bill','military'],startup:['entrepreneur','venture'],abroad:['global','exchange'],advisor:['advising'],tickets:['ticket'],game:['football','sports']};
+  function find(q){
+    if(!INDEX)return [];
+    var ws=String(q).toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>1&&!STOP[w];});
+    if(!ws.length)return [];
+    var seen={},out=[];
+    INDEX.forEach(function(i){
+      var lab=i.label.toLowerCase(),sec=i.section.toLowerCase(),sc=0;
+      ws.forEach(function(w){
+        var stem=w.length>4?w.replace(/(ing|es|s)$/,''):w;
+        [stem].concat(SYN[w]||[]).forEach(function(a,k){if(lab.indexOf(a)>=0)sc+=k?2:3;else if(sec.indexOf(a)>=0)sc+=1;});
+      });
+      if(sc>0&&!seen[i.url]){seen[i.url]=1;out.push({s:sc,i:i});}
+    });
+    return out.sort(function(a,b){return b.s-a.s;}).slice(0,6).map(function(x){return x.i;});
+  }
+  // Favorites are the list every Longhorn Links page shares (URLs in lhl-favs-v1)
+  var FAV='lhl-favs-v1';
+  function favs(){try{var a=JSON.parse(localStorage.getItem(FAV)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+  function isFav(u){return favs().indexOf(u)>=0;}
+  function toggleFav(u){var a=favs(),k=a.indexOf(u);if(k>=0)a.splice(k,1);else a.push(u);try{localStorage.setItem(FAV,JSON.stringify(a));}catch(e){}return k<0;}
+  function row(i){
+    var on=isFav(i.url);
+    return '<div class="lafab-ri"><a href="'+esc(i.url)+'" target="_blank" rel="noopener"><b>'+esc(i.label)+'</b><small>'+esc(i.page)+' &middot; '+esc(i.section)+'</small></a>'+
+      '<button type="button" class="lafab-star'+(on?' on':'')+'" data-fav="'+esc(i.url)+'" aria-pressed="'+on+'" aria-label="'+(on?'Remove from':'Save to')+' Favorites">'+(on?'&#9733;':'&#9734;')+'</button></div>';
+  }
+  async function deep(m){
+    var box=m.querySelector('.lafab-deep');if(!box||box.dataset.busy)return;
+    box.dataset.busy='1';box.innerHTML='<p class="lafab-wait">Reading UT’s site…</p>';
+    try{
+      var res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question:m.dataset.q,audience:AUDIENCE,history:history.slice(-8),sessionId:sid,seq:++seq})});
+      if(!(res.headers.get('content-type')||'').includes('application/json'))throw new Error('The assistant is not available right now.');
+      var d=await res.json();
+      if(!res.ok)throw new Error(d.error||'The assistant is unavailable. Please try again.');
+      if(!Array.isArray(d.paragraphs))throw new Error('The answer came back malformed.');
+      box.innerHTML='<div class="lafab-ans">'+answerHTML(d)+'</div>';
+      history.push({role:'user',content:m.dataset.q},{role:'assistant',content:d.paragraphs.join('\n')});
+    }catch(err){box.innerHTML='<p class="lafab-errt">'+esc(err.message||'Something went wrong.')+'</p>';}
+    log.scrollTop=log.scrollHeight;
+  }
+  async function ask(q){
+    q=String(q||'').trim().slice(0,300);if(!q||busy)return;
+    busy=true;
+    var sug=log.querySelector('.lafab-sug');if(sug)sug.remove();
+    log.querySelectorAll('.lafab-fu').forEach(function(x){x.remove();});
+    add('lafab-q',esc(q));
+    var a=add('lafab-a','<span class="lafab-dots"><span></span><span></span><span></span></span>');
+    a.dataset.q=q;
+    if(FOOTBALL.test(q)){
+      await new Promise(function(r){setTimeout(r,700);});
+      var fd=footballAnswer();a.innerHTML=answerHTML(fd);
+      add('lafab-fu',fd.followUps.map(function(f){return '<button type="button" data-q="'+esc(f.message)+'">'+esc(f.label)+'</button>';}).join(''));
+      log.scrollTop=log.scrollHeight;busy=false;return;
+    }
+    await loadIndex();
+    var hits=find(q);
+    a.innerHTML=(hits.length?'<p>Here’s where to go. Star one to keep it in Favorites.</p>'+hits.map(row).join('')
+                            :'<p>I couldn’t find that in Longhorn Links yet.</p>')+
+      '<div class="lafab-deep"><button type="button" class="lafab-more">'+(hits.length?'Not what you needed? ':'')+'Search UT’s site</button></div>';
+    log.scrollTop=log.scrollHeight;busy=false;
+  }
+  // On a phone the keyboard shrinks the visual viewport; keep the sheet just above it.
+  var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  function fit(){
+    var vv=window.visualViewport;
+    if(panel.hidden||!vv||!touch||innerWidth>600){panel.style.top=panel.style.height=panel.style.bottom='';return;}
+    var h=Math.min(vv.height*0.92,620);panel.style.height=h+'px';panel.style.top=(vv.offsetTop+vv.height-h)+'px';panel.style.bottom='auto';
+  }
+  if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
+  function open(){
+    scrollY0=window.scrollY;panel.hidden=false;fab.hidden=true;fit();
+    if(!touch)inp.focus({preventScroll:true});
+  }
+  function close(){
+    panel.hidden=true;if(st.get(OFF)!=='1')fab.hidden=false;inp.blur();
+    window.scrollTo({top:scrollY0,behavior:'instant'});
+  }
+  $('lafabOpen').addEventListener('click',open);
+  $('lafabClose').addEventListener('click',close);
+  $('lafabX').addEventListener('click',function(){st.set(OFF,'1');fab.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close();});
+  form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var q=inp.value;inp.value='';ask(q);});
+  log.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-q]');if(b){ask(b.dataset.q);return;}
+    var mo=e.target.closest('.lafab-more');if(mo){deep(mo.closest('.lafab-a'));return;}
+    var f=e.target.closest('button[data-fav]');
+    if(f){var on=toggleFav(f.dataset.fav);f.classList.toggle('on',on);f.setAttribute('aria-pressed',String(on));f.innerHTML=on?'&#9733;':'&#9734;';
+      f.setAttribute('aria-label',(on?'Remove from':'Save to')+' Favorites');}
+  });
+  $('lafabOpen').addEventListener('click',loadIndex);
+})();
+</script>
 </body>
 </html>
