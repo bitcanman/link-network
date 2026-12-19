@@ -218,6 +218,82 @@ dialog .actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
   .lhl-nav{gap:19px;font-size:14.5px;width:100%;overflow-x:auto}
 }
 </style>
+<!-- Me-page type: Barlow Condensed section titles, Libre Franklin text (SIL OFL, Fontsource on jsDelivr) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@5.3.1/index.css">
+<style id="me-format">
+/* ===== Me-page format (as on General and MBA): white canvas, Libre Franklin text,
+   Barlow Condensed section titles beside an orange icon square, smaller cards. ===== */
+:root{--ink-me:#1D1D1F;--ink3-me:#86868B;--accent-me:#BF5700;--fill-me:rgba(118,118,128,.12);
+  --sh-me:0 0 0 .5px rgba(0,0,0,.09),0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07);
+  --sans-me:"Libre Franklin Variable","Libre Franklin",-apple-system,system-ui,sans-serif;--display-me:"Barlow Condensed","Arial Narrow",sans-serif}
+body{background:#fff!important;font-family:var(--sans-me)!important;color:var(--ink-me)!important}
+.lhl-head{border-bottom:.5px solid #C7C7CC!important}
+.hero{background:none!important;border:0!important;padding-block:28px 12px!important}
+.hero .eyebrow{font:600 11px var(--sans-me)!important;letter-spacing:.06em!important;color:var(--accent-me)!important}
+.hero h1{font-family:var(--sans-me)!important;font-size:30px!important;font-weight:700!important;letter-spacing:-.022em!important;line-height:1.14!important;margin:4px 0 6px!important}
+.hero h1 span{color:var(--accent-me)!important}
+.hero p{font-size:14px!important;color:var(--ink3-me)!important;margin:0!important}
+.dept{border:0!important;background:#fff;border-radius:10px;box-shadow:var(--sh-me);padding:12px 14px!important;font-size:12.5px!important;color:var(--ink3-me)!important;flex:0 0 230px!important}
+.dept .eyebrow{font:600 10.5px var(--sans-me)!important;letter-spacing:.06em!important;color:var(--accent-me)!important}
+.dept strong{color:var(--ink-me)!important;font-family:var(--display-me)!important;font-weight:600!important;font-size:17px!important;text-transform:uppercase;line-height:1.15;display:block;margin:4px 0}
+.controls{background:color-mix(in srgb,#fff 88%,transparent)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-color:#C7C7CC!important;border-top:0!important;padding:10px 0!important}
+.search input{height:40px!important;padding:0 44px 0 40px!important;border:0!important;border-radius:10px!important;background:rgba(118,118,128,.12)!important;font:400 15px var(--sans-me)!important;color:var(--ink-me)!important;box-shadow:none!important;outline:none}
+.search input:focus{background:#fff!important;box-shadow:0 0 0 2px var(--accent-me)!important}
+.search input::placeholder{color:#8E8E93!important}
+.search svg{color:#8E8E93!important;width:17px!important;height:17px!important;top:50%!important;transform:translateY(-50%)}
+.search kbd{border:0!important;background:rgba(118,118,128,.16)!important;color:#8E8E93!important;font:500 11px var(--sans-me)!important;padding:2px 7px!important;border-radius:5px!important;top:50%!important;transform:translateY(-50%)}
+.search input:focus~kbd{display:none}
+.count{font:500 12.5px var(--sans-me)!important;letter-spacing:0!important;color:#8E8E93!important}
+.chip,.plain{border:0!important;background:var(--fill-me)!important;color:#424245!important;border-radius:999px!important;font:500 13px var(--sans-me)!important;padding:6px 12px!important}
+.chip.active{background:var(--accent-me)!important;color:#fff!important}
+.chip:hover,.plain:hover{background:rgba(118,118,128,.2)!important}
+.chip.active:hover{background:var(--accent-me)!important}
+main.wrap{padding-top:24px!important}
+/* section header: icon square + Barlow caps, the description under the title */
+.section-head{display:flex!important;align-items:flex-start!important;gap:10px!important}
+.section-head>div{flex:1;min-width:0}
+.section-head h2{font-family:var(--display-me)!important;font-weight:600!important;font-size:24px!important;letter-spacing:.01em!important;text-transform:uppercase;line-height:34px!important;margin:0!important;color:var(--ink-me)!important}
+.section-head p{margin:-3px 0 0!important;font-size:13px!important;color:var(--ink3-me)!important}
+.section-head .count{line-height:34px}
+.section.quick{background:#FBEBDD!important;border:0!important;border-radius:12px!important;padding:16px 20px 20px!important}
+.quick .section-head p{display:none!important}
+.quick .empty-note{background:none!important;border:0!important;padding:4px 0 0!important;color:#8a5a33!important;font-size:13px!important}
+.t-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent-me);color:#fff}
+.t-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* cards: same content, smaller */
+.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))!important;gap:10px!important}
+.card{border:0!important;border-radius:10px!important;box-shadow:var(--sh-me)!important}
+.card:hover{transform:none!important;box-shadow:0 0 0 1.5px var(--accent-me),0 8px 24px rgba(0,0,0,.08)!important}
+.resource{padding:11px 34px 4px 12px!important}
+.card h3{font-family:var(--sans-me)!important;font-weight:600!important;font-size:14px!important;letter-spacing:-.01em!important;line-height:1.25!important;margin:0 0 4px!important}
+.desc{font-size:12.5px!important;color:#6E6E73!important;line-height:1.4!important;margin:0 0 7px!important}
+.tag{font:600 10px var(--sans-me)!important;letter-spacing:.02em;background:#FBEBDD!important;color:#8a3f00!important;border-radius:999px!important;padding:2px 8px!important}
+.card-bottom{padding:0 12px 10px!important;font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;font-size:9.5px!important;color:#AEAEB2!important;text-transform:uppercase;border:0!important}
+.save{top:4px!important;right:4px!important;font-size:17px!important;color:#C7C7CC!important}
+.save[aria-pressed="true"]{color:#E0A100!important}
+.save:hover{color:#E0A100!important}
+.subteams{margin:0 12px 8px!important;font-size:12.5px!important}
+.tiw-guide{border:0!important;box-shadow:var(--sh-me);border-radius:10px!important}
+.tiw-guide h3{font-family:var(--display-me)!important;font-weight:600!important;font-size:18px!important;text-transform:uppercase}
+.step .num{background:var(--accent-me)!important;color:#fff!important;border:0!important}
+.step a{color:var(--ink-me)!important}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .resource{padding:10px 28px 4px 10px!important}
+  .card h3{font-size:13.5px!important}
+  .desc{font-size:12px!important}
+  .card-bottom{display:none!important}
+  .save{top:2px!important;right:2px!important}
+  .section-head h2{font-size:21px!important;line-height:30px!important}
+  .section-head .count{line-height:30px}
+  .t-ic{width:30px;height:30px;border-radius:8px}.t-ic svg{width:17px;height:17px}
+  .hero h1{font-size:26px!important}
+  .chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;white-space:nowrap}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to resources</a>
@@ -255,7 +331,7 @@ Unofficial · Student-built<br>No login to browse or save.
 <div class="searchline">
 <div class="search">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-<input id="search" type="search" aria-label="Search mechanical engineering resources" placeholder="Search teams, societies, laser cutting, research…">
+<input id="search" type="search" aria-label="Search mechanical engineering resources" placeholder="Search every link">
 <kbd aria-hidden="true">/</kbd>
 </div>
 <span id="count" class="count mono" aria-live="polite">37 resources</span>
@@ -315,7 +391,7 @@ Unofficial · Student-built<br>No login to browse or save.
 <div class="wrap foot">
 <div>
 <strong>★ Longhorn Links · Mechanical Engineering</strong>
-<p>Unofficial and not affiliated with or endorsed by The University of Texas at Austin. Confirm requirements, training access, recruitment and deadlines with the linked organization. Prototype v1.0.</p>
+<p>Unofficial and not affiliated with or endorsed by The University of Texas at Austin. Confirm requirements, training access, recruitment and deadlines with the linked organization. Prototype v1.1.</p>
 </div>
 <div>Resource links reviewed<br>October 24, 2026<br><a href="https://longhornlinks.com/">All UT resources</a></div>
 </div>
@@ -733,6 +809,17 @@ $('url').oninput=()=>$('url').setCustomValidity('');
 
 render();
 if(!storageOK)notify('Saved links are unavailable in this browser.');
+</script>
+<script>
+/* Me-page format: an icon square beside each section title (sections re-render, so watch for them) */
+(function(){
+  var IC={"Academic Resources": "<rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/>", "Careers & experience": "<path d='M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/><rect width='20' height='14' x='2' y='6' rx='2'/>", "Design & Build Teams": "<line x1='10' x2='14' y1='2' y2='2'/><line x1='12' x2='15' y1='14' y2='11'/><circle cx='12' cy='14' r='8'/>", "Professional Societies & Communities": "<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/>", "Texas Inventionworks": "<path d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/><path d='M9 18h6'/><path d='M10 22h4'/>", "Equipment training": "<path d='M12 7v14'/><path d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/>", "Favorites": "<path d='M12 17v5'/><path d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/>", "General campus resources": "<path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/>"};
+  function deco(){document.querySelectorAll('.section-head').forEach(function(h){
+    if(h.querySelector('.t-ic'))return;var t=h.querySelector('h2');if(!t)return;
+    h.insertAdjacentHTML('afterbegin','<span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(IC[t.textContent.trim()]||IC.Favorites)+'</svg></span>');});}
+  ['directory','fallback'].forEach(function(id){var e=document.getElementById(id);if(e)new MutationObserver(deco).observe(e,{childList:true});});
+  deco();
+})();
 </script>
 </body>
 </html>
