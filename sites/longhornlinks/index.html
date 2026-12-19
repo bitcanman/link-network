@@ -303,6 +303,91 @@
   .lhl-nav{gap:19px;font-size:14.5px;width:100%;overflow-x:auto}
 }
 </style>
+<!-- Me-page type: Barlow Condensed section titles, Libre Franklin text (SIL OFL, Fontsource on jsDelivr) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@5.3.1/index.css">
+<style id="me-format">
+/* ===== Me-page format: white canvas, Libre Franklin text, Barlow Condensed section
+   titles beside an orange icon square, smaller cards. Layered over the rules above. ===== */
+:root{--canvas:#fff;--ink-me:#1D1D1F;--ink3-me:#86868B;--accent-me:#BF5700;--fill-me:rgba(118,118,128,.12);
+  --sh-me:0 0 0 .5px rgba(0,0,0,.09),0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.07);
+  --sans-me:"Libre Franklin Variable","Libre Franklin",-apple-system,system-ui,sans-serif;--display-me:"Barlow Condensed","Arial Narrow",sans-serif}
+body{background:#fff!important;background-image:none!important;font-family:var(--sans-me)!important;color:var(--ink-me)!important}
+.hero{background:none!important;border:0!important;padding:28px 0 8px!important}
+.hero h1{font-family:var(--sans-me)!important;font-size:30px!important;font-weight:700!important;letter-spacing:-.022em!important;line-height:1.14!important}
+.hero h1 .u{color:var(--ink3-me)!important;background:none!important}
+.hero h1 .u::after,.hero h1 .u::before{display:none!important}
+.hero .lede{font-size:14.5px!important;color:var(--ink3-me)!important}
+.hero .lede strong{color:var(--ink-me)!important}
+.hero .lede{max-width:none!important}
+.hero .lede .bookmark-me{white-space:nowrap}
+.controls{background:color-mix(in srgb,#fff 88%,transparent)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-color:#C7C7CC!important}
+.search{border-radius:10px!important;background:var(--fill-me)!important;border:0!important;box-shadow:none!important}
+.chip{border-radius:999px!important;border:0!important;background:var(--fill-me)!important;color:#424245!important;font:500 13px var(--sans-me)!important;box-shadow:none!important}
+.chip.active{background:var(--accent-me)!important;color:#fff!important}
+.newtab-note{font-family:var(--sans-me)!important;letter-spacing:0!important;color:var(--ink3-me)!important}
+/* section header: icon square + Barlow caps, centred together */
+.section-head{display:flex!important;align-items:center!important;gap:10px!important;margin-bottom:12px!important}
+.section-head .eyebrow{display:none!important}
+.section-head h2{font-family:var(--display-me)!important;font-weight:600!important;font-size:24px!important;letter-spacing:.01em!important;text-transform:uppercase;line-height:34px!important;margin:0!important;color:var(--ink-me)!important}
+.section.quick{background:#FBEBDD!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.section.quick .section-head{align-items:center!important}
+.section.quick .section-head>div{display:flex;align-items:center;gap:10px}
+.section.quick .section-head h2{color:var(--ink-me)!important}
+.fav-sub{display:none!important}
+.t-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent-me);color:#fff}
+.t-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lay-btn{border-radius:999px!important;font:600 13px var(--sans-me)!important;letter-spacing:0!important;text-transform:none!important}
+/* cards: same content, smaller */
+.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))!important;gap:10px!important;margin-top:0!important}
+.card{background:#fff!important;border:0!important;border-radius:10px!important;box-shadow:var(--sh-me)!important;padding:11px 34px 10px 12px!important;gap:4px!important}
+.card:hover{transform:none!important;box-shadow:0 0 0 1.5px var(--accent-me),0 8px 24px rgba(0,0,0,.08)!important}
+.card .name{font-family:var(--sans-me)!important;font-weight:600!important;font-size:14px!important;letter-spacing:-.01em;line-height:1.25!important}
+.card .desc{font-size:12.5px!important;color:#6E6E73!important;line-height:1.4!important}
+.card .host{font-family:ui-monospace,SFMono-Regular,Menlo,monospace!important;font-size:9.5px!important;color:#AEAEB2!important;margin-top:1px!important}
+.badge{font-family:var(--sans-me)!important;font-size:9.5px!important;font-weight:700;letter-spacing:.03em!important;padding:3px 6px!important;border-radius:999px!important}
+.badge.login{background:var(--accent-me)!important}
+.badge.ext{background:#3A3A3C!important}
+.card:hover .arrow{color:var(--accent-me)!important}
+.save{top:5px!important;right:5px!important;color:#C7C7CC!important;background:none!important;border:0!important}
+.save[aria-pressed="true"]{color:#E0A100!important}
+.save:hover{color:#E0A100!important;background:rgba(255,184,0,.16)!important}
+.lhl-head{border-bottom:.5px solid #C7C7CC!important}
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .card{padding:10px 28px 9px 10px!important}
+  .card .ttl{flex-direction:column;gap:5px!important}
+  .card .name{font-size:13.5px!important}
+  .card .desc{font-size:12px!important}
+  .card .host{display:none!important}
+  .badge{align-self:flex-start}
+  .card .arrow{display:none}
+  .save{top:3px!important;right:3px!important}
+  .section-head h2{font-size:21px!important;line-height:30px!important}
+  .t-ic{width:30px;height:30px;border-radius:8px}.t-ic svg{width:17px;height:17px}
+}
+
+.hero .lede{font-size:14px!important}
+.nobr{white-space:nowrap}
+/* search: a filled field, no outline, quiet extras */
+.controls{padding:10px 0!important}
+.search input{height:40px!important;padding:0 44px 0 40px!important;border:0!important;border-radius:10px!important;background:rgba(118,118,128,.12)!important;font:400 15px var(--sans-me)!important;color:var(--ink-me)!important;box-shadow:none!important;outline:none}
+.search input:focus{background:#fff!important;box-shadow:0 0 0 2px var(--accent-me)!important}
+.search input::placeholder{color:#8E8E93!important}
+.search svg{left:13px!important;width:17px!important;height:17px!important;color:#8E8E93!important}
+.search kbd{border:0!important;background:rgba(118,118,128,.16)!important;color:#8E8E93!important;font:500 11px var(--sans-me)!important;padding:2px 7px!important}
+.search input:focus~kbd{display:none}
+.count{font:500 12.5px var(--sans-me)!important;letter-spacing:0!important;color:#8E8E93!important}
+.controls:not(.filter-active) .count{display:none!important}
+.newtab-note{font-size:11.5px!important;margin-top:7px!important;opacity:.8}
+.newtab-note svg{width:11px!important;height:11px!important}
+.controls.filter-active .newtab-note{display:none!important}
+/* breathing room between the bar and whatever comes first, searching or not */
+main.wrap{padding-top:24px!important}
+.chip{text-transform:none!important;letter-spacing:0!important;padding:6px 12px!important}
+@media (max-width:640px){.newtab-note{display:none!important}}
+.section.quick{margin-top:0!important}
+</style>
 </head>
 <body>
 
@@ -327,7 +412,7 @@
     <div class="hero-head">
       <h1>The UT Austin <span class="brk"></span><span class="u">link directory.</span></h1>
     </div>
-    <p class="lede">Registration, Canvas, housing, orientation, immunization requirements, clubs, financial aid. All the stuff scattered across a dozen sites, gathered into one place. <strong class="bookmark-me">Bookmark Me!</strong></p>
+    <p class="lede">Registration, Canvas, housing, orientation, immunization requirements, clubs, financial aid. All the stuff scattered across a dozen sites, gathered into <span class="nobr">one place. <strong class="bookmark-me">Bookmark Me!</strong></span></p>
   </div>
 </section>
 
@@ -336,7 +421,7 @@
     <div class="search-row">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="q" type="search" placeholder="Smart Search - try &ldquo;my classes&rdquo;, &ldquo;shots&rdquo;, &ldquo;longhorn sports&rdquo;&hellip;" aria-label="Smart Search" autocomplete="off" />
+        <input id="q" type="search" placeholder="Search every link" aria-label="Smart Search" autocomplete="off" />
         <kbd>/</kbd>
       </div>
       <span class="count" id="count"></span>
@@ -389,7 +474,7 @@
       </ul></div>
     </div>
     <p class="legal">
-      Unofficial &amp; not affiliated with, endorsed by, or operated by The University of Texas at Austin or the McCombs School of Business. Links point to official or public sources owned by their respective organizations. Verify deadlines and requirements on the official page - this hub is a shortcut, not the source of record. Prototype v4.0.
+      Unofficial &amp; not affiliated with, endorsed by, or operated by The University of Texas at Austin or the McCombs School of Business. Links point to official or public sources owned by their respective organizations. Verify deadlines and requirements on the official page - this hub is a shortcut, not the source of record. Prototype v4.1.
     </p>
   </div>
 </footer>
@@ -1057,6 +1142,17 @@
       formMsg.className="form-msg err"; formMsg.textContent="Couldn't send just now - try again, or email "+FALLBACK_EMAIL+".";
     }
   });
+</script>
+<script>
+/* Me-page format: an icon square beside each section title (sections re-render, so watch for them) */
+(function(){
+  var IC={"Academics & Classes": "<path d='m16 6 4 14'/><path d='M12 6v14'/><path d='M8 8v12'/><path d='M4 4v16'/>", "Registration & Records": "<rect width='8' height='4' x='8' y='2' rx='1' ry='1'/><path d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/><path d='M12 11h4'/><path d='M12 16h4'/><path d='M8 11h.01'/><path d='M8 16h.01'/>", "Tuition & Financial Aid": "<line x1='3' x2='21' y1='22' y2='22'/><line x1='6' x2='6' y1='18' y2='11'/><line x1='10' x2='10' y1='18' y2='11'/><line x1='14' x2='14' y1='18' y2='11'/><line x1='18' x2='18' y1='18' y2='11'/><polygon points='12 2 20 7 4 7'/>", "Clubs, Greek & Campus Life": "<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M22 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/>", "Entrepreneurship": "<path d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/><path d='M9 18h6'/><path d='M10 22h4'/>", "Longhorn Sports": "<path d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/><path d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/><path d='M4 22h16'/><path d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/><path d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/><path d='M18 2H6v7a6 6 0 0 0 12 0V2Z'/>", "Housing & Dining": "<path d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'/><path d='M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/>", "Transportation & Campus": "<path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0'/><circle cx='12' cy='10' r='3'/>", "Health & Safety": "<path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/><path d='M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27'/>", "UT Essentials": "<path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/>", "For Prospectives": "<path d='M12 17v5'/><path d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/>", "Favorites": "<path d='M12 17v5'/><path d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'/>"};
+  function deco(){document.querySelectorAll('.section-head h2').forEach(function(h){
+    var p=h.previousElementSibling;if(p&&p.classList.contains('t-ic'))return;
+    h.insertAdjacentHTML('beforebegin','<span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+(IC[h.textContent.trim()]||IC.Favorites)+'</svg></span>');});}
+  var sec=document.getElementById('sections');if(sec)new MutationObserver(deco).observe(sec,{childList:true});
+  deco();
+})();
 </script>
 </body>
 </html>
