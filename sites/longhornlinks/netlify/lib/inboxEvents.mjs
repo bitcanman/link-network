@@ -18,36 +18,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-02"
  },
  {
-  "id": "inbox-8b4880a824",
-  "program": "mstc",
-  "title": "End-of-Fall Semester Feedback Survey",
-  "date": "2026-12-21",
-  "endDate": null,
-  "dateLabel": "Monday, December 21, 2026",
-  "time": "",
-  "where": "",
-  "desc": "Complete the required MSTC End-of-Fall Semester Feedback Survey for the MSTC Program.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-12-17"
- },
- {
-  "id": "inbox-b807d53a78",
-  "program": "mstc",
-  "title": "Submit the Intent to Pivot / Re-Team Form",
-  "date": "2026-12-21",
-  "endDate": null,
-  "dateLabel": "Monday, December 21, 2026",
-  "time": "",
-  "where": "",
-  "desc": "Submit the Intent to Pivot / Re-Team Form, required for all MSTC students.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "https://longhornlinks.com/mstc#opportunities",
-  "verifiedAt": "2026-12-17"
- },
- {
   "id": "inbox-637802d7d2",
   "program": "general",
   "title": "Drop-in Office Hours with Matthew Strebe",
