@@ -18,21 +18,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-02"
  },
  {
-  "id": "inbox-637802d7d2",
-  "program": "general",
-  "title": "Drop-in Office Hours with Matthew Strebe",
-  "date": "2026-12-22",
-  "endDate": null,
-  "dateLabel": "Tuesday, December 22, 2026",
-  "time": "11:00 AM-1:00 PM",
-  "where": "Zoom",
-  "desc": "Drop-in hours to meet with Matthew Strebe for career advising.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-12-14"
- },
- {
   "id": "inbox-d27d5803eb",
   "program": "mba",
   "title": "Career Consulting Availability",
