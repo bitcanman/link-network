@@ -33,21 +33,6 @@ export const inboxEvents = [
   "verifiedAt": "2026-12-15"
  },
  {
-  "id": "inbox-1c04c960d8",
-  "program": "general",
-  "title": "Drop-in Office Hours with Matthew Strebe",
-  "date": "2026-12-29",
-  "endDate": null,
-  "dateLabel": "Tuesday, December 29, 2026",
-  "time": "6:00-8:00 PM",
-  "where": "Zoom",
-  "desc": "Additional drop-in hours with Matthew Strebe for career advising.",
-  "url": null,
-  "kind": "Event",
-  "sourceUrl": "",
-  "verifiedAt": "2026-12-14"
- },
- {
   "id": "inbox-e53f222d69",
   "program": "general",
   "title": "GSLI: Energy, Water, and Technology: Previewing the 2027 Texas Legislative Session",
